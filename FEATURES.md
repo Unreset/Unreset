@@ -7,13 +7,20 @@
 ## Downloads and upgrades
 
 - [Windows x64 1.1.3](https://license.unreset.app/updates) — The tray shows the running version. The bundled guide covers in-place upgrades with an AI assistant or the command line, including how to keep role bindings and read-only archives.
+- [Apple silicon Mac 1.1.3](https://license.unreset.app/updates/mac-arm64) — Upgrade in place with an AI assistant or the command line and keep your backend, roles and client settings. The guide covers idle review settings and custom MCP connections.
+- [Self-hosted Linux x64 server 1.1.3](https://license.unreset.app/updates/linux-x64) — Extract the ZIP, verify SHA256SUMS.txt, then unpack the tar.gz archive and follow DEPLOY.md on the server.
+- [Cloud client connectors 1.1.3](https://license.unreset.app/updates/cloud-clients) — To connect to an existing server, extract the ZIP on the client and follow README.md with Python 3.11 or later and a role key from your server.
+
+On Apple silicon Macs, Codex, Claude Code, DeepSeek Harness and Hermes support context loading and recall. For remote MCP with ChatGPT, Claude or Gemini, choose Gemini App in the setup wizard and follow guide.md in the profile folder. An authorized assistant can run commands and access files as your macOS user.
+
+For a new self-hosted setup, deploy the server first, then configure the connectors on the devices you use.
 
 ## Use memory directly in a chat app
 
 The optional **Unreset MCP** connection in Windows 1.1.3 uses Local Shell MCP. Your account and workspace in ChatGPT (including Dots), Claude, Gemini (including Gemini Agent) or another app must support custom remote MCP and OAuth. If you only use Codex, Claude Code, DeepSeek Harness, Hermes or Antigravity, follow the native setup guide for that client.
 
 1. **Choose a role.** Select Unreset MCP during setup and bind it to your existing role. For separate identities, use separate banks and add the role name to each connection label. You can keep existing Local Shell MCP connections and authorizations.
-2. **Check permissions.** Use Tailscale Funnel or your own HTTPS domain. An authorized assistant can run commands as your Windows user and read or write files outside the memory folder. Connect only trusted accounts. Where available, choose Always Ask or Always Allow in the client.
+2. **Check permissions.** Use Tailscale Funnel or your own HTTPS domain. An authorized assistant can run commands as your Windows or macOS user and read or write files outside the memory folder. Connect only trusted accounts. Where available, choose Always Ask or Always Allow in the client.
 3. **Try a lookup.** Add the HTTPS address ending in `/mcp` from setup, complete OAuth and enable the tools. Ask the assistant to load `memory-core-role`, confirm the role and answer “Which version did we settle on? Show me the original message.” Check the tool activity and the quoted source.
 4. **Choose a sign-off.** Edit the phrase in your role’s `saved-information.md` and append the instructions to your account preferences. Try “Review this chat and show me the receipt.” Open a fresh chat and ask about the decision again to check that the instructions and memory carry over.
 

@@ -91,9 +91,9 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 ## 把你正在用的 AI 接进来
 
-**下载与升级** · [Windows x64 1.1.3](https://license.unreset.app/updates) · [文件校验](https://unreset.app/updates/)
+**下载与升级** · [Windows x64 1.1.3](https://license.unreset.app/updates) · [Apple 芯片 Mac 1.1.3](https://license.unreset.app/updates/mac-arm64) · [Linux x64 自托管服务端 1.1.3](https://license.unreset.app/updates/linux-x64) · [云端接入工具 1.1.3](https://license.unreset.app/updates/cloud-clients) · [文件校验](https://unreset.app/updates/)
 
-**Windows 1.1.3 支持自定义 MCP 接入。** 在 Codex 里定好方案，换到 ChatGPT 问「我们最后定了哪一版？」只要两个应用绑定同一角色，就能请它查回原来的决定。ChatGPT（含 Dots）、Claude、Gemini（含 Gemini Agent）以及其他支持自定义远程 MCP 和 OAuth 的账号，可通过 **Unreset MCP** 主动检索、更新记忆和提交整理稿。自动触发能力随原生客户端而异。
+**Windows 与 Mac 均支持自定义 MCP 接入。** 在 Codex 里定好方案，换到 ChatGPT 问「我们最后定了哪一版？」只要两个应用绑定同一角色，就能请它查回原来的决定。ChatGPT（含 Dots）、Claude、Gemini（含 Gemini Agent）以及其他支持自定义远程 MCP 和 OAuth 的账号，可通过 **Unreset MCP** 主动检索、更新记忆和提交整理稿。自动触发能力随原生客户端而异。
 
 **内置七种适配器**　Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App 和 Gemini Web CLI。[查看各端支持范围](https://unreset.app/zh-CN/#clients)
 

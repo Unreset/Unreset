@@ -7,13 +7,20 @@
 ## 下载与升级
 
 - [Windows x64 1.1.3](https://license.unreset.app/updates) — 可在托盘查看当前运行版本。随包指南说明如何用 AI 或命令行原地升级，保留角色绑定和只读档案。
+- [Apple 芯片 Mac 1.1.3](https://license.unreset.app/updates/mac-arm64) — 可用 AI 或命令行原地升级，沿用已有后端、角色与客户端配置。随包指南介绍闲置整理设置和自定义 MCP 接入。
+- [Linux x64 自托管服务端 1.1.3](https://license.unreset.app/updates/linux-x64) — 解压 ZIP 并按 SHA256SUMS.txt 校验内层文件，再解开 tar.gz，按 DEPLOY.md 在服务器上部署。
+- [云端接入工具 1.1.3](https://license.unreset.app/updates/cloud-clients) — 已有服务端时，在客户端解压 ZIP，使用 Python 3.11 或更新版本，按 README.md 配置来自自己服务端的角色密钥。
+
+在 Apple 芯片 Mac 上，Codex、Claude Code、DeepSeek Harness 和 Hermes 支持加载上下文和召回记忆。要从 ChatGPT、Claude 或 Gemini 通过远程 MCP 接入，在向导中选择 Gemini App，按配置目录里的 guide.md 操作。授权后，助手能以当前 macOS 账号的权限执行命令和访问文件。
+
+首次自托管时，先部署服务端，再在使用 AI 的设备上配置接入工具。
 
 ## 在聊天应用里直接用记忆
 
 Windows 1.1.3 的可选连接 **Unreset MCP** 使用 Local Shell MCP。ChatGPT（含 Dots）、Claude、Gemini（含 Gemini Agent）或其他应用的当前账号和工作区需要支持自定义远程 MCP 与 OAuth。只用 Codex、Claude Code、DeepSeek Harness、Hermes 或 Antigravity 时，按各自原生指南接入即可。
 
 1. **选角色。** 在安装向导中选择 Unreset MCP，绑定要继续使用的角色。不同身份可以分开建库，连接名后加角色名即可区分。已有 Local Shell MCP 连接和授权可以保留。
-2. **确认权限。** 通过 Tailscale Funnel 或自己的 HTTPS 域名提供连接地址。授权后，助手能以当前 Windows 用户的权限运行命令、读写记忆目录以外的文件。只连接可信账号。客户端提供工具审批选项时，可以选择每次询问或始终允许。
+2. **确认权限。** 通过 Tailscale Funnel 或自己的 HTTPS 域名提供连接地址。授权后，助手能以当前 Windows 或 macOS 用户的权限运行命令、读写记忆目录以外的文件。只连接可信账号。客户端提供工具审批选项时，可以选择每次询问或始终允许。
 3. **连接并试用。** 在聊天应用中添加向导给出的 HTTPS 地址（以 `/mcp` 结尾），完成 OAuth 授权并启用工具。请助手加载 `memory-core-role`，确认当前角色，再问「上次定了哪一版？请找出原话」。检查工具调用和返回的原文。
 4. **约定怎么收尾。** 把角色目录中 `saved-information.md` 的结束语换成自己的习惯用语，再追加到账号的自定义指令里。试着说「整理这次对话，给我看回执」。新开聊天后再查一次，确认指令和记忆都能用。
 
