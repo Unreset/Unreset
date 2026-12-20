@@ -4,6 +4,17 @@
 
 **Platform support**　Windows x64 and Apple silicon Macs (macOS 15+) support chat export migration in batches, manual Markdown imports, scheduled inbox imports and automated health checks.
 
+## Use memory directly in a chat app
+
+The optional **Unreset MCP** connection in Windows 1.1.2 uses Local Shell MCP. Your account and workspace in ChatGPT (including Dots), Claude, Gemini (including Gemini Agent) or another app must support custom remote MCP and OAuth. If you only use Codex, Claude Code, DeepSeek Harness, Hermes or Antigravity, follow the native setup guide for that client.
+
+1. **Choose a role.** Select Unreset MCP during setup and bind it to your existing role. For separate identities, use separate banks and add the role name to each connection label. You can keep existing Local Shell MCP connections and authorizations.
+2. **Check permissions.** Use Tailscale Funnel or your own HTTPS domain. An authorized assistant can run commands as your Windows user and read or write files outside the memory folder. Connect only trusted accounts. Where available, choose Always Ask or Always Allow in the client.
+3. **Try a lookup.** Add the HTTPS address ending in `/mcp` from setup, complete OAuth and enable the tools. Ask the assistant to load `memory-core-role`, confirm the role and answer “Which version did we settle on? Show me the original message.” Check the tool activity and the quoted source.
+4. **Choose a sign-off.** Edit the phrase in your role’s `saved-information.md` and append the instructions to your account preferences. Try “Review this chat and show me the receipt.” Open a fresh chat and ask about the decision again to check that the instructions and memory carry over.
+
+Chat connections use tools on demand. They have no independent idle timer and do not inherit native session hooks. Keep your computer and the service online. Without persistent instructions you may need to enable tools again in a new chat. If remote MCP is unavailable, use the included Markdown template and importer.
+
 ## Try one conversation across two apps
 
 Create a role and connect two apps to it. Here’s a small test you can run.
@@ -48,7 +59,7 @@ Hindsight primarily handles storage, indexing, and retrieval. It does not take o
 | Hermes | The running gateway can wake the bound session. Only messages from the authorized sender count. Update the binding when switching sessions. |
 | Gemini Web CLI | The bridge and current session page must stay connected. The page must be idle with no unsent text. |
 | Codex and Antigravity desktop | When you return and send a message, the client checks whether the previous conversation has been idle long enough. |
-| Gemini App | On the web or mobile, request a review and submit it through an authorized Local Shell MCP connection. This client has no independent wake timer. |
+| Unreset MCP | Request a review and submit it from an authorized chat. There is no independent wake timer. |
 
 The interval determines when a review becomes eligible. Sleep, stopped services and lost connections can delay it. Automatic reviews use your model and may consume quota or incur charges.
 

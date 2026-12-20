@@ -91,7 +91,9 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 ## 把你正在用的 AI 接进来
 
-**内置七种适配器**　Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App 和 Gemini Web CLI。[查看各端支持范围](https://unreset.app/zh-CN/#connections)
+**Windows 1.1.2 新增自定义 MCP 接入。** 在 Codex 里定好方案，换到 ChatGPT 问「我们最后定了哪一版？」只要两个应用绑定同一角色，就能请它查回原来的决定。ChatGPT（含 Dots）、Claude、Gemini（含 Gemini Agent）以及其他支持自定义远程 MCP 和 OAuth 的账号，可通过 **Unreset MCP** 主动检索、更新记忆和提交整理稿。自动触发能力随原生客户端而异。
+
+**内置七种适配器**　Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App 和 Gemini Web CLI。[查看各端支持范围](https://unreset.app/zh-CN/#clients)
 
 **网页聊天与迁移**　Windows x64 和 Apple 芯片 Mac（macOS 15 及以上）都支持历史聊天分批迁移、Markdown 手动导入、定时导入和运行巡检。
 
@@ -99,7 +101,7 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 长对话快占满上下文时，**水位整理**会提醒助手趁原话还在，先把重要的事记下来。短短几句也可能改变下个月的安排。打开**闲置整理**，在支持定时整理的入口，即使你不再回来发消息，助手也能在空闲后接着整理。默认等待 24 小时。
 
-[查看七端支持范围和操作示例](FEATURES.zh-CN.md) · 查原话、改记忆、分清同名的人、核对整理结果、导入旧聊天和换机备份。
+[查看各端支持范围和操作示例](FEATURES.zh-CN.md) · 查原话、改记忆、分清同名的人、核对整理结果、导入旧聊天和换机备份。
 
 ### 想接第八个客户端？
 
