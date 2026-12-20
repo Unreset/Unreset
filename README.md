@@ -18,6 +18,8 @@ In everyday life, your AI gets to know you a little better with every conversati
 
 [**Buy Unreset ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[System requirements](https://unreset.app/en/#docs)　·　[License and delivery](https://unreset.app/en/#pricing)
 
+中国大陆用户：[在爱发电购买 ↗](https://afdian.com/item/636069aef60d11f19ca052540083324c) · [简体中文说明](README.zh-CN.md) · [中文官网](https://unreset.app/zh-CN/)
+
 V1 perpetual license for one user · Personal, noncommercial use · Up to two devices active at once<br>
 Unlimited clients, AI accounts, models and roles. Public V1 updates are included. Third-party AI fees are separate.
 

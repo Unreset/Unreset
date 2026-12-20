@@ -12,14 +12,14 @@ Unreset 把记忆的所有权交给你，把理解、整理和修正记忆的主
 
 **让 AI 时代的每一次进步，都成为同一个搭档的成长。**
 
-### $9.90 USD · 国际早鸟价 · 一次买断，无软件订阅费
+### 标准版 ¥39.9 · 创始人版 ¥99 · 一次买断，无软件订阅费
 
 **Windows x64 · Apple 芯片 Mac（macOS 15 及以上）· Linux x64 自托管**
 
-[**立即购买 Unreset ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[查看安装要求](https://unreset.app/zh-CN/#docs)　·　[许可与交付](https://unreset.app/zh-CN/#pricing)
+[**在爱发电购买 ↗**](https://afdian.com/item/636069aef60d11f19ca052540083324c)　·　[查看安装要求](https://unreset.app/zh-CN/#docs)　·　[许可与常见问题](https://unreset.app/zh-CN/#license-info)
 
-V1 单人永久许可，仅限个人非商业使用 · 最多同时激活两台设备<br>
-不限客户端、AI 账号、模型和角色数量。含 V1 系列后续公开更新，第三方 AI 服务费用另计。
+两个版本核心软件功能完全一致，在同一商品页选择型号：标准版自助安装；创始人版另含作者首次 1 对 1 安装协助与排障（非 24 小时运维）、内测抢先体验、新端按可行性优先评估排期及未来大版本老用户优待。<br>
+V1 单人永久许可，仅限个人非商业使用 · 最多同时激活两台设备 · 不限客户端、AI 账号、模型和角色数量。含 V1 系列后续公开更新，第三方 AI 服务费用另计。
 
 > 你不应该每个月都要花钱，租回自己的过去。
 
@@ -133,9 +133,9 @@ Linux x64 标准部署需要 Docker Engine、Compose 插件和 Python 3.11 或�
 
 ### 购买后怎样开始？
 
-[![Buy Unreset · 立即购买](assets/buy-unreset.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
+[![Buy Unreset · 立即购买](assets/buy-unreset.svg)](https://afdian.com/item/636069aef60d11f19ca052540083324c)
 
-1. [通过 Creem 购买 · 国际早鸟价 $9.90 USD](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)，获取许可密钥，并下载对应系统的安装包。适用税费以结账页为准。
+1. [在爱发电购买 Unreset](https://afdian.com/item/636069aef60d11f19ca052540083324c)（在同一商品页选择 **标准版 ¥39.9** 或 **创始人版 ¥99**），获取许可密钥并下载对应系统的安装包。海外支付请前往 [Creem 购买 ↗](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)（币种与适用税费以结账页为准）。
 2. 按记忆存放位置选择一种安装方式。
    - **桌面安装。** Windows 运行 EXE，自己安装或复制指令给有本机权限的 AI。Apple 芯片 Mac（macOS 15 或更新版本）解压后打开 `Unreset.app`，同一个 ZIP 有两种安装方式：点「开始设置」走图形向导，或在欢迎页点「复制给 AI」，粘贴给能操作本机的助手。`Install.command` 是备用启动脚本。建议预留约 25 GB，首次安装需联网，无需 Docker、手动安装 Python 或安装 Apple 命令行开发工具。Mac 应用采用临时签名（ad hoc），未公证，首次打开可能出现系统安全提示。按[安装指南](https://unreset.app/zh-CN/#docs)完成安装和激活。
    - **Linux 自托管。** 打开服务端包的 `先读我.md`，自己按 `DEPLOY.md` 部署，或把首读里的安装指令交给有服务器权限的 AI。已有服务时，直接向管理员取得地址和角色记忆密钥。
