@@ -2,24 +2,68 @@
 
 [返回首页](README.zh-CN.md) · [English](FEATURES.md) · [安装与系统要求](https://unreset.app/zh-CN/#docs) · [查看实录](https://unreset.app/zh-CN/#demo)
 
-**适用平台**　Windows x64 和 Apple 芯片 Mac（macOS 15 及以上）都支持历史聊天分批迁移、Markdown 手动导入、定时导入和运行巡检。
+**适用平台**　Linux x64 可自托管，手机和电脑可连接同一角色。Windows x64 和 Apple 芯片 Mac（macOS 15 及以上）都支持历史聊天分批迁移、Markdown 手动导入、定时导入和运行巡检。
 
 ## 下载与升级
 
-- [Windows x64 1.1.3](https://license.unreset.app/updates) — 可在托盘查看当前运行版本。随包指南说明如何用 AI 或命令行原地升级，保留角色绑定和只读档案。
-- [Apple 芯片 Mac 1.1.3](https://license.unreset.app/updates/mac-arm64) — 可用 AI 或命令行原地升级，沿用已有后端、角色与客户端配置。随包指南介绍闲置整理设置和自定义 MCP 接入。
-- [Linux x64 自托管服务端 1.1.3](https://license.unreset.app/updates/linux-x64) — 解压 ZIP 并按 SHA256SUMS.txt 校验内层文件，再解开 tar.gz，按 DEPLOY.md 在服务器上部署。
-- [云端接入工具 1.1.3](https://license.unreset.app/updates/cloud-clients) — 已有服务端时，在客户端解压 ZIP，使用 Python 3.11 或更新版本，按 README.md 配置来自自己服务端的角色密钥。
+- [Windows x64 1.1.4](https://license.unreset.app/updates) — 可在托盘查看当前运行版本，也可从图谱入口按需安装本机 Hindsight 管理页，按角色查看。随包指南说明如何用 AI 或命令行原地升级，保留角色绑定和只读档案。
+- [Apple 芯片 Mac 1.1.4](https://license.unreset.app/updates/mac-arm64) — 可用 AI 或命令行原地升级，沿用已有后端、角色与客户端配置。随包指南介绍闲置整理设置和自定义 MCP 接入。
+- [Linux x64 自托管服务端 1.1.4](https://license.unreset.app/updates/linux-x64) — 解压 ZIP 并按 SHA256SUMS.txt 校验内层文件，再解开 tar.gz，按 DEPLOY.md 在服务器上部署。
+- [云端接入工具 1.1.4](https://license.unreset.app/updates/cloud-clients) — 已有服务端时，在电脑上解压 ZIP，使用 Python 3.11 或更新版本，按 README.md 配置来自自己服务端的角色密钥。
 
-在 Apple 芯片 Mac 上，Codex、Claude Code、DeepSeek Harness 和 Hermes 支持加载上下文和召回记忆。要从 ChatGPT、Claude 或 Gemini 通过远程 MCP 接入，在向导中选择 Gemini App，按配置目录里的 guide.md 操作。授权后，助手能以当前 macOS 账号的权限执行命令和访问文件。
+在 Apple 芯片 Mac 上，Codex、Claude Code、DeepSeek Harness 和 Hermes 支持加载上下文和召回记忆。要从 ChatGPT、Claude 或 Gemini 通过远程 MCP 接入，在向导中选择 Unreset MCP（Mac 1.1.3 从 Gemini App 进入）。安装后可打开安装目录中的 `Unreset MCP.command` 添加或管理连接，按配置目录里的 guide.md 操作。授权后，助手能以当前 macOS 账号的权限执行命令和访问文件。
 
-首次自托管时，先部署服务端，再在使用 AI 的设备上配置接入工具。
+## 选择安装位置
 
-## 在聊天应用里直接用记忆
+**记忆放在这台电脑上。** Windows x64 运行 EXE，Apple 芯片 Mac 需要 macOS 15 或更新版本，解压后打开 `Unreset.app`。可以自己跟着向导选择应用和角色，也可以在欢迎页点「复制给 AI」，把指令交给能在本机操作的助手。保留安装包。桌面安装无需 Docker。
 
-Windows 1.1.3 的可选连接 **Unreset MCP** 使用 Local Shell MCP。ChatGPT（含 Dots）、Claude、Gemini（含 Gemini Agent）或其他应用的当前账号和工作区需要支持自定义远程 MCP 与 OAuth。只用 Codex、Claude Code、DeepSeek Harness、Hermes 或 Antigravity 时，按各自原生指南接入即可。
+**手机和电脑共用一台 Linux x64 服务器。** 服务器只部署一次。解压服务端 ZIP，打开 `先读我.md`。自己安装时，按 `DEPLOY.md` 核对 `SHA256SUMS.txt`、解开 tar.gz 并使用 Docker Engine 和 Compose 部署。请 AI 安装时，把首读里的指令和完整安装包交给能操作服务器的助手，按 `AI-INSTALL.md` 继续。配置 HTTPS、激活产品并为要使用的角色签发记忆密钥。已有服务要按升级步骤保留原库和配置。
 
-1. **选角色。** 在安装向导中选择 Unreset MCP，绑定要继续使用的角色。不同身份可以分开建库，连接名后加角色名即可区分。已有 Local Shell MCP 连接和授权可以保留。
+- **电脑上的原生适配器。** 在客户端将接入工具解压到固定目录。每个宿主在这份目录中绑定一个角色，使用其他角色时另解压一份。用 Python 3.11 或更新版本按 `README.md` 选择对应宿主。运行该宿主的 `connect.py` 命令，填写服务器地址和角色记忆密钥。用对应配置重启应用。原命令加 `--check` 可只读复查连接。已有服务端时只需接入工具。配置目录可能含密钥，请妥善保管。
+- **支持自定义 MCP 的手机或电脑应用。** 如果客户端和账号允许添加 Streamable HTTP 服务并设置 Bearer 身份验证，在客户端填服务器的 HTTPS 地址（以 `/mcp` 结尾）和角色记忆密钥。若需填写请求头，使用 `Authorization: Bearer <角色记忆密钥>`。先查工具列表，用 `context` 确认角色，再用 `recall` 试查。这个入口提供记忆工具，不授予系统命令权限。产品激活码和模型 API 密钥不能替代角色记忆密钥。只支持 OAuth 的客户端无法直连此入口。
+- **验证共享。** 在两台设备上连接同一服务器的同一角色。让第一台设备整理一条约定并查回执，再从另一台设备开新对话核对原话。自动召回会把当前查询发往服务器，整理会发送所选对话的原文。要保持身份独立，请使用不同的角色和各自的凭据。
+
+## 升级或添加应用
+
+- **Windows 原地升级。** 打开新版安装器，确认原安装目录，只升级即可保留角色与原有接入。下载中断时可选「重新检查」。添加应用时选择应用和已有角色。如果 DeepSeek Harness（DSH）仍指向旧安装，核对旧目录和原角色，再把同一角色的连接迁过来。原 DSH 配置可以继续用。
+- **Windows 数据库启动缺文件。** 安装器会尝试补齐 PostgreSQL 运行文件并重试。若仍失败，保留原数据库和错误信息，检查文件权限、安全软件的拦截记录和网络，再回到原目录重试。这项修复针对程序文件缺失。
+- **Mac。** 在原目录升级，沿用已有角色和宿主配置。已安装的用户可单独打开 `Unreset MCP.command` 管理自定义聊天连接，无需重装其他适配器。
+- **Linux。** 首次部署看 `DEPLOY.md` 第 3 节。已有服务按第 7.3 节备份、升级并检查。请确认向量服务的基础地址和重排服务的完整地址，两者共用模型密钥。升级后在原客户端用 `context` 和 `recall` 确认角色和记忆。
+
+## 在安卓手机上用 Operit 2
+
+[云端接入工具](https://license.unreset.app/updates/cloud-clients) 在七种适配器之外，另附可选的 Operit 2 插件。已验证 Android 版 Operit 2 v2.0.0-rc.1。需要能调用工具的模型和手机可访问的 Unreset 服务。手机无需 Python。解压后可自己照 `operit/README.md` 操作，也可请 AI 协助。
+
+1. **只需手动检索。** 在「包管理 → 扩展 → 右上角菜单 → 添加扩展」新建名为 `unreset` 的 MCP，选择 Streamable HTTP，填写自己的 HTTPS 地址，以 `/mcp` 结尾。在 Bearer Token 栏只填角色记忆密钥。启用后用 `unreset:context` 核对角色。手动检索到此即可。
+2. **需要自动召回和整理。** 在同一菜单选择「导入插件」，导入 `operit/Unreset-Operit-0.3.3.toolpkg`。启用「Unreset 记忆」及「Unreset 对话整理」子包。在侧栏「Unreset 记忆设置」核对服务名，保存设置。在新对话里直接问以前聊过的事。工具授权由 Operit 管理。
+3. **选择触发方式。** 自动召回默认开启，会把普通问题发给所选记忆服务。闲置和水位整理默认都关闭。闲置初始条件是 24 小时和至少 2 条新增用户消息。水位按最近一次回复的输入与输出用量之和判断，换模型时请核对窗口大小。整理会发送当前会话中可读的对话原文。系统暂停 Operit 时无法保证准点触发。
+4. **核对结果。** 整理中断时，从设置中的「待确认的整理」选择原批，点「检查并继续」。模型交稿后仍需查看回执。仅触发整理或排队并不代表已经入库。
+
+手机和电脑要共用记忆，连接同一角色即可。插件不读写 Operit 内置记忆库。随包的 `instructions.txt` 和 `unreset/SKILL.md` 可选，开启插件后通常无需另加。
+
+## 七种接入方式有什么区别？
+
+下表适用于 Linux 服务端的接入包。Codex 和 Antigravity 的 `--idle`（闲置后回访检查）与 `--watermark`（上下文水位检查）默认关闭。按需开启后，相应的对话原文会发送至你的服务器。桌面本地版的触发方式见下方整理说明。
+
+| 应用 | 接入和使用 | 自动化边界 |
+| --- | --- | --- |
+| Codex | 在对应配置中启用并信任钩子，新对话加载上下文，按提问召回。 | `--watermark` 依赖宿主用量或压缩前事件。开启闲置检查后，回到会话发言时检查上段对话，到期不会自行唤醒。 |
+| Claude Code | 从随包启动器进入，钩子随本次启动生效。 | 闲置整理默认关闭，开启后正常退出可用原会话副本续办。启用水位检查后也可在压缩前保留原文。普通 Claude 聊天走单独的聊天连接。 |
+| DeepSeek Harness | 桌面和命令行使用已配置的角色，支持手动整理。 | 可开启水位检查。闲置整理默认关闭，开启后需要桌面服务保持运行。 |
+| Hermes | 在 Hermes 自己的环境安装适配器，重载对应配置。 | 闲置提醒依赖运行中的网关、会话绑定、消息授权和定时任务支持。 |
+| Antigravity | 选对配置目录并重启。命令行可用 `agy mcp list` 核对工具登记。 | 命令行的闲置检查同样在回到会话发言时触发。水位检查依赖宿主提供用量信息。 |
+| Gemini App | 随包的记忆工具需要支持 stdio 的宿主，整理时手动提供原文。 | 不直接读取账号历史。不能据此推断网页版或手机 App 支持直连。 |
+| Gemini Web CLI | 配合原有桥接、扩展和已登录的页面使用。 | 自动召回和整理依赖桥接、对应会话及开关。独立 MCP 不会自行建立浏览器连接。 |
+
+命令由运行 Local Shell MCP 的机器执行。Linux 服务端包只提供记忆服务，不附带 Local Shell MCP。
+
+直接添加记忆 MCP 时，工具调用由宿主和模型决定。只有宿主能提供对话原文、触发事件及回执显示时，才能使用相应能力。整理返回 `queued` 表示已排队。沿用原批次查询 `status`，分别检查 `complete`、`coverage_complete` 和 `source_gaps`，确认是否完成以及原文是否有缺口。
+
+## 从聊天应用连接桌面版
+
+Windows 和 Mac 的可选连接 **Unreset MCP** 使用 Local Shell MCP。ChatGPT（含 Dots）、Claude、Gemini（含 Gemini Agent）或其他应用的当前账号和工作区需要支持自定义远程 MCP 与 OAuth。只用 Codex、Claude Code、DeepSeek Harness、Hermes 或 Antigravity 时，按各自原生指南接入即可。
+
+1. **选角色。** 在 Windows 向导中选择「日常聊天」，在 Mac 向导中选择 Unreset MCP，再绑定要继续使用的角色。不同身份可以分开建库，连接名后加角色名即可区分。已有 Local Shell MCP 连接和授权可以保留。
 2. **确认权限。** 通过 Tailscale Funnel 或自己的 HTTPS 域名提供连接地址。授权后，助手能以当前 Windows 或 macOS 用户的权限运行命令、读写记忆目录以外的文件。只连接可信账号。客户端提供工具审批选项时，可以选择每次询问或始终允许。
 3. **连接并试用。** 在聊天应用中添加向导给出的 HTTPS 地址（以 `/mcp` 结尾），完成 OAuth 授权并启用工具。请助手加载 `memory-core-role`，确认当前角色，再问「上次定了哪一版？请找出原话」。检查工具调用和返回的原文。
 4. **约定怎么收尾。** 把角色目录中 `saved-information.md` 的结束语换成自己的习惯用语，再追加到账号的自定义指令里。试着说「整理这次对话，给我看回执」。新开聊天后再查一次，确认指令和记忆都能用。
@@ -59,9 +103,9 @@ Hindsight 主要负责存储、索引和检索，不接管常规对话整理。�
 
 **随时手动整理。** 直接说「整理一下这段对话」。开了自动整理，仍然可以随时主动发起。
 
-**长对话看水位，默认开启。** 水位指当前对话占用了多少可用上下文。支持的入口会在接近压缩前保留原文，提示模型提前整理。常用预警参考值为 70%，实际触发还取决于客户端的用量读数、压缩策略或估算方式。
+**桌面本地版的长对话整理。** 支持水位提醒的本地入口默认开启，云端接入方式见上表。水位指当前对话占用了多少可用上下文。支持的入口会在接近压缩前保留原文，提示模型提前整理。常用预警参考值为 70%，实际触发还取决于客户端的用量读数、压缩策略或估算方式。
 
-**停下来的对话看闲置时间，默认关闭。** 这是独立开关。开启后，下表前四个入口默认等 24 小时，并累计至少 2 条尚未整理的用户消息。时长和条数均可调整，条数不足会继续累计。符合条件时你无需再说一句话。
+**桌面本地版的闲置整理默认关闭。** 这是独立开关。开启后，下表前四个入口默认等 24 小时，并累计至少 2 条尚未整理的用户消息。时长和条数均可调整，条数不足会继续累计。符合条件时你无需再说一句话。
 
 | 入口 | 闲置后会发生什么 |
 | --- | --- |

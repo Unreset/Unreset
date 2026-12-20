@@ -6,7 +6,7 @@
 
 **你的 AI 应当随时代成长，而不是被时代清零。**
 
-Unreset 把记忆的所有权交给你，把理解、整理和修正记忆的主动权交给亲历对话的 AI。记忆留在你的电脑上，平台、账号、Agent 和模型由你自由选择。
+Unreset 把记忆的所有权交给你，把理解、整理和修正记忆的主动权交给亲历对话的 AI。记忆保存在你的电脑或自托管服务器上，平台、账号、Agent 和模型由你自由选择。
 
 生活中，日积月累的相处让彼此越来越有默契。工作中，上次你提醒过的坑，下次 AI 能替你把关。
 
@@ -14,7 +14,7 @@ Unreset 把记忆的所有权交给你，把理解、整理和修正记忆的主
 
 ### $9.90 USD · 国际早鸟价 · 一次买断，无软件订阅费
 
-**Windows x64 · Apple 芯片 Mac（macOS 15 及以上）· 无需 Docker · 无需编程**
+**Windows x64 · Apple 芯片 Mac（macOS 15 及以上）· Linux x64 自托管**
 
 [**立即购买 Unreset ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[查看安装要求](https://unreset.app/zh-CN/#docs)　·　[许可与交付](https://unreset.app/zh-CN/#pricing)
 
@@ -91,17 +91,23 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 ## 把你正在用的 AI 接进来
 
-**下载与升级** · [Windows x64 1.1.3](https://license.unreset.app/updates) · [Apple 芯片 Mac 1.1.3](https://license.unreset.app/updates/mac-arm64) · [Linux x64 自托管服务端 1.1.3](https://license.unreset.app/updates/linux-x64) · [云端接入工具 1.1.3](https://license.unreset.app/updates/cloud-clients) · [文件校验](https://unreset.app/updates/)
+**下载与升级** · [Windows x64 1.1.4](https://license.unreset.app/updates) · [Apple 芯片 Mac 1.1.4](https://license.unreset.app/updates/mac-arm64) · [Linux x64 自托管服务端 1.1.4](https://license.unreset.app/updates/linux-x64) · [云端接入工具 1.1.4](https://license.unreset.app/updates/cloud-clients) · [文件校验](https://unreset.app/updates/)
 
-**Windows 与 Mac 均支持自定义 MCP 接入。** 在 Codex 里定好方案，换到 ChatGPT 问「我们最后定了哪一版？」只要两个应用绑定同一角色，就能请它查回原来的决定。ChatGPT（含 Dots）、Claude、Gemini（含 Gemini Agent）以及其他支持自定义远程 MCP 和 OAuth 的账号，可通过 **Unreset MCP** 主动检索、更新记忆和提交整理稿。自动触发能力随原生客户端而异。
+**选哪一包？** 在自己的电脑上使用，选 Windows 或 Mac，按向导安装或点「复制给 AI」。想让手机和电脑共用记忆，在 Linux x64 服务器用 Docker Compose 部署一次，再把各端接到同一角色。电脑可用接入工具，支持自定义 MCP、Streamable HTTP 和 Bearer 的应用可用角色记忆密钥直连 HTTPS `/mcp`。只支持 OAuth 的聊天应用请查看[桌面连接条件与权限](FEATURES.zh-CN.md)。
+
+**桌面版 Local Shell MCP。** 授权后，助手可执行本机命令并访问文件。在 Codex 里定好方案，换到 ChatGPT 问「我们最后定了哪一版？」只要两个应用绑定同一角色，就能请它查回原来的决定。ChatGPT（含 Dots）、Claude、Gemini（含 Gemini Agent）以及其他支持自定义远程 MCP 和 OAuth 的账号，可通过 **Unreset MCP** 主动检索、更新记忆和提交整理稿。自动触发能力随原生客户端而异。
 
 **内置七种适配器**　Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App 和 Gemini Web CLI。[查看各端支持范围](https://unreset.app/zh-CN/#clients)
+
+**安卓手机用 Operit 2。** 云端接入工具另附可选插件。解压后按 `operit/README.md` 接入。只查记忆可直接用远程 MCP，需要自动召回、闲置或水位整理时再装插件。手机无需 Python。
+
+**已装过 Unreset？** Windows 打开新版安装器并确认原目录，即可保留角色和连接。DeepSeek Harness（DSH）可以沿用原配置，把同一角色的连接迁到新安装。若 PostgreSQL 缺少运行文件，安装器会尝试补齐并重试，请保留原数据库。Mac 可在安装目录打开 `Unreset MCP.command` 管理聊天连接。
 
 **网页聊天与迁移**　Windows x64 和 Apple 芯片 Mac（macOS 15 及以上）都支持历史聊天分批迁移、Markdown 手动导入、定时导入和运行巡检。
 
 ### 聊到一半，或者聊完就走，谁来记？
 
-长对话快占满上下文时，**水位整理**会提醒助手趁原话还在，先把重要的事记下来。短短几句也可能改变下个月的安排。打开**闲置整理**，在支持定时整理的入口，即使你不再回来发消息，助手也能在空闲后接着整理。默认等待 24 小时。
+在支持水位提醒的客户端，长对话快占满上下文时，**水位整理**会提醒助手趁原话还在，先把重要的事记下来。短短几句也可能改变下个月的安排。打开**闲置整理**，在支持定时整理的入口，即使你不再回来发消息，助手也能在空闲后接着整理。默认等待 24 小时。
 
 [查看各端支持范围和操作示例](FEATURES.zh-CN.md) · 查原话、改记忆、分清同名的人、核对整理结果、导入旧聊天和换机备份。
 
@@ -118,10 +124,12 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 [![Buy Unreset · 立即购买](assets/buy-unreset.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
 
 1. [通过 Creem 购买 · 国际早鸟价 $9.90 USD](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)，获取许可密钥，并下载对应系统的安装包。适用税费以结账页为准。
-2. Windows 打开安装向导，Apple 芯片 Mac（macOS 15 或更新版本）解压后打开 `Unreset.app`，同一个 ZIP 有两种安装方式：点「开始设置」走图形向导，或在欢迎页点「复制给 AI」，粘贴给能操作本机的助手。`Install.command` 是备用启动脚本。建议预留约 25 GB，首次安装需联网，无需 Docker、手动安装 Python 或安装 Apple 命令行开发工具。Mac 应用采用临时签名（ad hoc），未公证，首次打开可能出现系统安全提示。按[安装指南](https://unreset.app/zh-CN/#docs)完成安装和激活。
-3. 创建角色，接入常用应用并按提示授权。七款内置适配器都无需编写代码，也无需 Docker 或其他容器。以后接入新应用时，选回同一个角色即可。
+2. 按记忆存放位置选择一种安装方式。
+   - **桌面安装。** Windows 运行 EXE，自己安装或复制指令给有本机权限的 AI。Apple 芯片 Mac（macOS 15 或更新版本）解压后打开 `Unreset.app`，同一个 ZIP 有两种安装方式：点「开始设置」走图形向导，或在欢迎页点「复制给 AI」，粘贴给能操作本机的助手。`Install.command` 是备用启动脚本。建议预留约 25 GB，首次安装需联网，无需 Docker、手动安装 Python 或安装 Apple 命令行开发工具。Mac 应用采用临时签名（ad hoc），未公证，首次打开可能出现系统安全提示。按[安装指南](https://unreset.app/zh-CN/#docs)完成安装和激活。
+   - **Linux 自托管。** 打开服务端包的 `先读我.md`，自己按 `DEPLOY.md` 部署，或把首读里的安装指令交给有服务器权限的 AI。已有服务时，直接向管理员取得地址和角色记忆密钥。
+3. 选好角色，接入常用应用并按提示授权。以后接入新应用时，选回同一个角色即可。
 
-两端均提供 Markdown 导入、历史聊天分批迁移、备份与恢复工具。
+Windows 和 Mac 均提供 Markdown 导入、历史聊天分批迁移、备份与恢复工具。
 
 这里公开的自研适配代码和开发工具采用 [Apache-2.0](adapters/LICENSE)，[第三方代码](adapters/THIRD_PARTY.md)保留原许可。完整软件含商业核心，购买后单独交付。个人版允许在个人非商业使用范围内修改随附适配器。[查看公开范围](adapters/SCOPE.md)
 

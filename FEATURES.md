@@ -2,24 +2,68 @@
 
 [Back to the homepage](README.md) · [简体中文](FEATURES.zh-CN.md) · [Setup and requirements](https://unreset.app/en/#docs) · [Watch the demo](https://unreset.app/en/#demo)
 
-**Platform support**　Windows x64 and Apple silicon Macs (macOS 15+) support chat export migration in batches, manual Markdown imports, scheduled inbox imports and automated health checks.
+**Platform support**　Self-host on Linux x64 to share one role across phones and computers. Windows x64 and Apple silicon Macs (macOS 15+) support chat export migration in batches, manual Markdown imports, scheduled inbox imports and automated health checks.
 
 ## Downloads and upgrades
 
-- [Windows x64 1.1.3](https://license.unreset.app/updates) — The tray shows the running version. The bundled guide covers in-place upgrades with an AI assistant or the command line, including how to keep role bindings and read-only archives.
-- [Apple silicon Mac 1.1.3](https://license.unreset.app/updates/mac-arm64) — Upgrade in place with an AI assistant or the command line and keep your backend, roles and client settings. The guide covers idle review settings and custom MCP connections.
-- [Self-hosted Linux x64 server 1.1.3](https://license.unreset.app/updates/linux-x64) — Extract the ZIP, verify SHA256SUMS.txt, then unpack the tar.gz archive and follow DEPLOY.md on the server.
-- [Cloud client connectors 1.1.3](https://license.unreset.app/updates/cloud-clients) — To connect to an existing server, extract the ZIP on the client and follow README.md with Python 3.11 or later and a role key from your server.
+- [Windows x64 1.1.4](https://license.unreset.app/updates) — The tray shows the running version. From the graph view, you can install the local Hindsight management page on demand and select a role. The bundled guide covers in-place upgrades with an AI assistant or the command line, including how to keep role bindings and read-only archives.
+- [Apple silicon Mac 1.1.4](https://license.unreset.app/updates/mac-arm64) — Upgrade in place with an AI assistant or the command line and keep your backend, roles and client settings. The guide covers idle review settings and custom MCP connections.
+- [Self-hosted Linux x64 server 1.1.4](https://license.unreset.app/updates/linux-x64) — Extract the ZIP, verify SHA256SUMS.txt, then unpack the tar.gz archive and follow DEPLOY.md on the server.
+- [Cloud client connectors 1.1.4](https://license.unreset.app/updates/cloud-clients) — To connect to an existing server, extract the ZIP on your computer and follow README.md with Python 3.11 or later and a role key from your server.
 
-On Apple silicon Macs, Codex, Claude Code, DeepSeek Harness and Hermes support context loading and recall. For remote MCP with ChatGPT, Claude or Gemini, choose Gemini App in the setup wizard and follow guide.md in the profile folder. An authorized assistant can run commands and access files as your macOS user.
+On Apple silicon Macs, Codex, Claude Code, DeepSeek Harness and Hermes support context loading and recall. For remote MCP with ChatGPT, Claude or Gemini, select Unreset MCP in the setup wizard (via Gemini App on Mac 1.1.3). After setup, open `Unreset MCP.command` in the installation folder to add or manage connections and follow guide.md in the profile folder. An authorized assistant can run commands and access files as your macOS user.
 
-For a new self-hosted setup, deploy the server first, then configure the connectors on the devices you use.
+## Choose where to keep your memories
 
-## Use memory directly in a chat app
+**On this computer.** Run the EXE on Windows x64. On an Apple silicon Mac with macOS 15 or later, unzip the package and open `Unreset.app`. Choose your apps and role in the wizard, or select **Copy for AI** and give the instructions to an assistant that can operate this computer. Keep the installer. Desktop setup needs no Docker.
 
-The optional **Unreset MCP** connection in Windows 1.1.3 uses Local Shell MCP. Your account and workspace in ChatGPT (including Dots), Claude, Gemini (including Gemini Agent) or another app must support custom remote MCP and OAuth. If you only use Codex, Claude Code, DeepSeek Harness, Hermes or Antigravity, follow the native setup guide for that client.
+**On one Linux x64 server shared by your phone and computer.** Deploy the server once. Extract the server ZIP and open `START-HERE.md`. For manual setup, follow `DEPLOY.md` to check the archive against `SHA256SUMS.txt`, unpack the tar.gz file and deploy with Docker Engine and Compose. For AI setup, give the instructions in the first guide and the full package to an assistant with server access. It can then follow `AI-INSTALL.md`. Configure HTTPS, activate the product and issue a memory key for the role you want to use. If a server is already running, follow the upgrade instructions to preserve its data and settings.
 
-1. **Choose a role.** Select Unreset MCP during setup and bind it to your existing role. For separate identities, use separate banks and add the role name to each connection label. You can keep existing Local Shell MCP connections and authorizations.
+- **Native adapters on a computer.** Extract the connectors to a permanent folder on that computer. Each app uses one role per folder. For a second role in the same app, extract another copy. With Python 3.11 or later, follow `README.md` and run the `connect.py` command for your app. Enter the server address and role memory key, then restart the configured profile. Add `--check` to the same command for a read-only connection check. If the server already exists, you only need the connectors. Keep the configuration directory private because it may contain credentials.
+- **Custom MCP on a phone or computer.** If the app and account allow a custom Streamable HTTP server with Bearer authentication, enter the server’s HTTPS URL ending in `/mcp` and the role memory key. If the app asks for a header, use `Authorization: Bearer <role-memory-key>`. List the tools, check the role with `context` and try a query with `recall`. This endpoint provides memory tools without shell access. The product activation key and model API key cannot replace a role memory key. OAuth-only clients cannot connect this way.
+- **Check that it works.** Connect both devices to the same role on the same server. Ask the first assistant to review an agreement and check the receipt. In a new chat on the second device, ask for the original wording. Automatic recall sends the current query to your server. A review sends the selected conversation text. For separate identities, use separate roles and their own credentials.
+
+## Upgrade or add an app
+
+- **Windows in-place upgrade.** Open the new installer and confirm the original folder to keep existing roles and connections. If a download stalls, use the update window to check again. To add an app, select it and its existing role. If DeepSeek Harness (DSH) still points to an older installation, confirm the old folder and role to move that connection without creating a new DSH profile.
+- **Missing Windows database files.** Setup tries to replace missing PostgreSQL runtime files and restart the database. If that fails, keep the database and the error details. Check file permissions, security software logs and network access, then retry in the existing folder. This repair covers missing program files.
+- **Mac.** Upgrade in the existing folder to keep your roles and app profiles. You can open `Unreset MCP.command` to manage custom chat connections without reinstalling the other adapters.
+- **Linux.** Section 3 of `DEPLOY.md` covers a new installation. For an existing service, follow section 7.3 for backup, upgrade and verification. Check the embeddings base URL and the full reranking URL. Both use the same model key. After the upgrade, use `context` and `recall` in the original client to verify the role and its memories.
+
+## Use Operit 2 on Android
+
+The [cloud client connectors](https://license.unreset.app/updates/cloud-clients) include an optional Operit 2 plugin alongside the seven adapters. We tested Operit 2 v2.0.0-rc.1 on Android. You need a model that can call tools and a phone that can reach your Unreset server. You do not need Python on the phone. Follow `operit/README.md` or give the guide to an assistant.
+
+1. **Manual lookup.** In Package Manager → Extensions → menu, add a Streamable HTTP MCP service named `unreset`. Enter your server’s HTTPS address ending in `/mcp`. Put just the role memory key in Bearer Token. Enable the service and check the role with `unreset:context`. You can stop here for manual lookups.
+2. **Automatic recall and review.** From the same menu, import `operit/Unreset-Operit-0.3.3.toolpkg`. Enable Unreset Memory and its chat review subpackage. Open Unreset Settings in the sidebar, confirm the service name and save. In a new chat, ask about an earlier conversation in your own words. Operit manages tool permissions.
+3. **Choose when to review.** Automatic recall is on by default and sends ordinary questions to the selected memory service. Idle and context usage checks are both off by default. The initial idle settings are 24 hours and at least two new user messages. Context checks use the latest reply’s combined input and output tokens. Check the context window when changing models. Reviews send the available transcript from the current chat. Android may delay checks while Operit is suspended.
+4. **Check the result.** If a review stops, select the existing batch under pending reviews in settings and choose 检查并继续 (Check and continue). Check the receipt after the model submits. A trigger or queue entry alone does not confirm that memories were saved.
+
+Use the same role on your phone and computer to share memories. The plugin leaves Operit’s own memory store untouched. The included `instructions.txt` and `unreset/SKILL.md` are optional. With the plugin enabled, you usually do not need them.
+
+## How the seven adapters differ
+
+This table covers the Linux server connectors. For Codex and Antigravity, `--idle` (check on return) and `--watermark` (check context usage) are off by default. Enabling a check allows the corresponding transcript to be sent to your server. The review section below covers local desktop installations.
+
+| App | Connection and use | What triggers a review |
+| --- | --- | --- |
+| Codex | Enable and trust hooks in the right profile to load context and recall relevant memories. | Optional `--watermark` relies on usage data or a pre-compaction event. With idle checks enabled, Codex checks the previous conversation when you return and send a message. It cannot wake itself. |
+| Claude Code | Use the bundled launcher. Hooks apply to that launch. | Idle review is off by default. When enabled, a normal exit allows review on a copy of the session. A context check can also preserve the transcript before compaction. Ordinary Claude chats use a separate connection. |
+| DeepSeek Harness | Use the configured role in the desktop app or CLI. Both support manual review. | Context usage checks are optional. Idle review is off by default and requires the desktop service to stay running. |
+| Hermes | Install in the Hermes environment and reload the profile. | Idle reminders depend on a running gateway, a bound session, authorized messages and scheduling support. |
+| Antigravity | Restart with the configured profile. In the CLI, check registration with `agy mcp list`. | The CLI can check for inactivity when you send another message, if enabled. It cannot wake itself. Context checks need usage data from the host. |
+| Gemini App | The bundled memory tool requires a stdio host. Supply the transcript manually for review. | It cannot read account history by itself. Direct support in the web or mobile app is unverified. |
+| Gemini Web CLI | Use the existing bridge, extension and signed-in page. | Automatic recall and review depend on the bridge, session and settings. Standalone MCP does not establish a browser connection. |
+
+Commands run on the machine hosting Local Shell MCP. The Linux server package provides the memory service and does not include Local Shell MCP.
+
+With a direct memory MCP connection, the host and model decide when to call tools. Transcript access, automatic triggers and in-chat receipts depend on the host. A review marked `queued` is pending. Use `status` on the same batch and check `complete`, `coverage_complete` and `source_gaps` to distinguish a finished review from full transcript coverage.
+
+## Connect a chat app to your desktop
+
+The optional **Unreset MCP** connection on Windows and Mac uses Local Shell MCP. Your account and workspace in ChatGPT (including Dots), Claude, Gemini (including Gemini Agent) or another app must support custom remote MCP and OAuth. If you only use Codex, Claude Code, DeepSeek Harness, Hermes or Antigravity, follow the native setup guide for that client.
+
+1. **Choose a role.** Choose the chat option in the Windows wizard or Unreset MCP in the Mac wizard and bind it to your existing role. For separate identities, use separate banks and add the role name to each connection label. You can keep existing Local Shell MCP connections and authorizations.
 2. **Check permissions.** Use Tailscale Funnel or your own HTTPS domain. An authorized assistant can run commands as your Windows or macOS user and read or write files outside the memory folder. Connect only trusted accounts. Where available, choose Always Ask or Always Allow in the client.
 3. **Try a lookup.** Add the HTTPS address ending in `/mcp` from setup, complete OAuth and enable the tools. Ask the assistant to load `memory-core-role`, confirm the role and answer “Which version did we settle on? Show me the original message.” Check the tool activity and the quoted source.
 4. **Choose a sign-off.** Edit the phrase in your role’s `saved-information.md` and append the instructions to your account preferences. Try “Review this chat and show me the receipt.” Open a fresh chat and ask about the decision again to check that the instructions and memory carry over.
@@ -59,9 +103,9 @@ Hindsight primarily handles storage, indexing, and retrieval. It does not take o
 
 **On request, anytime.** Say “Please review this conversation.” This also works with automatic review enabled.
 
-**As a chat fills up, on by default.** In supported clients, Unreset preserves the original text and prompts the model to review before the chat is compressed. The usual early warning is around 70% of the context window. Actual timing depends on the client’s usage readings, estimates and compression policy.
+**As a chat fills up on a local desktop.** Supported local adapters enable this by default. See the table above for server connections. In supported clients, Unreset preserves the original text and prompts the model to review before the chat is compressed. The usual early warning is around 70% of the context window. Actual timing depends on the client’s usage readings, estimates and compression policy.
 
-**After a chat goes quiet, off by default.** Idle review has its own switch. Once enabled, the first four entries below default to 24 hours of inactivity and at least two unreviewed user messages. Both settings are adjustable. Short exchanges carry over until there’s enough to review. You don’t need to send another message in those four clients.
+**Idle review on a local desktop is off by default.** Idle review has its own switch. Once enabled, the first four entries below default to 24 hours of inactivity and at least two unreviewed user messages. Both settings are adjustable. Short exchanges carry over until there’s enough to review. You don’t need to send another message in those four clients.
 
 | Client | What happens after inactivity |
 | --- | --- |

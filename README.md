@@ -6,7 +6,7 @@
 
 **Your AI should grow with the times—not get reset by them.**
 
-With Unreset, you own your memories. The AI you talk to decides what to remember, how to make sense of it, and when to revise a conclusion. Your history stays on your computer. You choose the platform, account, agent, and model.
+With Unreset, you own your memories. The AI you talk to decides what to remember, how to make sense of it, and when to revise a conclusion. Your history stays on your computer or a server you manage. You choose the platform, account, agent, and model.
 
 In everyday life, your AI gets to know you a little better with every conversation. At work, the mistake you caught last time is one your AI can catch for you next time.
 
@@ -14,7 +14,7 @@ In everyday life, your AI gets to know you a little better with every conversati
 
 ### $9.90 USD · Early-bird price · Pay once, no software subscription
 
-**Windows x64 · Apple silicon Mac (macOS 15+) · No Docker · No coding required**
+**Windows x64 · Apple silicon Mac (macOS 15+) · Self-hosted Linux x64**
 
 [**Buy Unreset ↗**](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)　·　[System requirements](https://unreset.app/en/#docs)　·　[License and delivery](https://unreset.app/en/#pricing)
 
@@ -91,17 +91,23 @@ That’s why we want an AI to remember its own experience.
 
 ## Connect the AI you already use
 
-**Downloads and upgrades** · [Windows x64 1.1.3](https://license.unreset.app/updates) · [Apple silicon Mac 1.1.3](https://license.unreset.app/updates/mac-arm64) · [Self-hosted Linux x64 server 1.1.3](https://license.unreset.app/updates/linux-x64) · [Cloud client connectors 1.1.3](https://license.unreset.app/updates/cloud-clients) · [Checksums](https://unreset.app/updates/)
+**Downloads and upgrades** · [Windows x64 1.1.4](https://license.unreset.app/updates) · [Apple silicon Mac 1.1.4](https://license.unreset.app/updates/mac-arm64) · [Self-hosted Linux x64 server 1.1.4](https://license.unreset.app/updates/linux-x64) · [Cloud client connectors 1.1.4](https://license.unreset.app/updates/cloud-clients) · [Checksums](https://unreset.app/updates/)
 
-**Custom MCP connections on Windows and Mac.** Agree on a plan in Codex, then ask ChatGPT “Which version did we settle on?” Connect both apps to the same role so the assistant can look up that decision. ChatGPT (including Dots), Claude, Gemini (including Gemini Agent) and other clients can use **Unreset MCP** to recall and update memories and submit reviews if the account supports custom remote MCP and OAuth. Automatic triggers depend on the native integration.
+**Which package do I need?** On your computer, choose Windows or Mac and follow the wizard or use **Copy for AI**. To share memories between a phone and a computer, deploy once with Docker Compose on Linux x64 and connect both devices to the same role. Use the connectors on a computer. Apps supporting custom MCP, Streamable HTTP and Bearer authentication can connect to HTTPS `/mcp` with a role memory key. For OAuth-only chat apps, check [desktop requirements and permissions](FEATURES.md).
+
+**Local Shell MCP on desktop.** Authorizing this connection lets the assistant run commands and access files on your computer. Agree on a plan in Codex, then ask ChatGPT “Which version did we settle on?” Connect both apps to the same role so the assistant can look up that decision. ChatGPT (including Dots), Claude, Gemini (including Gemini Agent) and other clients can use **Unreset MCP** to recall and update memories and submit reviews if the account supports custom remote MCP and OAuth. Automatic triggers depend on the native integration.
 
 **Seven adapters included.** Codex, Claude Code, Hermes, Antigravity, DeepSeek Harness, Gemini App and Gemini Web CLI. [Check support for each client](https://unreset.app/en/#clients)
+
+**Operit 2 on Android.** The cloud client connectors include an optional plugin. Follow `operit/README.md`. Use remote MCP alone for manual lookups. Add the plugin for automatic recall, idle review or context checks. Your phone does not need Python.
+
+**Already using Unreset?** On Windows, open the new installer and confirm the original folder to keep your roles and connections. DeepSeek Harness (DSH) can move a connection for the same role without a new profile. Setup tries to replace missing PostgreSQL runtime files and retry. Keep the database intact. On Mac, open `Unreset MCP.command` in the installation folder to manage chat connections.
 
 **Web chats and migration.** Windows x64 and Apple silicon Macs (macOS 15+) support chat export migration in batches, manual Markdown imports, scheduled inbox imports and automated health checks.
 
 ### What happens if I leave the chat?
 
-As a long chat fills up, **context-threshold review** prompts your assistant to save what matters while the original words are still in view. A brief exchange can change next month’s plans, too. Enable **idle review** in a client with scheduled review and your assistant can follow up without another message from you. The default wait is 24 hours.
+In supported clients, as a long chat fills up, **context-threshold review** prompts your assistant to save what matters while the original words are still in view. A brief exchange can change next month’s plans, too. Enable **idle review** in a client with scheduled review and your assistant can follow up without another message from you. The default wait is 24 hours.
 
 [Explore client support and setup](FEATURES.md), with examples of checking sources, correcting memories, distinguishing people with the same name, verifying saves, importing chats and moving to a new computer.
 
@@ -118,10 +124,12 @@ See how [Codex handles a new message](adapters/codex/hook.py) or how [Claude Cod
 [![Buy Unreset · 立即购买](assets/buy-unreset.svg)](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej)
 
 1. [Buy through Creem · $9.90 USD early-bird price](https://www.creem.io/payment/prod_6NwhP7bNa57sVBrmpye0Ej) to receive your license key and download the installer for your platform. Applicable taxes are calculated at checkout.
-2. On Windows, open the installer. On an Apple silicon Mac running macOS 15 or later, unzip the package and open `Unreset.app` for the bilingual setup wizard. The same ZIP supports two installation methods: choose **Get started** for the graphical wizard, or use **Copy for AI** on the welcome screen and paste it into an assistant with local access. `Install.command` is an alternate way to open the app. Allow about 25 GB of free space and an internet connection for first setup. No Docker, manual Python setup, or Apple command-line developer tools are required. The Mac app is ad hoc signed, not notarized, so macOS may show a security prompt on first open. Follow the [setup guide](https://unreset.app/en/#docs) to install and activate Unreset.
-3. Create a role, connect your apps and follow the authorization prompts. All seven included adapters work without coding, Docker or other containers. Choose the same role when you connect another app.
+2. Choose one setup based on where you want to keep your memories.
+   - **Desktop setup.** On Windows, run the EXE yourself or copy the instructions to an AI with local access. On an Apple silicon Mac running macOS 15 or later, unzip the package and open `Unreset.app` for the bilingual setup wizard. The same ZIP supports two installation methods: choose **Get started** for the graphical wizard, or use **Copy for AI** on the welcome screen and paste it into an assistant with local access. `Install.command` is an alternate way to open the app. Allow about 25 GB of free space and an internet connection for first setup. No Docker, manual Python setup, or Apple command-line developer tools are required. The Mac app is ad hoc signed, not notarized, so macOS may show a security prompt on first open. Follow the [setup guide](https://unreset.app/en/#docs) to install and activate Unreset.
+   - **Self-hosting on Linux.** Open `START-HERE.md` in the server package. Follow `DEPLOY.md` yourself or give the setup instructions to an AI with server access. If a server is already available, ask the administrator for its address and your role memory key.
+3. Choose a role, connect your apps and follow the authorization prompts. Choose the same role when you connect another app.
 
-For web chats without MCP, use the included Markdown template and importer. Both platforms can migrate chat exports in batches. Both platforms provide backup and restore tools.
+On Windows and Mac, use the bundled Markdown template and importer for web chats without MCP. Both desktop editions support batch migration of chat exports, backup and restore.
 
 Our original adapter code and developer tools here are available under [Apache-2.0](adapters/LICENSE). [Third-party code](adapters/THIRD_PARTY.md) retains its original licenses. The full software, including the commercial core, is delivered separately after purchase. The personal license lets you modify the bundled adapters for personal, noncommercial use. [See what’s included](adapters/SCOPE.md)
 
