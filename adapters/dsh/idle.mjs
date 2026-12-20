@@ -75,7 +75,7 @@ export function watchIdle(ctx,seconds,role,snapshot,call,prompts,lease) {
    }
    const scope="dsh:"+id
    const native={scope,through:seq,turn:"idle-"+seq,call:"idle:"+seq,idle:true,...snapshot(s,seq)}
-   if(native.gapSeqs.length || !native.messages.some(m=>m.role==="user"))return drop()
+   if(!native.messages.some(m=>m.role==="user"))return drop()
    await lease(scope,async()=>{
     if(!valid())return
     const prior=await call("rotation_status",{},native,abort.signal)

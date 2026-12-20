@@ -96,14 +96,14 @@ def merge_hooks(source, argv, *, watermark=False):
 
 
 def merge_guidance(source, instruction, policy, role, settings):
-    begin = "<!-- BEGIN UNRESET DESKTOP -->"
-    end = "<!-- END UNRESET DESKTOP -->"
+    begin = "<!-- BEGIN MEMORY CORE DESKTOP -->"
+    end = "<!-- END MEMORY CORE DESKTOP -->"
     # policy remains part of the signature used to recognize generated guidance on upgrades.
     block = PROMPTS["host_guidance"].format(begin, role, instruction.name, instruction.as_posix(), policy.as_posix(), end)
     if begin in source or end in source:
         pattern = re.compile(re.escape(begin) + ".*?" + re.escape(end), re.S)
         if source.count(begin) != 1 or source.count(end) != 1 or not pattern.search(source):
-            raise ValueError("Incomplete Unreset guidance block in AGENTS.md")
+            raise ValueError("Incomplete Memory Core guidance block in AGENTS.md")
         original = pattern.search(source).group()
         canonical = original
         for old, new in ((begin, "{0}"), (end, "{5}"), (f"`{role}`", "`{1}`"),

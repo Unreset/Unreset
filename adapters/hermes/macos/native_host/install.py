@@ -16,6 +16,7 @@ MANIFEST = json.loads((PACKAGE / "manifest.json").read_text(encoding="utf-8"))
 FILES = MANIFEST["files"]
 BASE = MANIFEST["hermes_commit"]
 UPGRADE_SNAPSHOTS = (
+    ("mac_bc_manifest", "mac_bc_distribution"),
     ("mac313_manifest", "mac313_distribution"),
     ("mac314_manifest", "mac314_distribution"),
     ("source_previous_manifest", "source_previous_distribution"),

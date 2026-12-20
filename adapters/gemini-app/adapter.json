@@ -1,6 +1,6 @@
 {
   "id": "gemini-app",
-  "label": "Gemini App（选配）",
-  "default_host": "%LOCALAPPDATA%/Unreset-Gemini",
+  "label": "日常聊天 · Unreset MCP（选配）",
+  "default_host": "%LOCALAPPDATA%/MemoryCore-Gemini",
   "optional": true
 }

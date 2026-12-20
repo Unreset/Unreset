@@ -19,7 +19,7 @@ def launch(profile, args):
                  "assert Path(memory_core.__file__).resolve().is_relative_to(Path(sys.argv[2]).resolve()); "
                  "assert Path(hindsight_client.__file__).resolve().is_relative_to(Path(sys.argv[3]).resolve()); "
                  "assert Path(aiohttp_retry.__file__).resolve().is_relative_to(Path(sys.argv[3]).resolve()); "
-                 "print('Hermes runtime and Unreset verified')")
+                 "print('Hermes runtime and Memory Core verified')")
         cmd = ["-c",probe,str(checkout),str(core),binding["sdk"]]
     else:
         cmd = ["-m","hermes_cli.main",*(args or ["chat"])]

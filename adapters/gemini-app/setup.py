@@ -90,6 +90,6 @@ def install(root, host, role, python):
         write(command, launch_command(python, adapter / "deploy.py", host, action))
     save(marker, data)
     if language == "en":
-        print("Gemini App prepared. Open guide.md or run Start-Gemini-App.cmd in the profile when ready.")
+        print("Chat connector ready. Open guide.md in the selected profile, then use saved-information.md after authorization.")
     else:
-        print("Gemini App 选配已就绪。请在配置目录打开 guide.md，需要时运行 Start-Gemini-App.cmd。")
+        print("日常聊天连接器已就绪。请在所选目录打开 guide.md，授权后按 saved-information.md 设置自定义指令。")

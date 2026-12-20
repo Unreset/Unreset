@@ -1,4 +1,4 @@
-"""Claude native hooks and per-launch MCP dispatch for Unreset."""
+"""Claude native hooks and per-launch MCP dispatch for Memory Core."""
 from contextlib import contextmanager
 import json
 import os
@@ -264,7 +264,7 @@ def main():
         # Avoid exposing local sources or credentials to diagnostics.
         with ledger() as db:
             record(db,e.get("session_id",""),"failure",e.get("hook_event_name","statusline")+":"+type(error).__name__)
-        print("Unreset: " + type(error).__name__ + " (" + e.get("hook_event_name","statusline") + ")",
+        print("Memory Core: " + type(error).__name__ + " (" + e.get("hook_event_name","statusline") + ")",
               file=sys.stderr)
         sys.exit(2 if e.get("hook_event_name") == "PreToolUse" else 1)
 

@@ -15,7 +15,8 @@
       "ag_sync_previous_distribution": "0874facd32eef6279d3e746cc1d5baf73630fd4273fc90ffbbd01f4b2e23fec2",
       "opt_pack_c_previous_distribution": "0874facd32eef6279d3e746cc1d5baf73630fd4273fc90ffbbd01f4b2e23fec2",
       "mac313_distribution": "0874facd32eef6279d3e746cc1d5baf73630fd4273fc90ffbbd01f4b2e23fec2",
-      "mac314_distribution": "0874facd32eef6279d3e746cc1d5baf73630fd4273fc90ffbbd01f4b2e23fec2"
+      "mac314_distribution": "0874facd32eef6279d3e746cc1d5baf73630fd4273fc90ffbbd01f4b2e23fec2",
+      "mac_bc_distribution": "0874facd32eef6279d3e746cc1d5baf73630fd4273fc90ffbbd01f4b2e23fec2"
     },
     "agent/context_compressor.py": {
       "upstream": "932180e738e02ff90c62a1175db3ee0727b922f835583e6a4862e111d0eec1b2",
@@ -32,7 +33,8 @@
       "maintenance_previous_distribution": "e9f8739322dffd911ba62def681f831cdca5aa71ce412a815beac60ac650c364",
       "wave2_previous_distribution": "e9f8739322dffd911ba62def681f831cdca5aa71ce412a815beac60ac650c364",
       "mac313_distribution": "e9f8739322dffd911ba62def681f831cdca5aa71ce412a815beac60ac650c364",
-      "mac314_distribution": "e9f8739322dffd911ba62def681f831cdca5aa71ce412a815beac60ac650c364"
+      "mac314_distribution": "e9f8739322dffd911ba62def681f831cdca5aa71ce412a815beac60ac650c364",
+      "mac_bc_distribution": "e9f8739322dffd911ba62def681f831cdca5aa71ce412a815beac60ac650c364"
     },
     "agent/memory_authoring_scope.py": {
       "upstream": null,
@@ -46,7 +48,8 @@
       "ag_sync_previous_distribution": "4bbcf58c2e2424b2b6578df9a713d54fd8699c3b95d498cb60fd69de545a2f92",
       "opt_pack_c_previous_distribution": "4bbcf58c2e2424b2b6578df9a713d54fd8699c3b95d498cb60fd69de545a2f92",
       "mac313_distribution": "4bbcf58c2e2424b2b6578df9a713d54fd8699c3b95d498cb60fd69de545a2f92",
-      "mac314_distribution": "4bbcf58c2e2424b2b6578df9a713d54fd8699c3b95d498cb60fd69de545a2f92"
+      "mac314_distribution": "4bbcf58c2e2424b2b6578df9a713d54fd8699c3b95d498cb60fd69de545a2f92",
+      "mac_bc_distribution": "4bbcf58c2e2424b2b6578df9a713d54fd8699c3b95d498cb60fd69de545a2f92"
     },
     "agent/memory_control_gate.py": {
       "upstream": null,
@@ -66,7 +69,8 @@
       "maintenance_previous_distribution": "fe0c67da0e1d6d80cba86eb1033aec3cb9f2631d7630a94417384c53c17cdaf1",
       "source_previous_distribution": "fe0c67da0e1d6d80cba86eb1033aec3cb9f2631d7630a94417384c53c17cdaf1",
       "mac313_distribution": "77692893c1375f1d51133b74f4c4aaed971e691ca506c232e20984b543f1ccbf",
-      "mac314_distribution": "77692893c1375f1d51133b74f4c4aaed971e691ca506c232e20984b543f1ccbf"
+      "mac314_distribution": "77692893c1375f1d51133b74f4c4aaed971e691ca506c232e20984b543f1ccbf",
+      "mac_bc_distribution": "77692893c1375f1d51133b74f4c4aaed971e691ca506c232e20984b543f1ccbf"
     },
     "agent/memory_manager.py": {
       "upstream": "c1249f08249e4d05ef176ce85a93ca80392b11df18b1c2cd296d2d21ee3e32e5",
@@ -81,7 +85,8 @@
       "ag_sync_previous_distribution": "054b2a6b85f10d4d707e01c73ec7bf1c94c307638968b08d7836541dd252d583",
       "opt_pack_c_previous_distribution": "054b2a6b85f10d4d707e01c73ec7bf1c94c307638968b08d7836541dd252d583",
       "mac313_distribution": "ac51420ba8f7c57140cc80488c3af03f1d0072cc6259cb7431b2a23a0900ef04",
-      "mac314_distribution": "ac51420ba8f7c57140cc80488c3af03f1d0072cc6259cb7431b2a23a0900ef04"
+      "mac314_distribution": "ac51420ba8f7c57140cc80488c3af03f1d0072cc6259cb7431b2a23a0900ef04",
+      "mac_bc_distribution": "ac51420ba8f7c57140cc80488c3af03f1d0072cc6259cb7431b2a23a0900ef04"
     },
     "agent/turn_context.py": {
       "upstream": "541d76f7f9b9a8b0e75c274f018b5c3a6b9416a15cfc4e63782f66751b8c1f80",
@@ -98,7 +103,8 @@
       "maintenance_previous_distribution": "182bfb1605d18d02620bc9f2de6c9b533a8bec27314a148b3ac8d30a241b0f73",
       "wave2_previous_distribution": "182bfb1605d18d02620bc9f2de6c9b533a8bec27314a148b3ac8d30a241b0f73",
       "mac313_distribution": "182bfb1605d18d02620bc9f2de6c9b533a8bec27314a148b3ac8d30a241b0f73",
-      "mac314_distribution": "182bfb1605d18d02620bc9f2de6c9b533a8bec27314a148b3ac8d30a241b0f73"
+      "mac314_distribution": "182bfb1605d18d02620bc9f2de6c9b533a8bec27314a148b3ac8d30a241b0f73",
+      "mac_bc_distribution": "182bfb1605d18d02620bc9f2de6c9b533a8bec27314a148b3ac8d30a241b0f73"
     },
     "agent/turn_context_compaction.py": {
       "upstream": "5bff21fbe3a7064f0e12b61f336b717bc59ae0bab5f5384b775f0e99b4355bd1",
@@ -112,7 +118,8 @@
       "ag_sync_previous_distribution": "59153e8a54001606d491bf77b2739d4d77595b00e4b27a6dc1f0c68266f3cfe2",
       "opt_pack_c_previous_distribution": "59153e8a54001606d491bf77b2739d4d77595b00e4b27a6dc1f0c68266f3cfe2",
       "mac313_distribution": "59153e8a54001606d491bf77b2739d4d77595b00e4b27a6dc1f0c68266f3cfe2",
-      "mac314_distribution": "59153e8a54001606d491bf77b2739d4d77595b00e4b27a6dc1f0c68266f3cfe2"
+      "mac314_distribution": "59153e8a54001606d491bf77b2739d4d77595b00e4b27a6dc1f0c68266f3cfe2",
+      "mac_bc_distribution": "59153e8a54001606d491bf77b2739d4d77595b00e4b27a6dc1f0c68266f3cfe2"
     },
     "agent/turn_finalizer.py": {
       "upstream": "44d5b86f2f76c8668cf28ac853b3a29347223ece9e1b3d4ce3abf2fddd1ae49c",
@@ -126,7 +133,8 @@
       "ag_sync_previous_distribution": "b7aafc304c1bc76d1cab5c385173ba979a3d74c68800f059e816139880b45a91",
       "opt_pack_c_previous_distribution": "b7aafc304c1bc76d1cab5c385173ba979a3d74c68800f059e816139880b45a91",
       "mac313_distribution": "b7aafc304c1bc76d1cab5c385173ba979a3d74c68800f059e816139880b45a91",
-      "mac314_distribution": "b7aafc304c1bc76d1cab5c385173ba979a3d74c68800f059e816139880b45a91"
+      "mac314_distribution": "b7aafc304c1bc76d1cab5c385173ba979a3d74c68800f059e816139880b45a91",
+      "mac_bc_distribution": "b7aafc304c1bc76d1cab5c385173ba979a3d74c68800f059e816139880b45a91"
     },
     "agent/turn_preflight.py": {
       "upstream": "4d6da43eb1b7f6342b8fee661e9ec58dd77ac7f4c3bd44e13c5901c0b71e1081",
@@ -140,7 +148,8 @@
       "ag_sync_previous_distribution": "b1e9a3d7222d2d87fb1212076e15ffe8748ab9d4001d0df5a03ce07cf3ad453c",
       "opt_pack_c_previous_distribution": "b1e9a3d7222d2d87fb1212076e15ffe8748ab9d4001d0df5a03ce07cf3ad453c",
       "mac313_distribution": "b1e9a3d7222d2d87fb1212076e15ffe8748ab9d4001d0df5a03ce07cf3ad453c",
-      "mac314_distribution": "b1e9a3d7222d2d87fb1212076e15ffe8748ab9d4001d0df5a03ce07cf3ad453c"
+      "mac314_distribution": "b1e9a3d7222d2d87fb1212076e15ffe8748ab9d4001d0df5a03ce07cf3ad453c",
+      "mac_bc_distribution": "b1e9a3d7222d2d87fb1212076e15ffe8748ab9d4001d0df5a03ce07cf3ad453c"
     },
     "agent/turn_tool_reply.py": {
       "upstream": null,
@@ -160,7 +169,8 @@
       "maintenance_previous_distribution": "8621ae6fc6532506dc03eb930d23aba720ab185892fc112dbbec14b3a39f64d0",
       "source_previous_distribution": "8621ae6fc6532506dc03eb930d23aba720ab185892fc112dbbec14b3a39f64d0",
       "mac313_distribution": "88a0091ed15978caef1a42b618ac350efccc4ef2dadef8edd569eb021a2ce7dd",
-      "mac314_distribution": "88a0091ed15978caef1a42b618ac350efccc4ef2dadef8edd569eb021a2ce7dd"
+      "mac314_distribution": "88a0091ed15978caef1a42b618ac350efccc4ef2dadef8edd569eb021a2ce7dd",
+      "mac_bc_distribution": "88a0091ed15978caef1a42b618ac350efccc4ef2dadef8edd569eb021a2ce7dd"
     },
     "agent/turn_tool_round.py": {
       "upstream": "4ab3c27d7ac935dd016de77e99e83452e4e0beffe04dce5a5d0998f1b5c11d7f",
@@ -175,7 +185,8 @@
       "opt_pack_c_previous_distribution": "6cc04caca68e5782f64b5eca7f7ebc6ca889d03924792906415db5016bfcf011",
       "deferred_receipt_previous_distribution": "6cc04caca68e5782f64b5eca7f7ebc6ca889d03924792906415db5016bfcf011",
       "mac313_distribution": "73c431801a9fa170cabe72b5198123488a9d96ee4d73a611e06e51abc6c2a016",
-      "mac314_distribution": "73c431801a9fa170cabe72b5198123488a9d96ee4d73a611e06e51abc6c2a016"
+      "mac314_distribution": "73c431801a9fa170cabe72b5198123488a9d96ee4d73a611e06e51abc6c2a016",
+      "mac_bc_distribution": "73c431801a9fa170cabe72b5198123488a9d96ee4d73a611e06e51abc6c2a016"
     },
     "cron/scheduler_provider.py": {
       "upstream": "b8e7d8eba9204dce17d02b59b9195789af4edebdfee6a50c5d6c35ea2f138f2e",
@@ -189,7 +200,8 @@
       "ag_sync_previous_distribution": "41470a0733703fd3fc3b37d0d7a6e2b916c131da5e68b3912a513ac27e6f776b",
       "opt_pack_c_previous_distribution": "41470a0733703fd3fc3b37d0d7a6e2b916c131da5e68b3912a513ac27e6f776b",
       "mac313_distribution": "41470a0733703fd3fc3b37d0d7a6e2b916c131da5e68b3912a513ac27e6f776b",
-      "mac314_distribution": "41470a0733703fd3fc3b37d0d7a6e2b916c131da5e68b3912a513ac27e6f776b"
+      "mac314_distribution": "41470a0733703fd3fc3b37d0d7a6e2b916c131da5e68b3912a513ac27e6f776b",
+      "mac_bc_distribution": "41470a0733703fd3fc3b37d0d7a6e2b916c131da5e68b3912a513ac27e6f776b"
     },
     "cron/scheduler_tick.py": {
       "upstream": "17eb6231ddca87224e86704d996ddf8e1dbce7985d0985b6f85bdec77dbd23d3",
@@ -203,7 +215,8 @@
       "ag_sync_previous_distribution": "1a5e386c50bf4169678a6ee02f2aef4adfd142243c50ed41f0b34c9e3584091b",
       "opt_pack_c_previous_distribution": "1a5e386c50bf4169678a6ee02f2aef4adfd142243c50ed41f0b34c9e3584091b",
       "mac313_distribution": "1a5e386c50bf4169678a6ee02f2aef4adfd142243c50ed41f0b34c9e3584091b",
-      "mac314_distribution": "1a5e386c50bf4169678a6ee02f2aef4adfd142243c50ed41f0b34c9e3584091b"
+      "mac314_distribution": "1a5e386c50bf4169678a6ee02f2aef4adfd142243c50ed41f0b34c9e3584091b",
+      "mac_bc_distribution": "1a5e386c50bf4169678a6ee02f2aef4adfd142243c50ed41f0b34c9e3584091b"
     },
     "gateway/mc_idle_reminder.py": {
       "upstream": null,
@@ -223,7 +236,8 @@
       "maintenance_previous_distribution": "4a0677cad169fac17e11fd59019ecd3780574f14cea205a3b8acec99a24347e5",
       "source_previous_distribution": "4a0677cad169fac17e11fd59019ecd3780574f14cea205a3b8acec99a24347e5",
       "mac313_distribution": "4c892f58318825c1ad931a34d437a6689deb62d664b3d42f830ad66c7ea39677",
-      "mac314_distribution": "4c892f58318825c1ad931a34d437a6689deb62d664b3d42f830ad66c7ea39677"
+      "mac314_distribution": "4c892f58318825c1ad931a34d437a6689deb62d664b3d42f830ad66c7ea39677",
+      "mac_bc_distribution": "4c892f58318825c1ad931a34d437a6689deb62d664b3d42f830ad66c7ea39677"
     },
     "gateway/run_bootstrap.py": {
       "upstream": "bbe7fd3ef0a7bb2a5396846f670d2bcd3e84d447b103b87417f4552b9249390f",
@@ -237,7 +251,8 @@
       "ag_sync_previous_distribution": "81be312f401bbf60ee26f3a22a71a5ff7378de05183ceae172d5f951328b0580",
       "opt_pack_c_previous_distribution": "81be312f401bbf60ee26f3a22a71a5ff7378de05183ceae172d5f951328b0580",
       "mac313_distribution": "81be312f401bbf60ee26f3a22a71a5ff7378de05183ceae172d5f951328b0580",
-      "mac314_distribution": "81be312f401bbf60ee26f3a22a71a5ff7378de05183ceae172d5f951328b0580"
+      "mac314_distribution": "81be312f401bbf60ee26f3a22a71a5ff7378de05183ceae172d5f951328b0580",
+      "mac_bc_distribution": "81be312f401bbf60ee26f3a22a71a5ff7378de05183ceae172d5f951328b0580"
     },
     "gateway/session_automation.py": {
       "upstream": "623ced268132b0088a7352f573eb4f6ccc22e0aca17002d049193b52c7db94bc",
@@ -251,7 +266,8 @@
       "ag_sync_previous_distribution": "1e3b736ec1b3e71ebf9701f756e85b83b7188983aaa1ce51d0afd59d8a1d7d25",
       "opt_pack_c_previous_distribution": "1e3b736ec1b3e71ebf9701f756e85b83b7188983aaa1ce51d0afd59d8a1d7d25",
       "mac313_distribution": "1e3b736ec1b3e71ebf9701f756e85b83b7188983aaa1ce51d0afd59d8a1d7d25",
-      "mac314_distribution": "1e3b736ec1b3e71ebf9701f756e85b83b7188983aaa1ce51d0afd59d8a1d7d25"
+      "mac314_distribution": "1e3b736ec1b3e71ebf9701f756e85b83b7188983aaa1ce51d0afd59d8a1d7d25",
+      "mac_bc_distribution": "1e3b736ec1b3e71ebf9701f756e85b83b7188983aaa1ce51d0afd59d8a1d7d25"
     },
     "gateway/session_envelope.py": {
       "upstream": "1d59d989d577eed58f24fec48a68f88b76852eb69084e21fc888181eeb3e3522",
@@ -265,7 +281,8 @@
       "ag_sync_previous_distribution": "a518477a67b8ed2e78a8c3f6de8c3bb6037b466f41dd1b61d838d974c058aea0",
       "opt_pack_c_previous_distribution": "a518477a67b8ed2e78a8c3f6de8c3bb6037b466f41dd1b61d838d974c058aea0",
       "mac313_distribution": "a518477a67b8ed2e78a8c3f6de8c3bb6037b466f41dd1b61d838d974c058aea0",
-      "mac314_distribution": "a518477a67b8ed2e78a8c3f6de8c3bb6037b466f41dd1b61d838d974c058aea0"
+      "mac314_distribution": "a518477a67b8ed2e78a8c3f6de8c3bb6037b466f41dd1b61d838d974c058aea0",
+      "mac_bc_distribution": "a518477a67b8ed2e78a8c3f6de8c3bb6037b466f41dd1b61d838d974c058aea0"
     },
     "tools/hot_memory_access.py": {
       "upstream": null,
@@ -285,7 +302,8 @@
       "autonomy_previous_distribution": "9ca16363ab000ec00de6d8f92e458367246ff6db8c69312b3674bd47f0ed2ab3",
       "source_previous_distribution": "9ca16363ab000ec00de6d8f92e458367246ff6db8c69312b3674bd47f0ed2ab3",
       "mac313_distribution": "a5a481ae873680ec72220bebfcd8ef2acb6eef63d4d2c50d4e7a3d6887220995",
-      "mac314_distribution": "a5a481ae873680ec72220bebfcd8ef2acb6eef63d4d2c50d4e7a3d6887220995"
+      "mac314_distribution": "a5a481ae873680ec72220bebfcd8ef2acb6eef63d4d2c50d4e7a3d6887220995",
+      "mac_bc_distribution": "a5a481ae873680ec72220bebfcd8ef2acb6eef63d4d2c50d4e7a3d6887220995"
     },
     "tools/hot_memory_io.py": {
       "upstream": null,
@@ -305,7 +323,8 @@
       "autonomy_previous_distribution": "ebde7e16873f108116aad8351e272615236950d07feaea3b49a2300340ae2ff9",
       "source_previous_distribution": "ebde7e16873f108116aad8351e272615236950d07feaea3b49a2300340ae2ff9",
       "mac313_distribution": "b868058fceb214fe14c8241a3b354ceb8d353590ccee8583f1974edf6b433ec2",
-      "mac314_distribution": "b868058fceb214fe14c8241a3b354ceb8d353590ccee8583f1974edf6b433ec2"
+      "mac314_distribution": "b868058fceb214fe14c8241a3b354ceb8d353590ccee8583f1974edf6b433ec2",
+      "mac_bc_distribution": "b868058fceb214fe14c8241a3b354ceb8d353590ccee8583f1974edf6b433ec2"
     },
     "tools/memory_core_profile.py": {
       "upstream": null,
@@ -325,7 +344,8 @@
       "maintenance_previous_distribution": "2738c44b5233cbba4602835be13fded8910d961aa050769acdf8fa087084c9d4",
       "source_previous_distribution": "2738c44b5233cbba4602835be13fded8910d961aa050769acdf8fa087084c9d4",
       "mac313_distribution": "e2216992ea8a352ff799e2fd53f691b55d80069a7567d686a7f0e6459a32cd64",
-      "mac314_distribution": "e2216992ea8a352ff799e2fd53f691b55d80069a7567d686a7f0e6459a32cd64"
+      "mac314_distribution": "e2216992ea8a352ff799e2fd53f691b55d80069a7567d686a7f0e6459a32cd64",
+      "mac_bc_distribution": "e2216992ea8a352ff799e2fd53f691b55d80069a7567d686a7f0e6459a32cd64"
     },
     "tools/memory_tool.py": {
       "upstream": "00c86420cb4d824dbfe2806b1f748a1fc182b8c11ea2f902e8b77d3d035624dd",
@@ -342,7 +362,8 @@
       "wave2_previous_distribution": "2e7d80ff93d24b4d179b0c744f2916775f85bddf266330f2d526c64cb7844ac3",
       "opt_pack_c_previous_distribution": "359d2c957af6c7d150a846c8ff694e39b7d27aae730b215bc8805ab986bb9f95",
       "mac313_distribution": "359d2c957af6c7d150a846c8ff694e39b7d27aae730b215bc8805ab986bb9f95",
-      "mac314_distribution": "359d2c957af6c7d150a846c8ff694e39b7d27aae730b215bc8805ab986bb9f95"
+      "mac314_distribution": "359d2c957af6c7d150a846c8ff694e39b7d27aae730b215bc8805ab986bb9f95",
+      "mac_bc_distribution": "359d2c957af6c7d150a846c8ff694e39b7d27aae730b215bc8805ab986bb9f95"
     },
     "tools/memory_tool_store.py": {
       "upstream": "0f665c95fcf44e3115c7a625622885e20254418b414a92a1f8570d1300e9fc31",
@@ -356,7 +377,8 @@
       "ag_sync_previous_distribution": "c4d53ddbd0a3dc84171456150ab90721c7d978a856077b05af620aff13d71118",
       "opt_pack_c_previous_distribution": "c4d53ddbd0a3dc84171456150ab90721c7d978a856077b05af620aff13d71118",
       "mac313_distribution": "c4d53ddbd0a3dc84171456150ab90721c7d978a856077b05af620aff13d71118",
-      "mac314_distribution": "c4d53ddbd0a3dc84171456150ab90721c7d978a856077b05af620aff13d71118"
+      "mac314_distribution": "c4d53ddbd0a3dc84171456150ab90721c7d978a856077b05af620aff13d71118",
+      "mac_bc_distribution": "c4d53ddbd0a3dc84171456150ab90721c7d978a856077b05af620aff13d71118"
     },
     "tools/skills_tool.py": {
       "upstream": "0b6fbd304a6fff74c3e1afee3e959985b2205dc1926c7474ca5cc7a8bd8ea107",
@@ -370,7 +392,8 @@
       "ag_sync_previous_distribution": "5fee2f2b0e64fa049e4cbfb04c3de014a94ae301629ea2669cde245c3ec42d19",
       "opt_pack_c_previous_distribution": "5fee2f2b0e64fa049e4cbfb04c3de014a94ae301629ea2669cde245c3ec42d19",
       "mac313_distribution": "5fee2f2b0e64fa049e4cbfb04c3de014a94ae301629ea2669cde245c3ec42d19",
-      "mac314_distribution": "5fee2f2b0e64fa049e4cbfb04c3de014a94ae301629ea2669cde245c3ec42d19"
+      "mac314_distribution": "5fee2f2b0e64fa049e4cbfb04c3de014a94ae301629ea2669cde245c3ec42d19",
+      "mac_bc_distribution": "5fee2f2b0e64fa049e4cbfb04c3de014a94ae301629ea2669cde245c3ec42d19"
     },
     "tools/write_approval.py": {
       "upstream": "8d8a15d29a73dceb2e8cf76f613d59d91115314c908a8086ffe1c72572382c7f",
@@ -384,7 +407,8 @@
       "ag_sync_previous_distribution": "9253dfec249d399b4f5850882751892fdedbc2f26906bad92f2337376b81638d",
       "opt_pack_c_previous_distribution": "9253dfec249d399b4f5850882751892fdedbc2f26906bad92f2337376b81638d",
       "mac313_distribution": "9253dfec249d399b4f5850882751892fdedbc2f26906bad92f2337376b81638d",
-      "mac314_distribution": "9253dfec249d399b4f5850882751892fdedbc2f26906bad92f2337376b81638d"
+      "mac314_distribution": "9253dfec249d399b4f5850882751892fdedbc2f26906bad92f2337376b81638d",
+      "mac_bc_distribution": "9253dfec249d399b4f5850882751892fdedbc2f26906bad92f2337376b81638d"
     },
     "agent/system_prompt.py": {
       "upstream": "8476330bb0f30b05f135f3174da7ff967f07247eb5103e5a837a0d42d585b9b8",
@@ -401,7 +425,8 @@
       "maintenance_previous_distribution": "2e27ebb66d78555bf5fb2559350553544038f1e63985122f29aa5f7cb7186c39",
       "wave2_previous_distribution": "2e27ebb66d78555bf5fb2559350553544038f1e63985122f29aa5f7cb7186c39",
       "mac313_distribution": "5c61a0a39635a5c110af648b73bdf7db06e49e46f47419134b2c9da77dbdafac",
-      "mac314_distribution": "5c61a0a39635a5c110af648b73bdf7db06e49e46f47419134b2c9da77dbdafac"
+      "mac314_distribution": "5c61a0a39635a5c110af648b73bdf7db06e49e46f47419134b2c9da77dbdafac",
+      "mac_bc_distribution": "5c61a0a39635a5c110af648b73bdf7db06e49e46f47419134b2c9da77dbdafac"
     },
     "gateway/run.py": {
       "upstream": "680c3c2cea322293f10ed52dd5a98546128a971623bad2d03c0e53052c649fb2",
@@ -415,7 +440,8 @@
       "ag_sync_previous_distribution": "de2b7fe1da14f6ab398203aa4404b3dbf80deda530f1381b1a27ecfd6a17c7b3",
       "opt_pack_c_previous_distribution": "de2b7fe1da14f6ab398203aa4404b3dbf80deda530f1381b1a27ecfd6a17c7b3",
       "mac313_distribution": "de2b7fe1da14f6ab398203aa4404b3dbf80deda530f1381b1a27ecfd6a17c7b3",
-      "mac314_distribution": "de2b7fe1da14f6ab398203aa4404b3dbf80deda530f1381b1a27ecfd6a17c7b3"
+      "mac314_distribution": "de2b7fe1da14f6ab398203aa4404b3dbf80deda530f1381b1a27ecfd6a17c7b3",
+      "mac_bc_distribution": "de2b7fe1da14f6ab398203aa4404b3dbf80deda530f1381b1a27ecfd6a17c7b3"
     },
     "gateway/run_turn_hygiene.py": {
       "upstream": "ce9d47df93e786da4547b2bf019e608bf553f893c877a6d2d22c72a05da4cf64",
@@ -429,12 +455,13 @@
       "ag_sync_previous_distribution": "67fb76a8d83f49ba3899652fe2e1fb9c334c7f08620808fbdab391ef655a96c7",
       "opt_pack_c_previous_distribution": "67fb76a8d83f49ba3899652fe2e1fb9c334c7f08620808fbdab391ef655a96c7",
       "mac313_distribution": "67fb76a8d83f49ba3899652fe2e1fb9c334c7f08620808fbdab391ef655a96c7",
-      "mac314_distribution": "67fb76a8d83f49ba3899652fe2e1fb9c334c7f08620808fbdab391ef655a96c7"
+      "mac314_distribution": "67fb76a8d83f49ba3899652fe2e1fb9c334c7f08620808fbdab391ef655a96c7",
+      "mac_bc_distribution": "67fb76a8d83f49ba3899652fe2e1fb9c334c7f08620808fbdab391ef655a96c7"
     },
     "agent/_memory_control_gate.cpython-313-darwin.so": {
       "upstream": null,
       "production": null,
-      "distribution": "897465bd9656836643fb14fd4157f9b92ab86d9f01fa73b525033b3fc6045780",
+      "distribution": "289ac28666120a4f405098757a06d48f238c184362b7fc59e9753889805666ee",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -449,7 +476,8 @@
       "earlier_distribution": null,
       "legacy_distribution": null,
       "mac313_distribution": "897465bd9656836643fb14fd4157f9b92ab86d9f01fa73b525033b3fc6045780",
-      "mac314_distribution": "897465bd9656836643fb14fd4157f9b92ab86d9f01fa73b525033b3fc6045780"
+      "mac314_distribution": "897465bd9656836643fb14fd4157f9b92ab86d9f01fa73b525033b3fc6045780",
+      "mac_bc_distribution": "897465bd9656836643fb14fd4157f9b92ab86d9f01fa73b525033b3fc6045780"
     },
     "agent/_turn_tool_reply.cpython-313-darwin.so": {
       "upstream": null,
@@ -469,12 +497,13 @@
       "earlier_distribution": null,
       "legacy_distribution": null,
       "mac313_distribution": "4eb2adb21f05b7a90a7f2e78ccb1f4b7f8cf53274a747e6ab5306d6da18c9ac0",
-      "mac314_distribution": "4eb2adb21f05b7a90a7f2e78ccb1f4b7f8cf53274a747e6ab5306d6da18c9ac0"
+      "mac314_distribution": "4eb2adb21f05b7a90a7f2e78ccb1f4b7f8cf53274a747e6ab5306d6da18c9ac0",
+      "mac_bc_distribution": "4eb2adb21f05b7a90a7f2e78ccb1f4b7f8cf53274a747e6ab5306d6da18c9ac0"
     },
     "gateway/_mc_idle_reminder.cpython-313-darwin.so": {
       "upstream": null,
       "production": null,
-      "distribution": "ca4daa2025e208d6ccdd07a4139c9c2037a60126b5bc50ad90ced77e8d5a3e99",
+      "distribution": "6b09b95ba177204ba73b90d06b425e7244c717e0d288e44435139ab97b75b04a",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -489,7 +518,8 @@
       "earlier_distribution": null,
       "legacy_distribution": null,
       "mac313_distribution": "ca4daa2025e208d6ccdd07a4139c9c2037a60126b5bc50ad90ced77e8d5a3e99",
-      "mac314_distribution": "ca4daa2025e208d6ccdd07a4139c9c2037a60126b5bc50ad90ced77e8d5a3e99"
+      "mac314_distribution": "ca4daa2025e208d6ccdd07a4139c9c2037a60126b5bc50ad90ced77e8d5a3e99",
+      "mac_bc_distribution": "ca4daa2025e208d6ccdd07a4139c9c2037a60126b5bc50ad90ced77e8d5a3e99"
     },
     "tools/_hot_memory_access.cpython-313-darwin.so": {
       "upstream": null,
@@ -509,12 +539,13 @@
       "earlier_distribution": null,
       "legacy_distribution": null,
       "mac313_distribution": "5f6dc5071c9235db8960860381014d9289e0ecc423d17661da114c3ebf1d1885",
-      "mac314_distribution": "5f6dc5071c9235db8960860381014d9289e0ecc423d17661da114c3ebf1d1885"
+      "mac314_distribution": "5f6dc5071c9235db8960860381014d9289e0ecc423d17661da114c3ebf1d1885",
+      "mac_bc_distribution": "5f6dc5071c9235db8960860381014d9289e0ecc423d17661da114c3ebf1d1885"
     },
     "tools/_hot_memory_io.cpython-313-darwin.so": {
       "upstream": null,
       "production": null,
-      "distribution": "c2fd2b544a9e3f160767f444364537bfd92c03737c393b79d0271b268ca08b30",
+      "distribution": "1f4eeb7970681cb2debde6eb679f4e3c8df8afc22263dc16dee80f905dd34336",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -529,12 +560,13 @@
       "earlier_distribution": null,
       "legacy_distribution": null,
       "mac313_distribution": "0cfb142a9c0db800ad0ac82ccbba823ecfdb050b9ecb5c5510076338e93d6dd3",
-      "mac314_distribution": "0cfb142a9c0db800ad0ac82ccbba823ecfdb050b9ecb5c5510076338e93d6dd3"
+      "mac314_distribution": "0cfb142a9c0db800ad0ac82ccbba823ecfdb050b9ecb5c5510076338e93d6dd3",
+      "mac_bc_distribution": "c2fd2b544a9e3f160767f444364537bfd92c03737c393b79d0271b268ca08b30"
     },
     "tools/_memory_core_profile.cpython-313-darwin.so": {
       "upstream": null,
       "production": null,
-      "distribution": "d698c8bf548ce27485cfb3948d8b607588adaa4ae737411074b19244cb2c312a",
+      "distribution": "fbe271014d5b2c87e41e9257a6b454f47fa94d22c91986e3d3f9d96fbd9c9fc2",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -549,12 +581,13 @@
       "earlier_distribution": null,
       "legacy_distribution": null,
       "mac313_distribution": "5626f234fd07a241b920a9cc9554294e798662c500dbba37904d11e538f5ad14",
-      "mac314_distribution": "5626f234fd07a241b920a9cc9554294e798662c500dbba37904d11e538f5ad14"
+      "mac314_distribution": "5626f234fd07a241b920a9cc9554294e798662c500dbba37904d11e538f5ad14",
+      "mac_bc_distribution": "d698c8bf548ce27485cfb3948d8b607588adaa4ae737411074b19244cb2c312a"
     },
     "agent/_memory_control_gate.cpython-314-darwin.so": {
       "upstream": null,
       "production": null,
-      "distribution": "dd171b20e3769734eb9fd22cf86a15ac6fb40fde2b993d1bc538591ea468c153",
+      "distribution": "f325c23399aeb29af7ccd360e8dfce5e152d109d9e09b4a5d3644a4a471dbf3a",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -569,7 +602,8 @@
       "earlier_distribution": null,
       "legacy_distribution": null,
       "mac313_distribution": null,
-      "mac314_distribution": "dd171b20e3769734eb9fd22cf86a15ac6fb40fde2b993d1bc538591ea468c153"
+      "mac314_distribution": "dd171b20e3769734eb9fd22cf86a15ac6fb40fde2b993d1bc538591ea468c153",
+      "mac_bc_distribution": "dd171b20e3769734eb9fd22cf86a15ac6fb40fde2b993d1bc538591ea468c153"
     },
     "agent/_turn_tool_reply.cpython-314-darwin.so": {
       "upstream": null,
@@ -589,12 +623,13 @@
       "earlier_distribution": null,
       "legacy_distribution": null,
       "mac313_distribution": null,
-      "mac314_distribution": "c646e718ad56d9014f3da722c902d31bd018603b1e874fb139b3d438e3969ea1"
+      "mac314_distribution": "c646e718ad56d9014f3da722c902d31bd018603b1e874fb139b3d438e3969ea1",
+      "mac_bc_distribution": "c646e718ad56d9014f3da722c902d31bd018603b1e874fb139b3d438e3969ea1"
     },
     "gateway/_mc_idle_reminder.cpython-314-darwin.so": {
       "upstream": null,
       "production": null,
-      "distribution": "e840a3791ea187a52691e2196dffcd94c335b70fc48f415be3eb2f6c2c97ded1",
+      "distribution": "b3d86a0026ef47c7a691394725958d2cb668a764703d39b80fa20141c2df369d",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -609,7 +644,8 @@
       "earlier_distribution": null,
       "legacy_distribution": null,
       "mac313_distribution": null,
-      "mac314_distribution": "e840a3791ea187a52691e2196dffcd94c335b70fc48f415be3eb2f6c2c97ded1"
+      "mac314_distribution": "e840a3791ea187a52691e2196dffcd94c335b70fc48f415be3eb2f6c2c97ded1",
+      "mac_bc_distribution": "e840a3791ea187a52691e2196dffcd94c335b70fc48f415be3eb2f6c2c97ded1"
     },
     "tools/_hot_memory_access.cpython-314-darwin.so": {
       "upstream": null,
@@ -629,12 +665,13 @@
       "earlier_distribution": null,
       "legacy_distribution": null,
       "mac313_distribution": null,
-      "mac314_distribution": "3c6a56d2164af06b0e7ea28814bdc5bb25105234c348fd8a25facf2528fe19fe"
+      "mac314_distribution": "3c6a56d2164af06b0e7ea28814bdc5bb25105234c348fd8a25facf2528fe19fe",
+      "mac_bc_distribution": "3c6a56d2164af06b0e7ea28814bdc5bb25105234c348fd8a25facf2528fe19fe"
     },
     "tools/_hot_memory_io.cpython-314-darwin.so": {
       "upstream": null,
       "production": null,
-      "distribution": "d02f5896495dad3ee1a94894b80b6483aa3a830523dd0d68bb24c847988d2d6b",
+      "distribution": "af74c7cffe46f47617b66d8e4aa00a411d9d3a4a83b8df2b81838ec324304dd3",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -649,12 +686,13 @@
       "earlier_distribution": null,
       "legacy_distribution": null,
       "mac313_distribution": null,
-      "mac314_distribution": "bd8b47b92bfff15019d13224520a018008fc0e168400b6989f56a97a5f3f8640"
+      "mac314_distribution": "bd8b47b92bfff15019d13224520a018008fc0e168400b6989f56a97a5f3f8640",
+      "mac_bc_distribution": "d02f5896495dad3ee1a94894b80b6483aa3a830523dd0d68bb24c847988d2d6b"
     },
     "tools/_memory_core_profile.cpython-314-darwin.so": {
       "upstream": null,
       "production": null,
-      "distribution": "dfc057724245c4ebc076d33603c7b36c85dfe32210c6fdb9fa46cf00dbe12d5b",
+      "distribution": "362d8e30c2462436b2ca1be9927256844680285441b9f6106f0169def10fec2a",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -669,7 +707,8 @@
       "earlier_distribution": null,
       "legacy_distribution": null,
       "mac313_distribution": null,
-      "mac314_distribution": "05e0e9244cd918060a51a98118fcaa239b768dfca6ffc8dcbb15c90847a58411"
+      "mac314_distribution": "05e0e9244cd918060a51a98118fcaa239b768dfca6ffc8dcbb15c90847a58411",
+      "mac_bc_distribution": "dfc057724245c4ebc076d33603c7b36c85dfe32210c6fdb9fa46cf00dbe12d5b"
     }
   },
   "ag_sync_previous_manifest": "de483bcc59b4decf1ab1edd2866f6a3228a3fd67936e7ea4afcb4b4aec9a11c2",
@@ -684,5 +723,6 @@
   "deferred_receipt_previous_manifest": "cb75cde6805862d0510239e0d9e015522b332069bcfdb2bce8aee3f3f9e338c7",
   "source_previous_manifest": "d3ad0228b2292e88faf8c8627684deb4536472fd3c10af641bedc540e8bacda9",
   "mac313_manifest": "01ab4621fb9ff2bc198ec04424944eac4f69897a3c9507e617eb87de539e6b1e",
-  "mac314_manifest": "a0193325b7f093bb13b57571c411826968367466876b0fb7a31cadc18f577dec"
+  "mac314_manifest": "a0193325b7f093bb13b57571c411826968367466876b0fb7a31cadc18f577dec",
+  "mac_bc_manifest": "7f3589bfb31bb06ac3027b0b408125f92034600e981c16ddac8df087a94ad139"
 }

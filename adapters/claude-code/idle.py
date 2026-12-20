@@ -52,20 +52,86 @@ def exited(db, host, run, ok):
                          cwd=host, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 
 
-def current(c, db, row):
+def current(c, db, row, retry=False):
     path = Path(row["path"])
     if not path.is_file() or not Path(row["cwd"]).is_dir():
         return False
     stat = path.stat()
-    last = db.execute("SELECT max(rowid) FROM events WHERE sid=?", (row["sid"],)).fetchone()[0]
-    return (row["ended"] == last and row["binding"] == binding(c.HOST)
-            and row["stamp"] == stat.st_mtime_ns and row["size"] == stat.st_size)
+    last = db.execute("SELECT rowid,event FROM events WHERE sid=? AND event!='IdleFailure' "
+                      "ORDER BY rowid DESC LIMIT 1", (row["sid"],)).fetchone()
+    # The isolated review runs on a transcript copy but emits hooks under
+    # the same session id. Its SessionEnd must not invalidate a frozen batch.
+    cycle = c.cycles.active(db, row["sid"])
+    if (row["binding"] != binding(c.HOST) or row["stamp"] != stat.st_mtime_ns
+            or row["size"] != stat.st_size or not last):
+        return False
+    if last[0] == row["ended"]:
+        return True
+    if not cycle or not cycle["boundary"].startswith("claude-idle:"):
+        return False
+    # A crashed shadow may not emit SessionEnd. Keep its original task until
+    # explicit retry after the user has closed the session, or a final receipt.
+    if last[1] != "SessionEnd" and not retry:
+        if receipt(c, db, row["sid"], cycle):
+            return False
+        raise ReceiptPending()
+    return True
 
 
-def resume(c, db, row):
+class ReceiptPending(Exception):
+    pass
+
+
+def receipt(c, db, sid, cycle):
+    """Only a confirmed, unsubmitted original batch can authorize a launch."""
+    from memory_core.native import Snapshot
+    batch = cycle["batch"]
+    snap = Snapshot(sid, cycle["boundary"], "idle-status", "", "claude-code", [], 0, False)
+    with c.control() as ctl:
+        status = ctl.call_bound("status", {"batch": batch}, snap)["batches"][0]
+        if status.get("batch") != batch or status.get("boundary") != cycle["boundary"]:
+            raise ReceiptPending()
+        if status.get("complete") is True:
+            db.execute("UPDATE cycles SET phase='sealed' WHERE sid=? AND batch=? AND phase='review'",
+                       (sid, batch))
+            db.commit()
+            return True
+        if (status.get("complete") is not False or status.get("remote") != "unsubmitted"
+                or ctl.batch(batch)["payload"] is not None):
+            raise ReceiptPending()
+    return False
+
+
+def recover_cycle(c, db, row, path):
+    """Recover a prepare committed by Core before the host recorded its cycle."""
+    sid = row["sid"]
+    cycle = c.cycles.active(db, sid)
+    if cycle:
+        return cycle
+    rows, _, _ = c.history(path, sid, db)
+    last = next((r for r in reversed(rows) if r["timestamp"] <= row["stop"]), None)
+    if last:
+        boundary = "claude-idle:" + last["message_uid"]
+        with c.control() as ctl:
+            prior = ctl.db.execute("SELECT id FROM batches WHERE thread=? AND boundary=? "
+                                   "AND trigger='scheduled'", (sid, boundary)).fetchone()
+        if prior:
+            db.execute("INSERT OR IGNORE INTO cycles VALUES(?,?,?,'review',NULL,NULL)",
+                       (sid, boundary, prior[0]))
+            db.commit()
+            return c.cycles.active(db, sid)
+    return c.cycles.rotation(db, sid, path, c.history, c.control, False, c.CAPS, idle_before=row["stop"])
+
+
+def resume(c, db, row, retry=False):
     import launch
     sid, path = row["sid"], Path(row["path"])
-    if not current(c, db, row) or c.cycles.active(db, sid):
+    if not current(c, db, row, retry):
+        return
+    cycle = recover_cycle(c, db, row, path)
+    if not cycle or cycle["phase"] != "review" or not cycle["boundary"].startswith("claude-idle:"):
+        return
+    if receipt(c, db, sid, cycle):
         return
     model = None
     with path.open("rb") as stream:
@@ -74,7 +140,7 @@ def resume(c, db, row):
             if item.get("type") == "assistant" and not item.get("isSidechain") and item.get("sessionId") == sid:
                 model = item["message"].get("model")
     if not model or model.startswith("<"):
-        return
+        raise ValueError("Missing assistant model")
     with tempfile.TemporaryDirectory(dir=c.HOST, prefix="idle-") as temp:
         shadow = Path(temp)
         target = shadow / "profile/projects" / path.parent.name / path.name
@@ -102,56 +168,75 @@ def resume(c, db, row):
             def __str__(self):
                 return str(shadow)
 
-        if not current(c, db, row):
-            return
-        cycle = c.cycles.rotation(db, sid, path, c.history, c.control, False, c.CAPS, idle_before=row["stop"])
-        if not cycle or cycle["phase"] != "review" or not cycle["boundary"].startswith("claude-idle:"):
-            return
-        if not current(c, db, row):
+        if not current(c, db, row, retry):
             return
         tools = ",".join(c.PREFIX + name for name in ("prepare", "submit", "status", "source"))
         os.environ["MC_CLAUDE_IDLE"] = sid
         try:
-            launch.main(Profile(), ["--workdir", row["cwd"], "-p", "--resume", sid, "--model", model,
-                                    "--tools", "Read", "--allowedTools", tools, "--", c.NOTICE + cycle["batch"]])
+            try:
+                code = launch.main(Profile(), ["--workdir", row["cwd"], "-p", "--resume", sid, "--model", model,
+                                              "--tools", "Read", "--allowedTools", tools, "--", c.NOTICE + cycle["batch"]])
+            except Exception:
+                if receipt(c, db, sid, cycle):
+                    return
+                raise
+            if not receipt(c, db, sid, cycle):
+                if code:
+                    raise ChildProcessError("Claude exited without a receipt")
+                raise ReceiptPending()
         finally:
             os.environ.pop("MC_CLAUDE_IDLE", None)
-        c.cycles.rotation(db, sid, path, c.history, c.control, False, c.CAPS)
 
 
-def wait(c):
+def wait(c, *, retry=False):
     # At most one sleeper per profile, stopped as soon as its queue is empty.
+    initial = binding(c.HOST)
     import msvcrt
     with (c.HOST / "idle.lock").open("a+b") as lock:
         try:
             msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
         except OSError:
+            if retry:
+                print("Unreset idle: a worker is already running.", file=sys.stderr)
+                return 1
             return
+        failed = set()
         while binding(c.HOST) == initial and c.BIND.get("idle") is True:
             with c.ledger() as db:
-                row = db.execute("SELECT * FROM idle_cli WHERE host=? AND ready=1 ORDER BY stop LIMIT 1",
-                                 (str(c.HOST),)).fetchone()
+                table(db)
+                row = next((r for r in db.execute("SELECT * FROM idle_cli WHERE host=? AND ready=1 ORDER BY stop",
+                                                  (str(c.HOST),)) if (r["sid"], r["ended"]) not in failed), None)
                 if not row:
-                    return
+                    return int(bool(failed))
                 seconds = c.policy.load_policy()["automatic_review"]["idle_seconds"]
                 if type(seconds) is not int or seconds < 1:
                     return
                 delay = row["stop"] + seconds - time.time()
                 if delay <= 0:
-                    if db.execute("DELETE FROM idle_cli WHERE host=? AND sid=? AND ended=?",
-                                  (str(c.HOST),row["sid"],row["ended"])).rowcount:
-                        db.commit()
-                        try:
-                            resume(c, db, row)
-                        except Exception as exc:
-                            c.record(db, row["sid"], "IdleFailure", type(exc).__name__)
+                    try:
+                        resume(c, db, row, retry=retry)
+                    except Exception as exc:
+                        db.rollback()
+                        failed.add((row["sid"], row["ended"]))
+                        cycle = c.cycles.active(db, row["sid"])
+                        batch = cycle["batch"] if cycle else "-"
+                        detail = type(exc).__name__ + " batch=" + batch
+                        c.record(db, row["sid"], "IdleFailure", detail)
+                        with (c.HOST / "idle-review.log").open("a", encoding="utf-8") as log:
+                            print(time.strftime("%Y-%m-%d %H:%M:%S"), "IdleFailure", row["sid"], detail,
+                                  "Check the original receipt. Retry with --unreset-idle-retry.", file=log)
+                        print("Unreset idle: " + detail, file=sys.stderr)
+                    else:
+                        db.execute("DELETE FROM idle_cli WHERE host=? AND sid=? AND ended=? AND run=?",
+                                   (str(c.HOST), row["sid"], row["ended"], row["run"]))
                     continue
+            if retry:
+                return int(bool(failed))
             time.sleep(min(60, delay))
 
 
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import entry
-    initial = binding(entry.HOST)
-    wait(entry)
+    sys.exit(wait(entry, retry=sys.argv[2] == "retry"))
 

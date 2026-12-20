@@ -1,6 +1,6 @@
 {
   "id": "gemini-app",
-  "label": "Gemini App（选配）",
+  "label": "Unreset MCP（选配）",
   "default_host": "~/Unreset-Gemini",
   "optional": true
 }

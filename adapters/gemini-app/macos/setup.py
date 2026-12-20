@@ -1,4 +1,4 @@
-"""Register a role-bound Gemini App connector on macOS."""
+"""Register a role-bound Unreset MCP connector on macOS."""
 
 from hashlib import sha256
 import json
@@ -18,7 +18,7 @@ def read(path, default=None):
 
 def write(path, data):
     if path.resolve() != path or path.parent.resolve() != path.parent:
-        raise ValueError("Redirected Gemini App profile path.")
+        raise ValueError("Redirected Unreset MCP profile path.")
     if path.is_file() and path.read_bytes() == data:
         return
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -52,10 +52,10 @@ def install(root, host, role, python):
     if previous is not None:
         if (any(previous.get(key) != value for key, value in data.items())
                 or previous.get("instance", previous.get("container")) != identity):
-            raise ValueError("This Gemini App profile belongs to another product or role.")
+            raise ValueError("This Unreset MCP profile belongs to another product or role.")
     data["instance"] = identity
     if previous is None and host.is_dir() and any(host.iterdir()):
-        raise ValueError("Choose an empty directory for a new Gemini App profile.")
+        raise ValueError("Choose an empty directory for a new Unreset MCP profile.")
     policy = read(root / "core/config/policy.json", {})
     language = "en" if policy.get("language") == "en" else "zh"
     profiles = read(root / "core/config/roles.json", {})
@@ -69,7 +69,10 @@ def install(root, host, role, python):
     save(marker, data)
     for name in ASSETS:
         target = host / name
-        template = (adapter / name).read_text("utf-8")
+        asset = adapter / name
+        if language == "en":
+            asset = root / "locales/en/adapters/gemini-app" / name
+        template = asset.read_text("utf-8")
         content = template.replace("@ROLE@", role).replace("@ARCHIVES@", archives).encode("utf-8")
         digest = sha256(content).hexdigest()
         if target.is_file() and sha256(target.read_bytes()).hexdigest() not in (hashes.get(name), digest):
@@ -84,6 +87,6 @@ def install(root, host, role, python):
         command.chmod(0o700)
     save(marker, data)
     if language == "en":
-        print("Gemini App prepared. Open guide.md or run Start-Gemini-App.command in the profile when ready.")
+        print("Unreset MCP prepared. Open guide.md or run Start-Gemini-App.command in the profile when ready.")
     else:
-        print("Gemini App 选配已就绪。请在配置目录打开 guide.md，需要时运行 Start-Gemini-App.command。")
+        print("Unreset MCP 选配已就绪。请在配置目录打开 guide.md，需要时运行 Start-Gemini-App.command。")

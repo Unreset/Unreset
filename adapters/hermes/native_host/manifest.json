@@ -13,7 +13,8 @@
       "previous_release_distribution": "0874facd32eef6279d3e746cc1d5baf73630fd4273fc90ffbbd01f4b2e23fec2",
       "baseline_112_distribution": "0874facd32eef6279d3e746cc1d5baf73630fd4273fc90ffbbd01f4b2e23fec2",
       "ag_sync_previous_distribution": "0874facd32eef6279d3e746cc1d5baf73630fd4273fc90ffbbd01f4b2e23fec2",
-      "opt_pack_c_previous_distribution": "0874facd32eef6279d3e746cc1d5baf73630fd4273fc90ffbbd01f4b2e23fec2"
+      "opt_pack_c_previous_distribution": "0874facd32eef6279d3e746cc1d5baf73630fd4273fc90ffbbd01f4b2e23fec2",
+      "windows112_distribution": "0874facd32eef6279d3e746cc1d5baf73630fd4273fc90ffbbd01f4b2e23fec2"
     },
     "agent/context_compressor.py": {
       "upstream": "932180e738e02ff90c62a1175db3ee0727b922f835583e6a4862e111d0eec1b2",
@@ -28,7 +29,8 @@
       "opt_pack_c_previous_distribution": "e9f8739322dffd911ba62def681f831cdca5aa71ce412a815beac60ac650c364",
       "autonomy_previous_distribution": "e9f8739322dffd911ba62def681f831cdca5aa71ce412a815beac60ac650c364",
       "maintenance_previous_distribution": "e9f8739322dffd911ba62def681f831cdca5aa71ce412a815beac60ac650c364",
-      "wave2_previous_distribution": "e9f8739322dffd911ba62def681f831cdca5aa71ce412a815beac60ac650c364"
+      "wave2_previous_distribution": "e9f8739322dffd911ba62def681f831cdca5aa71ce412a815beac60ac650c364",
+      "windows112_distribution": "e9f8739322dffd911ba62def681f831cdca5aa71ce412a815beac60ac650c364"
     },
     "agent/memory_authoring_scope.py": {
       "upstream": null,
@@ -40,7 +42,8 @@
       "previous_release_distribution": "4bbcf58c2e2424b2b6578df9a713d54fd8699c3b95d498cb60fd69de545a2f92",
       "baseline_112_distribution": "4bbcf58c2e2424b2b6578df9a713d54fd8699c3b95d498cb60fd69de545a2f92",
       "ag_sync_previous_distribution": "4bbcf58c2e2424b2b6578df9a713d54fd8699c3b95d498cb60fd69de545a2f92",
-      "opt_pack_c_previous_distribution": "4bbcf58c2e2424b2b6578df9a713d54fd8699c3b95d498cb60fd69de545a2f92"
+      "opt_pack_c_previous_distribution": "4bbcf58c2e2424b2b6578df9a713d54fd8699c3b95d498cb60fd69de545a2f92",
+      "windows112_distribution": "4bbcf58c2e2424b2b6578df9a713d54fd8699c3b95d498cb60fd69de545a2f92"
     },
     "agent/memory_control_gate.py": {
       "upstream": null,
@@ -58,7 +61,8 @@
       "wave2_previous_distribution": "fe0c67da0e1d6d80cba86eb1033aec3cb9f2631d7630a94417384c53c17cdaf1",
       "autonomy_previous_distribution": "fe0c67da0e1d6d80cba86eb1033aec3cb9f2631d7630a94417384c53c17cdaf1",
       "maintenance_previous_distribution": "fe0c67da0e1d6d80cba86eb1033aec3cb9f2631d7630a94417384c53c17cdaf1",
-      "source_previous_distribution": "fe0c67da0e1d6d80cba86eb1033aec3cb9f2631d7630a94417384c53c17cdaf1"
+      "source_previous_distribution": "fe0c67da0e1d6d80cba86eb1033aec3cb9f2631d7630a94417384c53c17cdaf1",
+      "windows112_distribution": "77692893c1375f1d51133b74f4c4aaed971e691ca506c232e20984b543f1ccbf"
     },
     "agent/memory_manager.py": {
       "upstream": "c1249f08249e4d05ef176ce85a93ca80392b11df18b1c2cd296d2d21ee3e32e5",
@@ -71,7 +75,8 @@
       "previous_release_distribution": "054b2a6b85f10d4d707e01c73ec7bf1c94c307638968b08d7836541dd252d583",
       "baseline_112_distribution": "054b2a6b85f10d4d707e01c73ec7bf1c94c307638968b08d7836541dd252d583",
       "ag_sync_previous_distribution": "054b2a6b85f10d4d707e01c73ec7bf1c94c307638968b08d7836541dd252d583",
-      "opt_pack_c_previous_distribution": "054b2a6b85f10d4d707e01c73ec7bf1c94c307638968b08d7836541dd252d583"
+      "opt_pack_c_previous_distribution": "054b2a6b85f10d4d707e01c73ec7bf1c94c307638968b08d7836541dd252d583",
+      "windows112_distribution": "ac51420ba8f7c57140cc80488c3af03f1d0072cc6259cb7431b2a23a0900ef04"
     },
     "agent/turn_context.py": {
       "upstream": "541d76f7f9b9a8b0e75c274f018b5c3a6b9416a15cfc4e63782f66751b8c1f80",
@@ -86,7 +91,8 @@
       "opt_pack_c_previous_distribution": "182bfb1605d18d02620bc9f2de6c9b533a8bec27314a148b3ac8d30a241b0f73",
       "autonomy_previous_distribution": "182bfb1605d18d02620bc9f2de6c9b533a8bec27314a148b3ac8d30a241b0f73",
       "maintenance_previous_distribution": "182bfb1605d18d02620bc9f2de6c9b533a8bec27314a148b3ac8d30a241b0f73",
-      "wave2_previous_distribution": "182bfb1605d18d02620bc9f2de6c9b533a8bec27314a148b3ac8d30a241b0f73"
+      "wave2_previous_distribution": "182bfb1605d18d02620bc9f2de6c9b533a8bec27314a148b3ac8d30a241b0f73",
+      "windows112_distribution": "182bfb1605d18d02620bc9f2de6c9b533a8bec27314a148b3ac8d30a241b0f73"
     },
     "agent/turn_context_compaction.py": {
       "upstream": "5bff21fbe3a7064f0e12b61f336b717bc59ae0bab5f5384b775f0e99b4355bd1",
@@ -98,7 +104,8 @@
       "previous_release_distribution": "59153e8a54001606d491bf77b2739d4d77595b00e4b27a6dc1f0c68266f3cfe2",
       "baseline_112_distribution": "59153e8a54001606d491bf77b2739d4d77595b00e4b27a6dc1f0c68266f3cfe2",
       "ag_sync_previous_distribution": "59153e8a54001606d491bf77b2739d4d77595b00e4b27a6dc1f0c68266f3cfe2",
-      "opt_pack_c_previous_distribution": "59153e8a54001606d491bf77b2739d4d77595b00e4b27a6dc1f0c68266f3cfe2"
+      "opt_pack_c_previous_distribution": "59153e8a54001606d491bf77b2739d4d77595b00e4b27a6dc1f0c68266f3cfe2",
+      "windows112_distribution": "59153e8a54001606d491bf77b2739d4d77595b00e4b27a6dc1f0c68266f3cfe2"
     },
     "agent/turn_finalizer.py": {
       "upstream": "44d5b86f2f76c8668cf28ac853b3a29347223ece9e1b3d4ce3abf2fddd1ae49c",
@@ -110,7 +117,8 @@
       "previous_release_distribution": "b7aafc304c1bc76d1cab5c385173ba979a3d74c68800f059e816139880b45a91",
       "baseline_112_distribution": "b7aafc304c1bc76d1cab5c385173ba979a3d74c68800f059e816139880b45a91",
       "ag_sync_previous_distribution": "b7aafc304c1bc76d1cab5c385173ba979a3d74c68800f059e816139880b45a91",
-      "opt_pack_c_previous_distribution": "b7aafc304c1bc76d1cab5c385173ba979a3d74c68800f059e816139880b45a91"
+      "opt_pack_c_previous_distribution": "b7aafc304c1bc76d1cab5c385173ba979a3d74c68800f059e816139880b45a91",
+      "windows112_distribution": "b7aafc304c1bc76d1cab5c385173ba979a3d74c68800f059e816139880b45a91"
     },
     "agent/turn_preflight.py": {
       "upstream": "4d6da43eb1b7f6342b8fee661e9ec58dd77ac7f4c3bd44e13c5901c0b71e1081",
@@ -122,7 +130,8 @@
       "previous_release_distribution": "ac7faf5ca55f8a4d73d5e22250fb3da54800a4c3b527115e631b22a225a2cd96",
       "baseline_112_distribution": "ac7faf5ca55f8a4d73d5e22250fb3da54800a4c3b527115e631b22a225a2cd96",
       "ag_sync_previous_distribution": "b1e9a3d7222d2d87fb1212076e15ffe8748ab9d4001d0df5a03ce07cf3ad453c",
-      "opt_pack_c_previous_distribution": "b1e9a3d7222d2d87fb1212076e15ffe8748ab9d4001d0df5a03ce07cf3ad453c"
+      "opt_pack_c_previous_distribution": "b1e9a3d7222d2d87fb1212076e15ffe8748ab9d4001d0df5a03ce07cf3ad453c",
+      "windows112_distribution": "b1e9a3d7222d2d87fb1212076e15ffe8748ab9d4001d0df5a03ce07cf3ad453c"
     },
     "agent/turn_tool_reply.py": {
       "upstream": null,
@@ -140,7 +149,8 @@
       "wave2_previous_distribution": "8621ae6fc6532506dc03eb930d23aba720ab185892fc112dbbec14b3a39f64d0",
       "autonomy_previous_distribution": "8621ae6fc6532506dc03eb930d23aba720ab185892fc112dbbec14b3a39f64d0",
       "maintenance_previous_distribution": "8621ae6fc6532506dc03eb930d23aba720ab185892fc112dbbec14b3a39f64d0",
-      "source_previous_distribution": "8621ae6fc6532506dc03eb930d23aba720ab185892fc112dbbec14b3a39f64d0"
+      "source_previous_distribution": "8621ae6fc6532506dc03eb930d23aba720ab185892fc112dbbec14b3a39f64d0",
+      "windows112_distribution": "88a0091ed15978caef1a42b618ac350efccc4ef2dadef8edd569eb021a2ce7dd"
     },
     "agent/turn_tool_round.py": {
       "upstream": "4ab3c27d7ac935dd016de77e99e83452e4e0beffe04dce5a5d0998f1b5c11d7f",
@@ -153,7 +163,8 @@
       "baseline_112_distribution": "6cc04caca68e5782f64b5eca7f7ebc6ca889d03924792906415db5016bfcf011",
       "ag_sync_previous_distribution": "6cc04caca68e5782f64b5eca7f7ebc6ca889d03924792906415db5016bfcf011",
       "opt_pack_c_previous_distribution": "6cc04caca68e5782f64b5eca7f7ebc6ca889d03924792906415db5016bfcf011",
-      "deferred_receipt_previous_distribution": "6cc04caca68e5782f64b5eca7f7ebc6ca889d03924792906415db5016bfcf011"
+      "deferred_receipt_previous_distribution": "6cc04caca68e5782f64b5eca7f7ebc6ca889d03924792906415db5016bfcf011",
+      "windows112_distribution": "73c431801a9fa170cabe72b5198123488a9d96ee4d73a611e06e51abc6c2a016"
     },
     "cron/scheduler_provider.py": {
       "upstream": "b8e7d8eba9204dce17d02b59b9195789af4edebdfee6a50c5d6c35ea2f138f2e",
@@ -165,7 +176,8 @@
       "previous_release_distribution": "41470a0733703fd3fc3b37d0d7a6e2b916c131da5e68b3912a513ac27e6f776b",
       "baseline_112_distribution": "41470a0733703fd3fc3b37d0d7a6e2b916c131da5e68b3912a513ac27e6f776b",
       "ag_sync_previous_distribution": "41470a0733703fd3fc3b37d0d7a6e2b916c131da5e68b3912a513ac27e6f776b",
-      "opt_pack_c_previous_distribution": "41470a0733703fd3fc3b37d0d7a6e2b916c131da5e68b3912a513ac27e6f776b"
+      "opt_pack_c_previous_distribution": "41470a0733703fd3fc3b37d0d7a6e2b916c131da5e68b3912a513ac27e6f776b",
+      "windows112_distribution": "41470a0733703fd3fc3b37d0d7a6e2b916c131da5e68b3912a513ac27e6f776b"
     },
     "cron/scheduler_tick.py": {
       "upstream": "17eb6231ddca87224e86704d996ddf8e1dbce7985d0985b6f85bdec77dbd23d3",
@@ -177,7 +189,8 @@
       "previous_release_distribution": "1a5e386c50bf4169678a6ee02f2aef4adfd142243c50ed41f0b34c9e3584091b",
       "baseline_112_distribution": "1a5e386c50bf4169678a6ee02f2aef4adfd142243c50ed41f0b34c9e3584091b",
       "ag_sync_previous_distribution": "1a5e386c50bf4169678a6ee02f2aef4adfd142243c50ed41f0b34c9e3584091b",
-      "opt_pack_c_previous_distribution": "1a5e386c50bf4169678a6ee02f2aef4adfd142243c50ed41f0b34c9e3584091b"
+      "opt_pack_c_previous_distribution": "1a5e386c50bf4169678a6ee02f2aef4adfd142243c50ed41f0b34c9e3584091b",
+      "windows112_distribution": "1a5e386c50bf4169678a6ee02f2aef4adfd142243c50ed41f0b34c9e3584091b"
     },
     "gateway/mc_idle_reminder.py": {
       "upstream": null,
@@ -195,7 +208,8 @@
       "wave2_previous_distribution": "4a0677cad169fac17e11fd59019ecd3780574f14cea205a3b8acec99a24347e5",
       "autonomy_previous_distribution": "4a0677cad169fac17e11fd59019ecd3780574f14cea205a3b8acec99a24347e5",
       "maintenance_previous_distribution": "4a0677cad169fac17e11fd59019ecd3780574f14cea205a3b8acec99a24347e5",
-      "source_previous_distribution": "4a0677cad169fac17e11fd59019ecd3780574f14cea205a3b8acec99a24347e5"
+      "source_previous_distribution": "4a0677cad169fac17e11fd59019ecd3780574f14cea205a3b8acec99a24347e5",
+      "windows112_distribution": "4c892f58318825c1ad931a34d437a6689deb62d664b3d42f830ad66c7ea39677"
     },
     "gateway/run_bootstrap.py": {
       "upstream": "bbe7fd3ef0a7bb2a5396846f670d2bcd3e84d447b103b87417f4552b9249390f",
@@ -207,7 +221,8 @@
       "previous_release_distribution": "81be312f401bbf60ee26f3a22a71a5ff7378de05183ceae172d5f951328b0580",
       "baseline_112_distribution": "81be312f401bbf60ee26f3a22a71a5ff7378de05183ceae172d5f951328b0580",
       "ag_sync_previous_distribution": "81be312f401bbf60ee26f3a22a71a5ff7378de05183ceae172d5f951328b0580",
-      "opt_pack_c_previous_distribution": "81be312f401bbf60ee26f3a22a71a5ff7378de05183ceae172d5f951328b0580"
+      "opt_pack_c_previous_distribution": "81be312f401bbf60ee26f3a22a71a5ff7378de05183ceae172d5f951328b0580",
+      "windows112_distribution": "81be312f401bbf60ee26f3a22a71a5ff7378de05183ceae172d5f951328b0580"
     },
     "gateway/session_automation.py": {
       "upstream": "623ced268132b0088a7352f573eb4f6ccc22e0aca17002d049193b52c7db94bc",
@@ -219,7 +234,8 @@
       "previous_release_distribution": "1e3b736ec1b3e71ebf9701f756e85b83b7188983aaa1ce51d0afd59d8a1d7d25",
       "baseline_112_distribution": "1e3b736ec1b3e71ebf9701f756e85b83b7188983aaa1ce51d0afd59d8a1d7d25",
       "ag_sync_previous_distribution": "1e3b736ec1b3e71ebf9701f756e85b83b7188983aaa1ce51d0afd59d8a1d7d25",
-      "opt_pack_c_previous_distribution": "1e3b736ec1b3e71ebf9701f756e85b83b7188983aaa1ce51d0afd59d8a1d7d25"
+      "opt_pack_c_previous_distribution": "1e3b736ec1b3e71ebf9701f756e85b83b7188983aaa1ce51d0afd59d8a1d7d25",
+      "windows112_distribution": "1e3b736ec1b3e71ebf9701f756e85b83b7188983aaa1ce51d0afd59d8a1d7d25"
     },
     "gateway/session_envelope.py": {
       "upstream": "1d59d989d577eed58f24fec48a68f88b76852eb69084e21fc888181eeb3e3522",
@@ -231,7 +247,8 @@
       "previous_release_distribution": "a518477a67b8ed2e78a8c3f6de8c3bb6037b466f41dd1b61d838d974c058aea0",
       "baseline_112_distribution": "a518477a67b8ed2e78a8c3f6de8c3bb6037b466f41dd1b61d838d974c058aea0",
       "ag_sync_previous_distribution": "a518477a67b8ed2e78a8c3f6de8c3bb6037b466f41dd1b61d838d974c058aea0",
-      "opt_pack_c_previous_distribution": "a518477a67b8ed2e78a8c3f6de8c3bb6037b466f41dd1b61d838d974c058aea0"
+      "opt_pack_c_previous_distribution": "a518477a67b8ed2e78a8c3f6de8c3bb6037b466f41dd1b61d838d974c058aea0",
+      "windows112_distribution": "a518477a67b8ed2e78a8c3f6de8c3bb6037b466f41dd1b61d838d974c058aea0"
     },
     "tools/hot_memory_access.py": {
       "upstream": null,
@@ -249,7 +266,8 @@
       "b_late_tools_previous_distribution": "9ca16363ab000ec00de6d8f92e458367246ff6db8c69312b3674bd47f0ed2ab3",
       "wave2_previous_distribution": "9ca16363ab000ec00de6d8f92e458367246ff6db8c69312b3674bd47f0ed2ab3",
       "autonomy_previous_distribution": "9ca16363ab000ec00de6d8f92e458367246ff6db8c69312b3674bd47f0ed2ab3",
-      "source_previous_distribution": "9ca16363ab000ec00de6d8f92e458367246ff6db8c69312b3674bd47f0ed2ab3"
+      "source_previous_distribution": "9ca16363ab000ec00de6d8f92e458367246ff6db8c69312b3674bd47f0ed2ab3",
+      "windows112_distribution": "a5a481ae873680ec72220bebfcd8ef2acb6eef63d4d2c50d4e7a3d6887220995"
     },
     "tools/hot_memory_io.py": {
       "upstream": null,
@@ -263,11 +281,12 @@
       "maintenance_previous_distribution": "47a12edd25655a3e0752ae6dbf20903e9264f223bff389319e88d65c121fcf39",
       "ag_sync_previous_distribution": "47a12edd25655a3e0752ae6dbf20903e9264f223bff389319e88d65c121fcf39",
       "opt_pack_c_previous_distribution": "ebde7e16873f108116aad8351e272615236950d07feaea3b49a2300340ae2ff9",
-      "deferred_receipt_previous_distribution": "f8a218690393ca4c4793142a183e2f1b61c5ce21d9fe355a502db8edf5a1897c",
-      "b_late_tools_previous_distribution": "f8a218690393ca4c4793142a183e2f1b61c5ce21d9fe355a502db8edf5a1897c",
-      "wave2_previous_distribution": "f8a218690393ca4c4793142a183e2f1b61c5ce21d9fe355a502db8edf5a1897c",
-      "autonomy_previous_distribution": "f8a218690393ca4c4793142a183e2f1b61c5ce21d9fe355a502db8edf5a1897c",
-      "source_previous_distribution": "f8a218690393ca4c4793142a183e2f1b61c5ce21d9fe355a502db8edf5a1897c"
+      "deferred_receipt_previous_distribution": "ebde7e16873f108116aad8351e272615236950d07feaea3b49a2300340ae2ff9",
+      "b_late_tools_previous_distribution": "ebde7e16873f108116aad8351e272615236950d07feaea3b49a2300340ae2ff9",
+      "wave2_previous_distribution": "ebde7e16873f108116aad8351e272615236950d07feaea3b49a2300340ae2ff9",
+      "autonomy_previous_distribution": "ebde7e16873f108116aad8351e272615236950d07feaea3b49a2300340ae2ff9",
+      "source_previous_distribution": "ebde7e16873f108116aad8351e272615236950d07feaea3b49a2300340ae2ff9",
+      "windows112_distribution": "b868058fceb214fe14c8241a3b354ceb8d353590ccee8583f1974edf6b433ec2"
     },
     "tools/memory_core_profile.py": {
       "upstream": null,
@@ -280,12 +299,13 @@
       "baseline_112_distribution": "2738c44b5233cbba4602835be13fded8910d961aa050769acdf8fa087084c9d4",
       "ag_sync_previous_distribution": "2738c44b5233cbba4602835be13fded8910d961aa050769acdf8fa087084c9d4",
       "opt_pack_c_previous_distribution": "2738c44b5233cbba4602835be13fded8910d961aa050769acdf8fa087084c9d4",
-      "deferred_receipt_previous_distribution": "92a251ba81a0ec78e7334a886afd019b3e783b19cd7ca2f7df6ece4962362a63",
-      "b_late_tools_previous_distribution": "92a251ba81a0ec78e7334a886afd019b3e783b19cd7ca2f7df6ece4962362a63",
-      "wave2_previous_distribution": "92a251ba81a0ec78e7334a886afd019b3e783b19cd7ca2f7df6ece4962362a63",
-      "autonomy_previous_distribution": "92a251ba81a0ec78e7334a886afd019b3e783b19cd7ca2f7df6ece4962362a63",
-      "maintenance_previous_distribution": "92a251ba81a0ec78e7334a886afd019b3e783b19cd7ca2f7df6ece4962362a63",
-      "source_previous_distribution": "92a251ba81a0ec78e7334a886afd019b3e783b19cd7ca2f7df6ece4962362a63"
+      "deferred_receipt_previous_distribution": "2738c44b5233cbba4602835be13fded8910d961aa050769acdf8fa087084c9d4",
+      "b_late_tools_previous_distribution": "2738c44b5233cbba4602835be13fded8910d961aa050769acdf8fa087084c9d4",
+      "wave2_previous_distribution": "2738c44b5233cbba4602835be13fded8910d961aa050769acdf8fa087084c9d4",
+      "autonomy_previous_distribution": "2738c44b5233cbba4602835be13fded8910d961aa050769acdf8fa087084c9d4",
+      "maintenance_previous_distribution": "2738c44b5233cbba4602835be13fded8910d961aa050769acdf8fa087084c9d4",
+      "source_previous_distribution": "2738c44b5233cbba4602835be13fded8910d961aa050769acdf8fa087084c9d4",
+      "windows112_distribution": "e2216992ea8a352ff799e2fd53f691b55d80069a7567d686a7f0e6459a32cd64"
     },
     "tools/memory_tool.py": {
       "upstream": "00c86420cb4d824dbfe2806b1f748a1fc182b8c11ea2f902e8b77d3d035624dd",
@@ -300,7 +320,8 @@
       "maintenance_previous_distribution": "c5d716ebc386b1c4d746e9d1bc1bea1cc7ebcf769da473c6c42a88456a712a94",
       "ag_sync_previous_distribution": "c5d716ebc386b1c4d746e9d1bc1bea1cc7ebcf769da473c6c42a88456a712a94",
       "wave2_previous_distribution": "2e7d80ff93d24b4d179b0c744f2916775f85bddf266330f2d526c64cb7844ac3",
-      "opt_pack_c_previous_distribution": "359d2c957af6c7d150a846c8ff694e39b7d27aae730b215bc8805ab986bb9f95"
+      "opt_pack_c_previous_distribution": "359d2c957af6c7d150a846c8ff694e39b7d27aae730b215bc8805ab986bb9f95",
+      "windows112_distribution": "359d2c957af6c7d150a846c8ff694e39b7d27aae730b215bc8805ab986bb9f95"
     },
     "tools/memory_tool_store.py": {
       "upstream": "0f665c95fcf44e3115c7a625622885e20254418b414a92a1f8570d1300e9fc31",
@@ -312,7 +333,8 @@
       "previous_release_distribution": "457f259e52260d918e8d85c1cd95b00742ac7df29fdb2afcde88305775bd498e",
       "baseline_112_distribution": "c4d53ddbd0a3dc84171456150ab90721c7d978a856077b05af620aff13d71118",
       "ag_sync_previous_distribution": "c4d53ddbd0a3dc84171456150ab90721c7d978a856077b05af620aff13d71118",
-      "opt_pack_c_previous_distribution": "c4d53ddbd0a3dc84171456150ab90721c7d978a856077b05af620aff13d71118"
+      "opt_pack_c_previous_distribution": "c4d53ddbd0a3dc84171456150ab90721c7d978a856077b05af620aff13d71118",
+      "windows112_distribution": "c4d53ddbd0a3dc84171456150ab90721c7d978a856077b05af620aff13d71118"
     },
     "tools/skills_tool.py": {
       "upstream": "0b6fbd304a6fff74c3e1afee3e959985b2205dc1926c7474ca5cc7a8bd8ea107",
@@ -324,7 +346,8 @@
       "previous_release_distribution": "5fee2f2b0e64fa049e4cbfb04c3de014a94ae301629ea2669cde245c3ec42d19",
       "baseline_112_distribution": "5fee2f2b0e64fa049e4cbfb04c3de014a94ae301629ea2669cde245c3ec42d19",
       "ag_sync_previous_distribution": "5fee2f2b0e64fa049e4cbfb04c3de014a94ae301629ea2669cde245c3ec42d19",
-      "opt_pack_c_previous_distribution": "5fee2f2b0e64fa049e4cbfb04c3de014a94ae301629ea2669cde245c3ec42d19"
+      "opt_pack_c_previous_distribution": "5fee2f2b0e64fa049e4cbfb04c3de014a94ae301629ea2669cde245c3ec42d19",
+      "windows112_distribution": "5fee2f2b0e64fa049e4cbfb04c3de014a94ae301629ea2669cde245c3ec42d19"
     },
     "tools/write_approval.py": {
       "upstream": "8d8a15d29a73dceb2e8cf76f613d59d91115314c908a8086ffe1c72572382c7f",
@@ -336,7 +359,8 @@
       "previous_release_distribution": "9253dfec249d399b4f5850882751892fdedbc2f26906bad92f2337376b81638d",
       "baseline_112_distribution": "9253dfec249d399b4f5850882751892fdedbc2f26906bad92f2337376b81638d",
       "ag_sync_previous_distribution": "9253dfec249d399b4f5850882751892fdedbc2f26906bad92f2337376b81638d",
-      "opt_pack_c_previous_distribution": "9253dfec249d399b4f5850882751892fdedbc2f26906bad92f2337376b81638d"
+      "opt_pack_c_previous_distribution": "9253dfec249d399b4f5850882751892fdedbc2f26906bad92f2337376b81638d",
+      "windows112_distribution": "9253dfec249d399b4f5850882751892fdedbc2f26906bad92f2337376b81638d"
     },
     "agent/system_prompt.py": {
       "upstream": "8476330bb0f30b05f135f3174da7ff967f07247eb5103e5a837a0d42d585b9b8",
@@ -351,7 +375,8 @@
       "opt_pack_c_previous_distribution": "2e27ebb66d78555bf5fb2559350553544038f1e63985122f29aa5f7cb7186c39",
       "autonomy_previous_distribution": "2e27ebb66d78555bf5fb2559350553544038f1e63985122f29aa5f7cb7186c39",
       "maintenance_previous_distribution": "2e27ebb66d78555bf5fb2559350553544038f1e63985122f29aa5f7cb7186c39",
-      "wave2_previous_distribution": "2e27ebb66d78555bf5fb2559350553544038f1e63985122f29aa5f7cb7186c39"
+      "wave2_previous_distribution": "2e27ebb66d78555bf5fb2559350553544038f1e63985122f29aa5f7cb7186c39",
+      "windows112_distribution": "5c61a0a39635a5c110af648b73bdf7db06e49e46f47419134b2c9da77dbdafac"
     },
     "gateway/run.py": {
       "upstream": "680c3c2cea322293f10ed52dd5a98546128a971623bad2d03c0e53052c649fb2",
@@ -363,7 +388,8 @@
       "previous_release_distribution": "de2b7fe1da14f6ab398203aa4404b3dbf80deda530f1381b1a27ecfd6a17c7b3",
       "baseline_112_distribution": "de2b7fe1da14f6ab398203aa4404b3dbf80deda530f1381b1a27ecfd6a17c7b3",
       "ag_sync_previous_distribution": "de2b7fe1da14f6ab398203aa4404b3dbf80deda530f1381b1a27ecfd6a17c7b3",
-      "opt_pack_c_previous_distribution": "de2b7fe1da14f6ab398203aa4404b3dbf80deda530f1381b1a27ecfd6a17c7b3"
+      "opt_pack_c_previous_distribution": "de2b7fe1da14f6ab398203aa4404b3dbf80deda530f1381b1a27ecfd6a17c7b3",
+      "windows112_distribution": "de2b7fe1da14f6ab398203aa4404b3dbf80deda530f1381b1a27ecfd6a17c7b3"
     },
     "gateway/run_turn_hygiene.py": {
       "upstream": "ce9d47df93e786da4547b2bf019e608bf553f893c877a6d2d22c72a05da4cf64",
@@ -375,12 +401,13 @@
       "previous_release_distribution": "67fb76a8d83f49ba3899652fe2e1fb9c334c7f08620808fbdab391ef655a96c7",
       "baseline_112_distribution": "67fb76a8d83f49ba3899652fe2e1fb9c334c7f08620808fbdab391ef655a96c7",
       "ag_sync_previous_distribution": "67fb76a8d83f49ba3899652fe2e1fb9c334c7f08620808fbdab391ef655a96c7",
-      "opt_pack_c_previous_distribution": "67fb76a8d83f49ba3899652fe2e1fb9c334c7f08620808fbdab391ef655a96c7"
+      "opt_pack_c_previous_distribution": "67fb76a8d83f49ba3899652fe2e1fb9c334c7f08620808fbdab391ef655a96c7",
+      "windows112_distribution": "67fb76a8d83f49ba3899652fe2e1fb9c334c7f08620808fbdab391ef655a96c7"
     },
     "agent/_memory_control_gate.cp311-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "2abcbb7d3a83955ebd6d1475018d33ec0dc1f1beaf5cc7f93a58508c6ab8acb6",
+      "distribution": "d58e7218117961479f8d0e2f9d7daacd15269d37bdf34e3d6194600efd4d7e56",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -393,12 +420,13 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "2abcbb7d3a83955ebd6d1475018d33ec0dc1f1beaf5cc7f93a58508c6ab8acb6"
     },
     "agent/_memory_control_gate.cp312-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "11ae092202e9b48b9bdb0952c7d1865e2d4d58a569ab93f168aa7f2c423ffea5",
+      "distribution": "8338cb9f5104efcbbb31c69a327f7f4bc76abf16a83184bcc466410bb030b2b4",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -411,12 +439,13 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "11ae092202e9b48b9bdb0952c7d1865e2d4d58a569ab93f168aa7f2c423ffea5"
     },
     "agent/_memory_control_gate.cp313-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "3ce0852afbcb171c742f4e3bc50429017d7f717ea17b5100821f3e6fa4430269",
+      "distribution": "930b799a082a79dccda1b904e7389e5f80801dbfd6c636c3c192d335d3bada15",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -429,12 +458,13 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "3ce0852afbcb171c742f4e3bc50429017d7f717ea17b5100821f3e6fa4430269"
     },
     "agent/_memory_control_gate.cp314-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "9a0f5d09019f78f67b378f98e55f0edd289c21baa249bfe81a9bc12e65c60a83",
+      "distribution": "cffa93bd989de62bc45bd0592b8979623a5e76268f47c61b409bbcad7529ba3a",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -447,7 +477,8 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "9a0f5d09019f78f67b378f98e55f0edd289c21baa249bfe81a9bc12e65c60a83"
     },
     "agent/_turn_tool_reply.cp311-win_amd64.pyd": {
       "upstream": null,
@@ -465,7 +496,8 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "734aae8d7c5f727933666b60de0f547351a1d07f3ff0220bbadec44627674272"
     },
     "agent/_turn_tool_reply.cp312-win_amd64.pyd": {
       "upstream": null,
@@ -483,7 +515,8 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "f7908ccd2d926848c5e7c9bae1bc7cfccaa35d1763563d0b8b968e241017948f"
     },
     "agent/_turn_tool_reply.cp313-win_amd64.pyd": {
       "upstream": null,
@@ -501,7 +534,8 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "6f2d5a1ede6473e10cf1f3c4bf3394b6a11120db6aba6f5c35aa928ccc05956d"
     },
     "agent/_turn_tool_reply.cp314-win_amd64.pyd": {
       "upstream": null,
@@ -519,12 +553,13 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "0425a223271f3907ae19177de2627a858c56323c9247b128d0da1a950761212a"
     },
     "gateway/_mc_idle_reminder.cp311-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "31e9d2bb30d5292d7062a5082d836569507e81076bed513ab496a4239178364d",
+      "distribution": "2133172f11aada212a0d7c668793610238d3e20e7a6512ced63aea0cce43b309",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -537,12 +572,13 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "31e9d2bb30d5292d7062a5082d836569507e81076bed513ab496a4239178364d"
     },
     "gateway/_mc_idle_reminder.cp312-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "04b7ef36a5eacdbcad8a1c59684212402f0f3de19cc8425ef86bb6a9394d00e0",
+      "distribution": "5626baf27e62f5c30db9388ff24761816d8b8d817ac019d2d4468ec07ed11e32",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -555,12 +591,13 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "04b7ef36a5eacdbcad8a1c59684212402f0f3de19cc8425ef86bb6a9394d00e0"
     },
     "gateway/_mc_idle_reminder.cp313-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "77447ce363d96e8f1ffa81900428ab2be442cf3498db5e1dd8f4d01e3d4ec2ab",
+      "distribution": "13e333981fc4cb329fab93037fb2cd83c82418c243a029028aea528615559e15",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -573,12 +610,13 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "77447ce363d96e8f1ffa81900428ab2be442cf3498db5e1dd8f4d01e3d4ec2ab"
     },
     "gateway/_mc_idle_reminder.cp314-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "fa705405d77768becb721fc74657bf39a77d51a0125613f7517a97651281ae4a",
+      "distribution": "d985740b58fe3663dac1ff417e0e3c9478fd0aad1af589709e662045f9031465",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -591,7 +629,8 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "fa705405d77768becb721fc74657bf39a77d51a0125613f7517a97651281ae4a"
     },
     "tools/_hot_memory_access.cp311-win_amd64.pyd": {
       "upstream": null,
@@ -609,7 +648,8 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "c6ac12d7e13db2d0e96c3d2b6fda54aa78b5236e2c7a0b15935368e24912b67d"
     },
     "tools/_hot_memory_access.cp312-win_amd64.pyd": {
       "upstream": null,
@@ -627,7 +667,8 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "13939062aab14a99f5655d4a725d1800dfa3f6c2eaa8205cd1aab93bac0cbe1d"
     },
     "tools/_hot_memory_access.cp313-win_amd64.pyd": {
       "upstream": null,
@@ -645,7 +686,8 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "c5d3b6a25248d17b97429f8034de8b800b01a23542b497f8c0b49ed2d6b99711"
     },
     "tools/_hot_memory_access.cp314-win_amd64.pyd": {
       "upstream": null,
@@ -663,12 +705,13 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "37ab9e0e410d308f6d69ee44174ab5b8f4d9710fda63b46418622e01fbcc9fa3"
     },
     "tools/_hot_memory_io.cp311-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "a9bef312443b700b780861a375c021e0089a62112b8740bf60f4396f4eb1837d",
+      "distribution": "71206478a5d6607d32b591c546e64d7151c6e5c921c5b73fb67b2ddcc67cc775",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -681,12 +724,13 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "71206478a5d6607d32b591c546e64d7151c6e5c921c5b73fb67b2ddcc67cc775"
     },
     "tools/_hot_memory_io.cp312-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "1205026dd818632e0bdf07d23772b56da67b04a71e7e2341e08d1df44c3c4b57",
+      "distribution": "0fb03d76ea7e135797f8f9a24ba09ae2b5821b16cc8d74739187fada37ab47cf",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -699,12 +743,13 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "0fb03d76ea7e135797f8f9a24ba09ae2b5821b16cc8d74739187fada37ab47cf"
     },
     "tools/_hot_memory_io.cp313-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "0b0ea7c276ef8a9e610478cee07f250ae56c30c9f3052e91919306968434c598",
+      "distribution": "5a805e91475c89493f0a957e34ea58a75719843c6680252d91309cffe84a8c8f",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -717,12 +762,13 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "5a805e91475c89493f0a957e34ea58a75719843c6680252d91309cffe84a8c8f"
     },
     "tools/_hot_memory_io.cp314-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "16abe2ba71d1fc53ca45253938c8ebcf0d91b6a4377141a3bb4ee4d571b7b7ec",
+      "distribution": "2726114254158d90963cd989feacd77f80b54420c58b737399faa7eda2b06fc3",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -735,12 +781,13 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "2726114254158d90963cd989feacd77f80b54420c58b737399faa7eda2b06fc3"
     },
     "tools/_memory_core_profile.cp311-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "5f61670c6cf5664bc6ec69b3f3930fc305bc507cf5a4b37fefb46f7c88b312fc",
+      "distribution": "0db5fcdfd334a98a588d7ad2dbe54c45eefe8c13b00dbdb383bc17dc93ec89bb",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -753,12 +800,13 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "0db5fcdfd334a98a588d7ad2dbe54c45eefe8c13b00dbdb383bc17dc93ec89bb"
     },
     "tools/_memory_core_profile.cp312-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "4712e16405763093bd2cd71b29ce6a5412d839587f6aa08d7a011e0e8afa4668",
+      "distribution": "d8896e4d9597597b09f5c788f063e92d177c737ec4d0d4cb1ba304021eae3a26",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -771,12 +819,13 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "d8896e4d9597597b09f5c788f063e92d177c737ec4d0d4cb1ba304021eae3a26"
     },
     "tools/_memory_core_profile.cp313-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "c841b924920b1cdac753df38c9c78ace2aa4f59f8c154cfcc4ca99b8c7ac183c",
+      "distribution": "115b95316261c24d3c858b1d900305ad40ebd84c4dd784e9664beee267ec1dea",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -789,12 +838,13 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "115b95316261c24d3c858b1d900305ad40ebd84c4dd784e9664beee267ec1dea"
     },
     "tools/_memory_core_profile.cp314-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "87a262c87b949ac425333bcf6746e7424e3fa40946a4bfc3001dc979ffa84208",
+      "distribution": "c9c33920e0c56451435a029d1f1261a1a1895b20fb01eaef0b96375fbb8535ca",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -807,7 +857,8 @@
       "previous_release_distribution": null,
       "previous_distribution": null,
       "earlier_distribution": null,
-      "legacy_distribution": null
+      "legacy_distribution": null,
+      "windows112_distribution": "c9c33920e0c56451435a029d1f1261a1a1895b20fb01eaef0b96375fbb8535ca"
     }
   },
   "ag_sync_previous_manifest": "de483bcc59b4decf1ab1edd2866f6a3228a3fd67936e7ea4afcb4b4aec9a11c2",
@@ -820,5 +871,6 @@
   "wave2_previous_manifest": "4a52fa0a15b7c21ac2e7b881f42e1476c64b18920206c2c4356e87ce08722cb1",
   "opt_pack_c_previous_manifest": "2beed4127522b2d30e73b58e1ac82e96b204b6eac5d0459f5b10ac7fcab08a19",
   "deferred_receipt_previous_manifest": "cb75cde6805862d0510239e0d9e015522b332069bcfdb2bce8aee3f3f9e338c7",
-  "source_previous_manifest": "71fbc070040d2314f0d59fa23d33d169120fb4487f21a5acaa4c1623e8122fa8"
+  "source_previous_manifest": "d3ad0228b2292e88faf8c8627684deb4536472fd3c10af641bedc540e8bacda9",
+  "windows112_manifest": "c40d5619aee8ea5bf931e0a45f85cdcf2a27e9f5c70140c29368e9157029a285"
 }

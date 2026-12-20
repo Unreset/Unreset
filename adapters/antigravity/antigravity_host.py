@@ -2,7 +2,7 @@
 
 import argparse
 from contextlib import closing
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from datetime import datetime
 import json
 from pathlib import Path
@@ -302,21 +302,26 @@ def cli_failed_tool_sources(full_path, conversation, snapshots, cutoff):
     return messages
 
 
-def full_snapshot(full_path, conversation, step, input_digest, call_id, *, offer=None, allow_omitted=None,
+@dataclass(frozen=True)
+class JournalSnapshot(Snapshot):
+    # Position and reason only. Never use a placeholder or attachment URI as an original.
+    gap_details: tuple = ()
+
+
+def full_snapshot(full_path, conversation, step, input_digest, call_id, *, offer=None, allow_omitted=None, collect=True,
                   snapshots=None, cli_evidence=False):
     if snapshots is None:
         snapshots = read_native_journal(full_path)
     nsteps = max(snapshots, default=-1) + 1
     require(nsteps >= step, "full journal has not reached the current tool step")
-    missing = set(range(step)).difference(snapshots)
-    require(not missing or (allow_omitted and allow_omitted(conversation, missing)),
-            "original journal has missing steps")
     rows = [snapshots[idx] for idx in sorted(snapshots) if idx < step
             and snapshots[idx].get("type") in ("USER_INPUT", "PLANNER_RESPONSE")]
     users = [row for row in rows if row.get("type") == "USER_INPUT"]
     require(users and users[-1]["step_index"] < step, "current native input is unavailable")
     current = users[-1]
     text = user_text(current.get("content"))
+    if text is None and current.get("media"):
+        text = ""
     require(current.get("status") == "DONE" and not current.get("truncated_fields") and isinstance(text, str)
             and digest(text.encode()) == input_digest,
             "an exact native review input is required")
@@ -332,33 +337,59 @@ def full_snapshot(full_path, conversation, step, input_digest, call_id, *, offer
 
     thread = f"{HOST}:{conversation}"
     turn = f"{thread}:{current['step_index']}"
+    # A hole after the last known input could conceal a newer authorizing turn.
+    tail = set(range(current["step_index"] + 1, step)).difference(snapshots)
+    require(not tail or (allow_omitted and allow_omitted(conversation, tail)),
+            "current native turn cannot be verified")
+    if not collect:
+        return Snapshot(thread, turn, call_id, "", HOST, [], 0, manual)
+    missing = set(range(min(cutoff, current["step_index"]))).difference(snapshots)
+    if missing and allow_omitted and allow_omitted(conversation, missing):
+        missing.clear()
+    gaps = [{"step": idx, "reason": "missing_step"} for idx in sorted(missing)]
     messages = []
     for row in rows:
         if row["step_index"] >= cutoff:
             break
         kind = row.get("type")
-        if kind == "PLANNER_RESPONSE" and not row.get("content"):
-            require("content" not in (row.get("truncated_fields") or ()),
-                    "assistant original text is truncated")
-            continue
+        idx = row["step_index"]
         role = "user" if kind == "USER_INPUT" else "assistant"
         content = row.get("content")
-        if kind == "USER_INPUT":
+        truncated = row.get("truncated_fields") or ()
+        media = row.get("media")
+        has_media = isinstance(media, list) and bool(media)
+        if role == "user":
             content = user_text(content)
-        statuses = ("DONE", "ERROR") if kind == "PLANNER_RESPONSE" else ("DONE",)
-        require(row.get("status") in statuses
-                and "content" not in (row.get("truncated_fields") or ()) and isinstance(content, str) and content,
-                "an original source message is missing or incomplete")
-        timestamp = datetime.fromisoformat(row["created_at"])
-        require(timestamp.utcoffset() is not None, "source timestamp has no offset")
+        elif not content and not has_media and "content" not in truncated:
+            continue  # A tool-only planner step has no reply to recover.
+        if has_media and content is None:
+            content = ""
+        statuses = ("DONE", "ERROR") if role == "assistant" else ("DONE",)
+        if (row.get("status") not in statuses or "content" in truncated
+                or not isinstance(content, str) or not (content.strip() or has_media)
+                or re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ud800-\udfff]", content)):
+            gaps.append({"step": idx, "role": role, "reason": "truncated" if "content" in truncated else "incomplete"})
+            continue
+        try:
+            timestamp = datetime.fromisoformat(row.get("created_at"))
+            if timestamp.utcoffset() is None:
+                raise ValueError
+            stamp = timestamp.timestamp()
+        except (TypeError, ValueError, OverflowError, OSError):
+            gaps.append({"step": idx, "role": role, "reason": "timestamp"})
+            continue
         uid = f"{thread}:{row['step_index']}:{digest(content.encode())}"
+        if has_media:
+            images = all(isinstance(item, dict) and str(item.get("mime_type", "")).startswith("image/")
+                         for item in media)
+            gaps.append({"step": idx, "role": role, "reason": "image" if images else "media", "count": len(media)})
         messages.append({"message_uid": uid, "role": role, "content": content,
-                         "timestamp": timestamp.timestamp(),
+                         "timestamp": stamp,
                          **({"native_status": "ERROR"} if row.get("status") == "ERROR" else {})})
     if cli_evidence:
         messages.extend(cli_failed_tool_sources(full_path, conversation, snapshots, cutoff))
         messages.sort(key=lambda row: int(row["message_uid"].split(":")[2]))
-    return Snapshot(thread, turn, call_id, "", HOST, messages, 0, manual)
+    return JournalSnapshot(thread, turn, call_id, "", HOST, messages, len(gaps), manual, tuple(gaps))
 
 
 def original_journal(brain, conversation, cli_brain=None):
@@ -522,7 +553,7 @@ class AntigravityHost:
                 allow_omitted = lambda key, missing: cli_omitted_error_steps(
                     key, missing, desktop=self.cli_brain.parent, cli=cli)
             snap = full_snapshot(full_path, conversation, step, input_digest, identity, offer=offer,
-                                 allow_omitted=allow_omitted,
+                                 allow_omitted=allow_omitted, collect=operation == "prepare",
                                  snapshots=snapshots, cli_evidence=cli is not None)
             if offer is not None and not snap.manual:
                 prefix = (checkpoint_prefix() if cli is not None else

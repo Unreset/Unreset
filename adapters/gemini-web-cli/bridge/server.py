@@ -692,7 +692,7 @@ def _trusted_companion_origin(origin: str) -> bool:
 async def restrict_browser_control_origins(request: Request, call_next):
     origin = request.headers.get("origin")
     if request.url.path.startswith("/api/update"):
-        return JSONResponse({"detail": "Update this adapter with the Unreset installer."}, status_code=404)
+        return JSONResponse({"detail": "Update this adapter with the Memory Core installer."}, status_code=404)
     if request.url.path.startswith("/api/") and origin and not _trusted_companion_origin(origin):
         return JSONResponse({"detail": "Untrusted browser origin."}, status_code=403)
     return await call_next(request)
@@ -1125,10 +1125,6 @@ async def execute_web_turn(
                                 item.snapshot = await asyncio.to_thread(
                                     host.sources.snapshot_data, role_profile, conversation, turn_id, cutoff,
                                     observed=item.observed_branch)
-                                if item.snapshot["gaps"] and not item.resume_batch and item.journal:
-                                    item.journal = dict(item.journal, phase="blocked",
-                                                        receipt={"state": "source_gaps", "source_gaps": item.snapshot["gaps"]})
-                                    await asyncio.to_thread(host.sources.save_job, role_profile, conversation, item.journal)
                             item.bound_conversation = conversation
                 if stage == "user_bound" or (stage == "native_active" and native_bound):
                     deadline = time.monotonic() + timeout_s + TURN_ACTIVITY_GRACE_S

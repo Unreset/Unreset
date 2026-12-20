@@ -247,16 +247,6 @@ class NativeReviewHost:
             return await asyncio.to_thread(self.core, config, op, args, snap)
         if item.legacy_pending:
             return {"state": "legacy_review_pending"}
-        if (item.boundary and item.snapshot and item.snapshot["gaps"]
-                and item.batch is None and item.resume_batch is None):
-            snap = item.snapshot
-            _, profile, conversation = snap["thread"].split(":")
-            job = await asyncio.to_thread(self.sources.job, profile, conversation)
-            if job and job.get("boundary") == item.boundary:
-                await asyncio.to_thread(self.sources.save_job, profile, conversation,
-                                        dict(job, source_gaps=snap["gaps"]))
-            await self.event(config, "verify", "invalid_sample")
-            return {"state": "source_gaps", "source_gaps": snap["gaps"]}
         if op == "prepare":
             if item.saving_batch:
                 return {"state": "verification_pending", "batch": item.saving_batch}

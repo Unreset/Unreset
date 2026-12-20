@@ -28,6 +28,8 @@ export function original(event) {
   const user = event?.type === "user/message" && message?.source?.kind === "user"
   const assistant = event?.type === "assistant/message" && message?.source?.kind === "model"
   if ((!user && !assistant) || typeof message?.id !== "string") return
+  if (!Array.isArray(message.content) || !Number.isFinite(new Date(event.time).valueOf()) ||
+      message.content.some(block => !block || (block.type === "text" && typeof block.text !== "string"))) return
   const text = message.content.filter(block => block.type === "text").map(block => block.text).join("\n")
   if (text) return { id: message.id, role: user ? "user" : "assistant", text, time: new Date(event.time).toISOString() }
 }
@@ -43,12 +45,19 @@ function nativeSnapshot(session, through = session.seq - 1) {
     if (event.type === "user/message" && event.data?.source?.kind === "user") idleTurn = false
     if (idleTurn) continue
     const message = event.type === "assistant/message" ? event.data?.message : event.data
-    if ((event.type === "user/message" && message?.source?.kind === "user" ||
-         event.type === "assistant/message" && message?.source?.kind === "model") &&
-        message.content.some(block=>["image","file","audio","video"].includes(block.type))) gapSeqs.push(i)
+    const user = event.type === "user/message" && message?.source?.kind === "user"
+    if (!user && !(event.type === "assistant/message" && message?.source?.kind === "model")) continue
     const row = original(event)
+    const blocks = Array.isArray(message.content) ? message.content : []
+    const media = blocks.filter(block=>["image","file","audio","video"].includes(block?.type))
+    if (media.length || (!row && (user || !Array.isArray(message.content) ||
+        blocks.some(block=>!block || block.type === "text")))) gapSeqs.push(i)
     if (row) messages.push({ seq:i, message_uid:"dsh:" + session.id + ":" + row.id,
-      role:row.role, timestamp:Date.parse(row.time)/1000, content:row.text })
+      role:row.role, timestamp:Date.parse(row.time)/1000, content:row.text,
+      ...(media.length ? {attachment_count:media.length,attachment_types:media.map(block=>block.type)} : {}) })
+    else if (media.length && typeof message.id === "string" && Number.isFinite(new Date(event.time).valueOf()))
+      messages.push({seq:i,message_uid:"dsh:"+session.id+":"+message.id, role:user?"user":"assistant",
+        timestamp:Date.parse(event.time)/1000,content:"",attachment_count:media.length,attachment_types:media.map(block=>block.type)})
   }
   return {messages,gapSeqs}
 }
@@ -92,8 +101,9 @@ function turnOutcome(event) {
 
 function reviewBatch(session) {
   for (let i = session.seq - 1; i >= session.inheritedEventCount; i--) {
-    const row = original(session.eventAt(i))
-    if (row?.role === "user") return row.id
+    const event = session.eventAt(i)
+    if (event?.type === "user/message" && event.data?.source?.kind === "user" &&
+        typeof event.data.id === "string" && event.data.id) return event.data.id
   }
   throw new Error("A native user turn in this session is required")
 }

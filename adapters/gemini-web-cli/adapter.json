@@ -1,6 +1,6 @@
 {
   "id": "gemini-web-cli",
   "label": "Gemini Web CLI（选配）",
-  "default_host": "%LOCALAPPDATA%/Unreset-Gemini-Web-CLI",
+  "default_host": "%LOCALAPPDATA%/MemoryCore-Gemini-Web-CLI",
   "optional": true
 }

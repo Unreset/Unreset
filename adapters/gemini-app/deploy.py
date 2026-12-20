@@ -1,4 +1,4 @@
-"""Run a role-bound Local Shell MCP service on Windows."""
+"""Run a role-bound Unreset MCP service on Windows."""
 
 import argparse
 from contextlib import contextmanager
@@ -179,8 +179,8 @@ def private_file(profile, name, default=None):
 def ensure_executable(profile):
     executable = profile / "private" / f"local-shell-mcp-{VERSION}.exe"
     if not executable.exists():
-        print(text(f"正在下载官方 Local Shell MCP {VERSION} Windows x64 程序。",
-                   f"Downloading the official Local Shell MCP {VERSION} for Windows x64."), flush=True)
+        print(text(f"正在下载Unreset MCP 组件 {VERSION} Windows x64 程序。",
+                   f"Downloading the Unreset MCP component {VERSION} for Windows x64."), flush=True)
         request = Request(DOWNLOAD, headers={"User-Agent": "Memory-Core-Windows"})
         with tempfile.TemporaryFile(dir=executable.parent) as payload:
             with urlopen(request, timeout=30) as response:
@@ -188,16 +188,16 @@ def ensure_executable(profile):
                 while block := response.read(min(remaining + 1, 1024 * 1024)):
                     remaining -= len(block)
                     if remaining < 0:
-                        raise ValueError("Local Shell MCP download exceeds the expected size.")
+                        raise ValueError("Unreset MCP download exceeds the expected size.")
                     payload.write(block)
             payload.seek(0)
             if remaining or file_digest(payload, "sha256").hexdigest() != DIGEST:
-                raise ValueError("Local Shell MCP download did not match the pinned SHA-256.")
+                raise ValueError("Unreset MCP download did not match the pinned SHA-256.")
             payload.seek(0)
             write(executable, payload.read())
     with child(executable).open("rb") as cached:
         if file_digest(cached, "sha256").hexdigest() != DIGEST:
-            raise ValueError("Cached Local Shell MCP executable did not match the pinned SHA-256.")
+            raise ValueError("Cached Unreset MCP executable did not match the pinned SHA-256.")
     return executable
 
 
@@ -427,7 +427,7 @@ def main():
     parser.add_argument("--port", type=port_number, metavar="1024–65535")
     parser.add_argument("--public-origin", metavar="HTTPS_ORIGIN")
     parser.add_argument("--session-idle-seconds", type=session_idle_value, metavar="SECONDS|native",
-                        help="Override Local Shell MCP's idle session timeout, or use its native setting")
+                        help="Override Unreset MCP's idle session timeout, or use its native setting")
     parser.add_argument("--token-file", type=Path, help="Existing read-only OAuth authorization for the public MCP origin")
     parser.add_argument("--worker", help="Name of an already enabled Remote Worker to check")
     parser.add_argument("--no-write", action="store_true", help="Print a health snapshot without replacing the last authorized report")

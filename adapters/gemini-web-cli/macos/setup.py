@@ -87,7 +87,7 @@ def install(root, host, role, python, *, options=None):
     bootstrap = dict(wsUrl=f"ws://127.0.0.1:{port}/ws/extension", httpUrl=local, token=token, profileId="default")
     write(extension / "src/shared/bridge-bootstrap.js",
           ("globalThis.GEMINI_BRIDGE_BOOTSTRAP = " + json.dumps(bootstrap) + ";\n").encode())
-    write(host / "guide.md", (adapter / "guide.md").read_bytes())
+    write(host / "guide.md", (adapter / ("guide.en.md" if language == "en" else "guide.md")).read_bytes())
     for action, label in (("browser", "Open-Browser"), ("chat", "Gemini-Web-CLI"), ("status", "Status"), ("stop", "Stop")):
         write(host / (label + ".command"), launch_command(python, adapter / "launch.py", host, action))
 

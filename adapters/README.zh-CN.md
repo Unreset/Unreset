@@ -1,5 +1,7 @@
 # Unreset 的七个客户端适配器
 
+Windows x64 与 Apple 芯片 Mac · Unreset 1.1.6
+
 [各端整理方式与使用条件](../FEATURES.zh-CN.md) · [English](README.md) · [开发指南](../developer/README.zh-CN.md) · [接口说明](../developer/ADAPTER_SPEC.md) · [贡献指南](../CONTRIBUTING.md)
 
 想修某个客户端，就从下面对应的入口开始。想接第八个客户端，先用[最小模板](../developer/template/adapter.py)把一条虚构记忆送进回答前的上下文，再把示例事件替换成客户端自己的回调。
@@ -18,7 +20,7 @@
 
 七个客户端共用一套目录。按 [Windows x64](FILES.csv) 或 [Apple 芯片 Mac](FILES.macos.csv) 清单查找产品文件，`public_path` 指向可修改的源码，`product_path` 是它在发行包中的位置。两端字节相同的文件共用一份。每个客户端的 `macos/` 目录只放 Mac 版有差异的文件，部分仅换行符不同。
 
-例如，两个平台共用 Gemini Web CLI 的[原文核对](gemini-web-cli/bridge/features/native_review_source.py)和[服务端回执](gemini-web-cli/bridge/server.py)，而启动与进程管理分别在 [Windows](gemini-web-cli/service.py) 和 [Mac](gemini-web-cli/macos/service.py) 实现。Mac 的离线依赖随产品提供。
+例如，两个平台共用 Gemini Web CLI 的[原文核对](gemini-web-cli/bridge/features/native_review_source.py)，而启动与进程管理分别在 [Windows](gemini-web-cli/service.py) 和 [Mac](gemini-web-cli/macos/service.py) 实现。Mac 的离线依赖随产品提供。
 
 在仓库根目录运行 `python -IB developer/tests/check_maps.py` 核对两份清单。提交修复时请注明验证过的平台和客户端版本。
 

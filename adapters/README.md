@@ -1,5 +1,7 @@
 # Unreset client adapters
 
+Windows x64 and Apple silicon Mac · Unreset 1.1.6
+
 [Review options by client](../FEATURES.md) · [简体中文](README.zh-CN.md) · [Developer guide](../developer/README.md) · [Interface](../developer/ADAPTER_SPEC.md) · [Contribute](../CONTRIBUTING.md)
 
 Choose a client to trace a callback or fix an integration. For a new client, start with the [minimal adapter](../developer/template/adapter.py). Feed a fictional memory into the context before an answer, then connect your client's actual event.
@@ -18,7 +20,7 @@ Choose a client to trace a callback or fix an integration. For a new client, sta
 
 All seven clients share one source tree. Look up the installed file in the [Windows x64](FILES.csv) or [Apple silicon Mac](FILES.macos.csv) map. Edit the file under `public_path`. The `product_path` column gives its location in the shipped package. Identical files share a source path. Each client’s `macos/` directory holds only files with different bytes, including line-ending differences.
 
-For example, Gemini Web CLI shares [transcript checks](gemini-web-cli/bridge/features/native_review_source.py) and [server acknowledgments](gemini-web-cli/bridge/server.py) across both platforms. Process management differs on [Windows](gemini-web-cli/service.py) and [Mac](gemini-web-cli/macos/service.py). The product supplies the offline Mac dependencies.
+For example, Gemini Web CLI shares [transcript checks](gemini-web-cli/bridge/features/native_review_source.py) across both platforms. Process management differs on [Windows](gemini-web-cli/service.py) and [Mac](gemini-web-cli/macos/service.py). The product supplies the offline Mac dependencies.
 
 Run `python -IB developer/tests/check_maps.py` from the repository root to verify both maps. Include the platform and client version you tested with your patch.
 

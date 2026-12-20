@@ -1,4 +1,4 @@
-"""Role-bound Unreset transport for the Windows Local Shell MCP service."""
+"""Role-bound Memory Core transport for the Windows Unreset MCP service."""
 
 import argparse
 from hashlib import sha256

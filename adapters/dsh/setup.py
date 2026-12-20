@@ -10,7 +10,7 @@ import tempfile
 
 def install(root: Path, host: Path, role: str, python: Path, *, options=None):
     setup = root / "adapters" / "dsh" / "setup.py"
-    subprocess.run([str(python), "-IB", str(setup), str(host), role, json.dumps(options or {})], check=True)
+    subprocess.run([str(python), "-IB", "-X", "utf8", str(setup), str(host), role, json.dumps(options or {})], check=True)
 
 
 def configure(host, role, options=None):
@@ -23,6 +23,8 @@ def configure(host, role, options=None):
     old = raw.decode("utf-8-sig")
     nl = "\r\n" if "\r\n" in old else "\n"
     plugin = Path(__file__).with_name("plugin.mjs").resolve(strict=True)
+    options = dict(options or {})
+    old_root = Path(options.pop("_migrate_from", plugin.parents[2]))
     entry = {"id": "memory-core-dsh", "name": plugin.as_uri(),
              "config": {"python": sys.executable, "role": role, **(options or {})}}
     row = json.dumps(entry, ensure_ascii=False)
@@ -49,6 +51,12 @@ def configure(host, role, options=None):
         if (len(matches) != 1 or not node.flow_style or set(fields) != set(entry)
                 or not fields["name"].value.endswith("/adapters/dsh/plugin.mjs")):
             raise ValueError("An unrelated DSH entry already uses memory-core-dsh")
+        previous = json.loads(old[node.start_mark.index:node.end_mark.index])
+        if (previous["config"].get("role") != role or
+                Path.from_uri(previous["name"]).resolve() != old_root / "adapters/dsh/plugin.mjs"):
+            raise ValueError("DSH binding changed or migration was not approved")
+        entry["config"] = {**previous["config"], **entry["config"]}
+        row = json.dumps(entry, ensure_ascii=False)
         updated = old[:node.start_mark.index] + row + old[node.end_mark.index:]
     elif tree and tree.flow_style:
         index = tree.end_mark.index - 1

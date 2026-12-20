@@ -1,4 +1,4 @@
-"""Read-only Local Shell MCP probes with bounded, sanitized results."""
+"""Read-only Unreset MCP probes with bounded, sanitized results."""
 import json
 from pathlib import Path
 import re

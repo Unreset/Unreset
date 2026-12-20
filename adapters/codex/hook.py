@@ -69,7 +69,7 @@ def dispatch(event):
         recalled = auto_recall(ROLE, event["prompt"], session_key=f"codex:{session_id}", previous_message=previous_user_message(event),
                                event_host="codex", event_binding=STATE)
     except Exception:
-        print("Unreset recall unavailable for this turn.", file=sys.stderr)
+        print("Memory Core recall unavailable for this turn.", file=sys.stderr)
         return {}
     return additional(kind, recalled + PROMPTS["recall_data"]) if recalled else {}
 

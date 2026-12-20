@@ -79,6 +79,8 @@ def history(path, sid, db, *, turn=None, call=None, child=False, historical=Fals
             if "parentUuid" not in row:
                 continue
             msg = row.get("message", {})
+            if not isinstance(msg, dict):
+                msg = {}
             parent = row.get("parentUuid")
             if parent is None and kind == "system" and row.get("subtype") == "compact_boundary":
                 parent = compact_parent(row, nodes, tip)
@@ -96,7 +98,13 @@ def history(path, sid, db, *, turn=None, call=None, child=False, historical=Fals
                     row.get("isMeta") or row.get("isCompactSummary") or row.get("isApiErrorMessage")):
                 raw = msg.get("content", "")
                 blocks = [{"type":"text","text":raw}] if isinstance(raw,str) else raw
-                parts = [p["text"] for p in blocks if p.get("type") == "text"]
+                if not isinstance(blocks, list):
+                    blocks, gap = [], 1
+                if any(not isinstance(p, dict) or (p.get("type") == "text" and
+                       not isinstance(p.get("text"), str)) for p in blocks):
+                    gap = 1
+                    blocks = [p for p in blocks if isinstance(p, dict)]
+                parts = [p["text"] for p in blocks if p.get("type") == "text" and isinstance(p.get("text"), str)]
                 content = "".join(parts)
                 accepted = kind == "assistant"
                 if call and accepted and any(p.get("type") == "tool_use" and p.get("id") == call for p in blocks):
@@ -113,12 +121,18 @@ def history(path, sid, db, *, turn=None, call=None, child=False, historical=Fals
                     accepted = proof is None or proof[0] == digest(content)
                     if not accepted:
                         gap = 1
-                if accepted:
+                if accepted and not gap:
                     media = [p["type"] for p in blocks if p.get("type") in ("image","document","audio")]
-                    if content or media:
+                    try:
+                        stamp = datetime.fromisoformat(row.get("timestamp")).timestamp()
+                    except (ValueError, TypeError, OverflowError, OSError):
+                        stamp, gap = None, 1
+                    if kind == "user" and not (content.strip() or media):
+                        gap = 1
+                    if not gap and (content or media):
                         source = dict(role=kind, content=content, platform_message_id=uid,
                                       message_uid=f"claude-code:{sid}:{uid}",
-                                      timestamp=datetime.fromisoformat(row["timestamp"]).timestamp())
+                                      timestamp=stamp)
                         if media:
                             source.update(attachment_count=len(media), attachment_types=media)
                             gap += 1

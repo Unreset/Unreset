@@ -1,4 +1,4 @@
-"""Install or revert the bundled native Unreset host in Hermes v0.23.1."""
+"""Install or revert the bundled native Memory Core host in Hermes v0.23.1."""
 import argparse
 from contextlib import contextmanager
 from hashlib import sha256
@@ -16,6 +16,7 @@ MANIFEST = json.loads((PACKAGE / "manifest.json").read_text(encoding="utf-8"))
 FILES = MANIFEST["files"]
 BASE = MANIFEST["hermes_commit"]
 UPGRADE_SNAPSHOTS = (
+    ("windows112_manifest", "windows112_distribution"),
     ("source_previous_manifest", "source_previous_distribution"),
     ("deferred_receipt_previous_manifest", "deferred_receipt_previous_distribution"),
     ("b_late_tools_previous_manifest", "b_late_tools_previous_distribution"),

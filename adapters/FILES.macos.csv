@@ -1,7 +1,7 @@
 public_path,license_or_notice,product_path,sha256
 adapters/antigravity/acp_transport.py,Apache-2.0,adapters/antigravity/acp_transport.py,226e37d7b1338b332e2ccf16e9718ea57a427f81680ec39f3c0ec9c4df59c2e9
 adapters/antigravity/adapter.json,Apache-2.0,adapters/antigravity/adapter.json,f770d2fc0bfee7e8a9b098090ee3f464befaa87e83f07e48b0256b9b31b8b124
-adapters/antigravity/antigravity_host.py,Apache-2.0,adapters/antigravity/antigravity_host.py,64a897ab4b3fcab8f861bcb5b201dd6bd981eb5f230919c13a03ab4b59fa03d4
+adapters/antigravity/antigravity_host.py,Apache-2.0,adapters/antigravity/antigravity_host.py,5dace750a84b73e5c0418cedc4679d103eef13bd38d2ba91fc55925326a4200e
 adapters/antigravity/macos/antigravity_lifecycle.py,Apache-2.0,adapters/antigravity/antigravity_lifecycle.py,3c32df52af91a1cb6d31936eaf8e99774a16c0729bc53a03503e64cdf022e83c
 adapters/antigravity/antigravity_opening.py,Apache-2.0,adapters/antigravity/antigravity_opening.py,17715d07c6c6a2ef8837e22b1d8a427da064292a6fdf54ad845b1475b7af32c4
 adapters/antigravity/antigravity_recall_pre.py,Apache-2.0,adapters/antigravity/antigravity_recall_pre.py,df8ecce9c139f2cd7cf7a781283299ed691a0b44fc2c578007b6b6952aaab564
@@ -14,12 +14,12 @@ adapters/antigravity/macos/launcher.py,Apache-2.0,adapters/antigravity/launcher.
 adapters/antigravity/macos/memory-control-antigravity.py,Apache-2.0,adapters/antigravity/memory-control-antigravity.py,a87c1ea85dca8317da45b47873a6615d36b66f07ff038403b15aab1f4300c025
 adapters/antigravity/runtime.py,Apache-2.0,adapters/antigravity/runtime.py,31ad7d8371ac5e0d107e64b3a8aafbc19df8679aef1cf399c8bdf5adb75bf4d5
 adapters/antigravity/macos/setup.py,Apache-2.0,adapters/antigravity/setup.py,812e781728a3629bc905bf3cf90c0e38b2cbc4ddb248d9425b817400d99499ea
-adapters/claude-code/adapter.json,Apache-2.0,adapters/claude-code/adapter.json,be623eb25492e8b3bacd826d626696569831e13023f38b5ae26ff77c07525755
-adapters/claude-code/entry.py,Apache-2.0,adapters/claude-code/entry.py,20dd391a636a0ee620f617580f561e6db9aee4f5bb81883d7f83a4f15fc821b9
-adapters/claude-code/macos/launch.py,Apache-2.0,adapters/claude-code/launch.py,2f2feea9a3ba705bc1ef0bbe0e69fa5563e2e723b988ec01b6d463c08ede573e
-adapters/claude-code/macos/native_session.py,Apache-2.0,adapters/claude-code/native_session.py,48fab3a4eec32e22ab7bd94125d5c813b3c70cea4414c8e11404d6dfef4bac36
+adapters/claude-code/macos/adapter.json,Apache-2.0,adapters/claude-code/adapter.json,be623eb25492e8b3bacd826d626696569831e13023f38b5ae26ff77c07525755
+adapters/claude-code/macos/entry.py,Apache-2.0,adapters/claude-code/entry.py,20dd391a636a0ee620f617580f561e6db9aee4f5bb81883d7f83a4f15fc821b9
+adapters/claude-code/macos/launch.py,Apache-2.0,adapters/claude-code/launch.py,9466ba7bfd8296581417557675e6af3a617524aaa74f798a43b29a9b456e98df
+adapters/claude-code/macos/native_session.py,Apache-2.0,adapters/claude-code/native_session.py,c12a2c72578d2eda892a22b8e8b0954d43a03a2e2e429ab9e7d4078f661453b9
 adapters/claude-code/server.py,Apache-2.0,adapters/claude-code/server.py,fd7011c10174b156b4aca76b3668ce767966f4ab1758912a84d6aa16ed39fd16
-adapters/claude-code/macos/setup.py,Apache-2.0,adapters/claude-code/setup.py,f78a1fd3d633843ff17cf2c2c04a60807839ff4f1c6e6f28395d1e21ccb25835
+adapters/claude-code/macos/setup.py,Apache-2.0,adapters/claude-code/setup.py,a70b6dc1055505efd5bd64e796b4d4be515cd61b4b4addb7c98b00d1f2c756de
 adapters/codex/adapter.json,Apache-2.0,adapters/codex/adapter.json,37040b2ff2407e67abf6ff2f3c633a5a0784fc517dd6d5496906417864a78966
 adapters/codex/macos/desktop_receipt.py,Apache-2.0,adapters/codex/desktop_receipt.py,c67452aae0d415371b81b087dcfca63e685ed1c4dd8ad10caa449ccc01f05a06
 adapters/codex/entry.py,Apache-2.0,adapters/codex/entry.py,7d67beed1715c4b3eab7eb31d58a067b26509456478a1bf64872b225fd32f210
@@ -32,13 +32,13 @@ adapters/codex/macos/turn_signal.py,Apache-2.0,adapters/codex/turn_signal.py,5dc
 adapters/dsh/adapter.json,Apache-2.0,adapters/dsh/adapter.json,1e9db44952cb7f37916d3a5fff91bec526160f4db3acabc42a936d3b325e9303
 adapters/dsh/bridge.py,Apache-2.0,adapters/dsh/bridge.py,a2ab182dd9a4cfceeeb435ea108fd2cc7944b464aedec211f331c4dfd42ad0ca
 adapters/dsh/macos/control.py,Apache-2.0,adapters/dsh/control.py,0f11cb9e67dac559124dd4099e26e527bb50a8eb42c5b8c0028fbcbc73381cbf
-adapters/dsh/plugin.mjs,Apache-2.0,adapters/dsh/plugin.mjs,d7e691f08bb7ec582aa41f13685b7c59aaa5a281e116eff9fb4b307d7bf13d22
+adapters/dsh/macos/plugin.mjs,Apache-2.0,adapters/dsh/plugin.mjs,9ab7ffedd3561eb64bff7c62d3f5558a10f48831b06cecac19d53d8b9b3955e7
 adapters/dsh/rotation.mjs,Apache-2.0,adapters/dsh/rotation.mjs,8ac98c6d1f4b53044ccc53137f798dd39911974f435f05afed9e48d4acf9b90c
-adapters/dsh/setup.py,Apache-2.0,adapters/dsh/setup.py,b57b050c9f22dc381cab02a1fad8c36eef05fc1b670d74b4646f1033bf41d283
-adapters/gemini-app/macos/adapter.json,Apache-2.0,adapters/gemini-app/adapter.json,2545af636004810772692dbfd9867191dba8cbce6bf8e2edb908b4d4a85bf60d
-adapters/gemini-app/macos/deploy.py,Apache-2.0,adapters/gemini-app/deploy.py,e5803670b64671a52bdff12f81e87c2dd15c8d0555ef0e92340e4913df2d76fd
-adapters/gemini-app/health.py,Apache-2.0,adapters/gemini-app/health.py,d8334da8dee6af4bee37f2b2685ee163988d528edc07a23021377548e745cd96
-adapters/gemini-app/macos/setup.py,Apache-2.0,adapters/gemini-app/setup.py,f049343a98f2a2bcaff0ac4774d9574d27998d2aaf367c16e7084c0b5e7ff4f4
+adapters/dsh/setup.py,Apache-2.0,adapters/dsh/setup.py,a7af78ec297ffaf397a79e76fb68b1487573a5bb5547d206e8be3423b07ebefd
+adapters/gemini-app/macos/adapter.json,Apache-2.0,adapters/gemini-app/adapter.json,a99f8f1c7d035ed0abfa3e3cde1943c040eef02383361b07ee022c5682c82d11
+adapters/gemini-app/macos/deploy.py,Apache-2.0,adapters/gemini-app/deploy.py,04587dd174351244d8533c469381627a5bbcfcde108962daaf3dab3fe1cedd94
+adapters/gemini-app/macos/health.py,Apache-2.0,adapters/gemini-app/health.py,d8334da8dee6af4bee37f2b2685ee163988d528edc07a23021377548e745cd96
+adapters/gemini-app/macos/setup.py,Apache-2.0,adapters/gemini-app/setup.py,9feda1fd86dbd3d76a84cbb1ab533bc4d0af83a616329a1d929889387843ffbd
 adapters/gemini-app/macos/transport.py,Apache-2.0,adapters/gemini-app/transport.py,7341851a168e654485f23ec83bd458a7c4ad6860e1a5fec8a9daa1e5d0242f6c
 adapters/gemini-web-cli/LICENSE,MIT-Web,adapters/gemini-web-cli/LICENSE,d4d76a10c7e4da702647eae4593b28f89b31ec090b6494cab4d26cc97b1de3c3
 adapters/gemini-web-cli/macos/adapter.json,Apache-2.0,adapters/gemini-web-cli/adapter.json,0a387e99c69d765b9f9d8d243b9d68bcae882b06e3b0f8c6e83cd733dfc9bd61
@@ -53,7 +53,7 @@ adapters/gemini-web-cli/macos/bridge/features/context_inject.py,MIT-Web,adapters
 adapters/gemini-web-cli/macos/bridge/features/custom_commands.py,MIT-Web,adapters/gemini-web-cli/bridge/features/custom_commands.py,27d03d4344379e230362071ede20c40dfd8e3dfc2e3d96c034bbbe9978d5bf57
 adapters/gemini-web-cli/macos/bridge/features/goal_runner.py,MIT-Web,adapters/gemini-web-cli/bridge/features/goal_runner.py,4dea6ba6189ae277e35a9dc99c014d086a1496a460b3020ce099b74f4661f856
 adapters/gemini-web-cli/macos/bridge/features/memory.py,MIT-Web,adapters/gemini-web-cli/bridge/features/memory.py,00aecdd108bf15168fe50919e0d7b6eb3949cda8e70db123ee45d61056fded98
-adapters/gemini-web-cli/bridge/features/native_review.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/native_review.py,8e340176bc2d2a4cb6cfc3b42463d63623391a6ac39ea37d235da50d316ed026
+adapters/gemini-web-cli/bridge/features/native_review.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/native_review.py,c9bd68940cb14ee14376ea8baee256add7b32eebdc0d112cf5fd570fd20224d7
 adapters/gemini-web-cli/bridge/features/native_review_source.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/native_review_source.py,9ebd8f7aff0fa8b1b5dd6565776113ed42190b7e2d5df124332bcbc8541c4a2d
 adapters/gemini-web-cli/macos/bridge/features/plan_mode.py,MIT-Web,adapters/gemini-web-cli/bridge/features/plan_mode.py,aeb779011138d4e4366d55ce06f104b421e6956f30e805178fb76138cfbac532
 adapters/gemini-web-cli/bridge/features/role_memory.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/role_memory.py,451aaa51bb86892bbd2f3f6513f1b1fcfa6a494d1c88a04dd52877be1ac10940
@@ -68,7 +68,7 @@ adapters/gemini-web-cli/macos/bridge/mac_proc.py,MIT-Web,adapters/gemini-web-cli
 adapters/gemini-web-cli/macos/bridge/media_store.py,MIT-Web,adapters/gemini-web-cli/bridge/media_store.py,5b5b2ecd98e6ef64c06c7bd2b5ddcda14b7f44c1720c57b35f2c2bf8346a6aab
 adapters/gemini-web-cli/macos/bridge/protocols/__init__.py,MIT-Web,adapters/gemini-web-cli/bridge/protocols/__init__.py,0220fac34401c9e709fdfc9508ecfe367b1ff57b5d8bb2ea92404c34c8c73196
 adapters/gemini-web-cli/macos/bridge/protocols/openai_chat.py,MIT-Web,adapters/gemini-web-cli/bridge/protocols/openai_chat.py,44edaf9c2300d4da34c0ec4e9a04f877c184c2594982d6e68813f182a4a84614
-adapters/gemini-web-cli/bridge/server.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/server.py,9f6411d13048608d9f0b1cd6086a9cfe8a29121610dd3b771b79255302d2f7e3
+adapters/gemini-web-cli/macos/bridge/server.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/server.py,b37143ea87b4c82f401a5c3b639db1878c78a014ecb302a2cccde9b7eae0981e
 adapters/gemini-web-cli/bridge/static/app.js,MIT-Web,adapters/gemini-web-cli/bridge/static/app.js,e0c2dc243714b1973b241afb6466127f974dc8b447f6375c7da2591bd35a2a00
 adapters/gemini-web-cli/bridge/static/index.html,MIT-Web,adapters/gemini-web-cli/bridge/static/index.html,3fd08c970541dd46969ef944ca966da6007d5019031c377779c000c962f28deb
 adapters/gemini-web-cli/bridge/static/style.css,MIT-Web,adapters/gemini-web-cli/bridge/static/style.css,60d7433edabbfdc94471ee8ff7c5443dd40dd8f3d80258822adee6a5229edb20
@@ -76,7 +76,7 @@ adapters/gemini-web-cli/macos/bridge/windows_browser.py,Apache-2.0 + MIT-Web,ada
 adapters/gemini-web-cli/macos/launch.py,Apache-2.0,adapters/gemini-web-cli/launch.py,85c6b39ff6c67bdfecf667e2055a449f316262aea231b97c77441e30c02fe8e7
 adapters/gemini-web-cli/macos/requirements.txt,Apache-2.0,adapters/gemini-web-cli/requirements.txt,b895b6df9fc0f25ebe8f569698521526d3db03ca801d7995ffbb3786fec3d81c
 adapters/gemini-web-cli/macos/service.py,Apache-2.0,adapters/gemini-web-cli/service.py,bfe3c12e7067b5d9ea037a37d94e34e75a4ed5b0fa121e7e0486e50564058380
-adapters/gemini-web-cli/macos/setup.py,Apache-2.0,adapters/gemini-web-cli/setup.py,0e1fa41f95fb4aee21a472cb6ad945aab7c75077114f048ffa950c84c5d74a67
+adapters/gemini-web-cli/macos/setup.py,Apache-2.0,adapters/gemini-web-cli/setup.py,84b35bbe5ab45710815dda6e3499309ba80acb67e688cdc7e4d9d5c96bcb2d68
 adapters/hermes/adapter.json,Apache-2.0,adapters/hermes/adapter.json,baaa222750c4a6f239ee69797e94e52e529bdff01aefa7824152f24b9a3a1a9b
 adapters/hermes/native_host/LICENSE,MIT-Hermes,adapters/hermes/native_host/LICENSE,821556e6336796450ab852d375117b48a4887e71d255794fd6318d99982a5ab6
 adapters/hermes/native_host/host/agent/agent_init_memory_provider.py,Apache-2.0 + MIT-Hermes,adapters/hermes/native_host/host/agent/agent_init_memory_provider.py,0874facd32eef6279d3e746cc1d5baf73630fd4273fc90ffbbd01f4b2e23fec2
@@ -106,8 +106,8 @@ adapters/hermes/native_host/host/tools/memory_tool.py,Apache-2.0 + MIT-Hermes,ad
 adapters/hermes/native_host/host/tools/memory_tool_store.py,Apache-2.0 + MIT-Hermes,adapters/hermes/native_host/host/tools/memory_tool_store.py,c4d53ddbd0a3dc84171456150ab90721c7d978a856077b05af620aff13d71118
 adapters/hermes/native_host/host/tools/skills_tool.py,Apache-2.0 + MIT-Hermes,adapters/hermes/native_host/host/tools/skills_tool.py,5fee2f2b0e64fa049e4cbfb04c3de014a94ae301629ea2669cde245c3ec42d19
 adapters/hermes/native_host/host/tools/write_approval.py,Apache-2.0 + MIT-Hermes,adapters/hermes/native_host/host/tools/write_approval.py,9253dfec249d399b4f5850882751892fdedbc2f26906bad92f2337376b81638d
-adapters/hermes/macos/native_host/install.py,Apache-2.0,adapters/hermes/native_host/install.py,6718409e6a2003a737efdefe5b5f0785dbc29d88f0596846b6407cbc91fac733
-adapters/hermes/macos/native_host/manifest.json,Apache-2.0,adapters/hermes/native_host/manifest.json,7f3589bfb31bb06ac3027b0b408125f92034600e981c16ddac8df087a94ad139
+adapters/hermes/macos/native_host/install.py,Apache-2.0,adapters/hermes/native_host/install.py,8ab52b5bce78d4a7d3c36ed9cd64b3721fd9f00362127bbb97c5ad9ea98e5c84
+adapters/hermes/macos/native_host/manifest.json,Apache-2.0,adapters/hermes/native_host/manifest.json,91e4ae5de092aaa814668f68fa7b465893a9878cbfb0d594405a0acd8d4247e1
 adapters/hermes/native_host/profile/memory-control/__init__.py,Apache-2.0,adapters/hermes/native_host/profile/memory-control/__init__.py,c63068ec5ffd56ff99141dc1d7ecf2672ac52a3b42b96c0552788f95cf9350a2
 adapters/hermes/native_host/profile/memory-control/plugin.yaml,Apache-2.0,adapters/hermes/native_host/profile/memory-control/plugin.yaml,10ad791e0ded1e146083a811e6660a9ff4a4e584b7fda921358567c106eb4ae1
 adapters/hermes/provider/__init__.py,Apache-2.0,adapters/hermes/provider/__init__.py,d397b236d7f7e84b13d826d77530b56167d18c0f2cf5415f94ab294d45420fbf
@@ -121,10 +121,10 @@ adapters/hermes/provider/settings.py,MIT-Hindsight,adapters/hermes/provider/sett
 adapters/hermes/provider/setup.py,MIT-Hindsight,adapters/hermes/provider/setup.py,a592e2e5e31b598e30facb96311356075eb7469880b525f6444b720eb1441501
 adapters/hermes/provider/support/schema_mirror.py,Apache-2.0 + MIT-Hindsight,adapters/hermes/provider/support/schema_mirror.py,ca8cf7f0f92825bd4fb38e3c75bbb1f552b6e672444bc06873dd5c24e9ac2076
 adapters/hermes/provider/templates.py,MIT-Hindsight,adapters/hermes/provider/templates.py,eac05ef641b5c8fa9610b9b959f32db8f340e1423d5363ebc88b601cb84b600e
-adapters/hermes/run_hermes.py,Apache-2.0,adapters/hermes/run_hermes.py,e76afa1b80b69c6be9e07ca8531ac505ffc33940bf93b644dbffa92f2cd24a69
+adapters/hermes/macos/run_hermes.py,Apache-2.0,adapters/hermes/run_hermes.py,e76afa1b80b69c6be9e07ca8531ac505ffc33940bf93b644dbffa92f2cd24a69
 adapters/hermes/setup.py,Apache-2.0,adapters/hermes/setup.py,fc74c77819157f2b99ccb06ee961493ec8dead960f7486a099d2354056aaf192
-adapters/codex/support/codex_io.py,Apache-2.0,core/src/memory_core/codex_io.py,61d166c88cc8ddd311b53ee819039063b3bf96c9da256465e6eeb3a92a958612
-adapters/dsh/idle.mjs,Apache-2.0,adapters/dsh/idle.mjs,1b4a39c0354684b85714bc16513361be38f188a2f5d08fa3dead73a637f197f9
-adapters/claude-code/macos/idle.py,Apache-2.0,adapters/claude-code/idle.py,c89e7c50ffcc3fc6d228ce52d849a7143c6306a830062408bac0e9fb707da292
+adapters/codex/support/codex_io.py,Apache-2.0,core/src/memory_core/codex_io.py,40e089409a6d9e898f3a9e3e5d1fc7aeb4e4883bb567bcdb33655a324e672284
+adapters/dsh/idle.mjs,Apache-2.0,adapters/dsh/idle.mjs,5b9721802f20e66ab21a4478c19eecd25e44045dd836b122b0e6224fcae871ee
+adapters/claude-code/macos/idle.py,Apache-2.0,adapters/claude-code/idle.py,9f7896bffb7679101792487968c7076b093dcfde8f791d1299396311544c2811
 adapters/gemini-web-cli/macos/webdeps.py,Apache-2.0,adapters/gemini-web-cli/webdeps.py,33527b579901072d95af1f171f189a57c27581e5bcd90a299464bb3af52e0668
 adapters/hermes/macos/hermes_runtime.py,Apache-2.0,adapters/hermes/hermes_runtime.py,c370e721eca8f2de42078939ab8325701836a96489f5a5023ba8871f8d0baf97

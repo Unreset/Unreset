@@ -102,6 +102,11 @@ def install(root, host, role, python, *, options=None):
     document(host / "memory-mcp.json", {"mcpServers":{"memory_core":{
         "type":"stdio","command":str(python),"args":argv[1:] + ["mcp"]}}})
     desktop_project(host)
+    # A separate example keeps upgrades and existing sign-in profiles intact.
+    example = host / "provider.messages.example.json"
+    if not example.exists():
+        document(example, {"provider": "messages", "base_url": "https://messages.example.com/anthropic",
+                           "model": "your-model", "key_env": "MY_MESSAGES_KEY", "auth": "token"})
     local = host / "provider.json"
     if not local.exists():
         document(local, {"cli":os.environ.get("CLAUDE_CODE_EXE") or shutil.which("claude") or "", "provider":"anthropic"})

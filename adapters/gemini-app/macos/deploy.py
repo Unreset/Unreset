@@ -62,7 +62,7 @@ def load(profile):
             instance(root, profile, role) != data.get("instance", data.get("container")) or binding is None or
             binding.get("purpose") not in (None, "app", "web-cli") or
             role not in read(root / "core/config/roles.json", {})):
-        raise ValueError(text("该配置没有已安装的 Gemini 角色绑定。", "This profile has no installed Gemini role binding."))
+        raise ValueError(text("该配置没有已安装的 Unreset MCP 角色绑定。", "This profile has no installed Unreset MCP role binding."))
     child(profile / "private", directory=True)
     previous = runtime(profile)
     data["purpose"] = binding.get("purpose") or (
@@ -148,8 +148,8 @@ def pin():
     if not sys.stdin.isatty():
         raise ValueError(text("首次启动请在本机控制台隐藏输入 OAuth PIN。", "The first start requires an OAuth PIN entered in the local console."))
     print(text(
-        "授权此连接器后，Gemini 可以用当前 macOS 用户权限执行本机命令和访问文件，范围不限于记忆目录。请只授权可信账号。",
-        "Authorizing this connector lets Gemini run local commands and access files as your current macOS user, including outside the memory directory. Authorize only trusted accounts."),
+        "授权此连接器后，已授权的应用可以用当前 macOS 用户权限执行本机命令和访问文件，范围不限于记忆目录。请只授权可信账号。",
+        "Authorizing this connector lets authorized clients run local commands and access files as your current macOS user, including outside the memory directory. Authorize only trusted accounts."),
         flush=True)
     result = getpass.getpass(text("设置 OAuth PIN（输入隐藏）：", "Set an OAuth PIN (hidden input): "))
     if not re.fullmatch(r"[!-~]{12,128}", result) or len(set(result)) < 5 or result in ("change-me-long-random-pin",):
@@ -343,7 +343,7 @@ def stop(profile):
     end = time.monotonic() + 30
     while service_active(profile):
         if time.monotonic() >= end:
-            raise ValueError(text("本机 Gemini App 服务未停止。", "The local Gemini App service did not stop."))
+            raise ValueError(text("本机 Unreset MCP 服务未停止。", "The local Unreset MCP service did not stop."))
         time.sleep(0.3)
 
 
@@ -368,13 +368,13 @@ def start(profile, data, args):
         if data["purpose"] == "app":
             config["shared_app"] = True
     if not memory_ready(data, config):
-        raise ValueError(text("Gemini 角色读取未通过。", "The Gemini role memory read failed."))
+        raise ValueError(text("Unreset MCP 角色读取未通过。", "The Unreset MCP role memory read failed."))
     if service_active(profile):
         if running_config(profile) != config:
-            raise ValueError(text("请先停止此 Gemini App，再更改连接设置。",
-                                  "Stop this Gemini App before changing its connection settings."))
+            raise ValueError(text("请先停止此 Unreset MCP，再更改连接设置。",
+                                  "Stop this Unreset MCP before changing its connection settings."))
         if not local_check(config["port"]):
-            raise ValueError(text("本机 Gemini App 服务没有返回健康状态。", "The local Gemini App service is unhealthy."))
+            raise ValueError(text("本机 Unreset MCP 服务没有返回健康状态。", "The local Unreset MCP service is unhealthy."))
     else:
         ensure_executable(profile)
         credentials(profile)
@@ -394,8 +394,8 @@ def start(profile, data, args):
             time.sleep(0.3)
         else:
             stop(profile)
-            raise ValueError(text("本机 Gemini App 服务启动失败。请查看 private/native.log。",
-                                  "The local Gemini App service did not start. See private/native.log."))
+            raise ValueError(text("本机 Unreset MCP 服务启动失败。请查看 private/native.log。",
+                                  "The local Unreset MCP service did not start. See private/native.log."))
     print(text("本机 MCP 地址：", "Local MCP URL: ") + f"http://127.0.0.1:{config['port']}/mcp")
     if config["origin"]:
         print(text("已配置 OAuth 公开源：", "Configured OAuth origin: ") + config["origin"] + "/mcp")
@@ -437,7 +437,7 @@ def main():
             config["web_cli"] = str(web_cli_config(Path(data["root"]), data["role"], args.web_cli_profile)[0])
             config["shared_app"] = data["purpose"] == "app"
         if not memory_ready(data, config):
-            raise ValueError("Gemini role metadata check failed.")
+            raise ValueError("Unreset MCP role metadata check failed.")
         print(json.dumps({"role":data["role"], "metadata":True, "web_profile_checked":bool(config.get("web_cli")),
                           "oauth_checked":False, "configuration_changed":False}))
         return
@@ -497,5 +497,5 @@ if __name__ == "__main__":
     try:
         main()
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
-        print(text("Gemini App 操作未完成：", "Gemini App action failed: ") + str(error), file=sys.stderr)
+        print(text("Unreset MCP 操作未完成：", "Unreset MCP action failed: ") + str(error), file=sys.stderr)
         sys.exit(1)

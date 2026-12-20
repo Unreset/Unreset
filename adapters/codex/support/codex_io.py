@@ -4,84 +4,9 @@ from pathlib import Path
 import re
 import sqlite3
 from .common import json_object, require
+from .native import comparable_path, _rollout_name, _history_rows, index
+
 ITEM_ID = re.compile(r"[A-Za-z0-9_-]{1,128}")
-
-
-def comparable_path(path):
-    # Windows may record a drive path in its extended-length namespace.
-    if re.fullmatch(r"\\\\\?\\[A-Za-z]:", path.drive):
-        return Path(str(path)[4:])
-    return path
-
-
-def _rollout_name(name, thread):
-    suffix = r"(?:_[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})?"
-    return re.search("-" + re.escape(thread) + suffix + r"\.jsonl\Z", name) is not None
-
-
-def _history_rows(path, cwd, thread, session):
-    # A resumed rollout can reference only a prefix of an older branch.
-    # Resolve the chain from the indexed tip, never concatenate sibling tails.
-    segments, end, seen = [], None, set()
-    while True:
-        require(path not in seen, "cyclic native history")
-        seen.add(path)
-        with path.open("rb") as stream:
-            head = json_object(stream.readline())
-        event = head["payload"]
-        require(head["type"] == "session_meta" and event.get("id") == thread
-                and event.get("session_id", thread) == session
-                and Path(event["cwd"]).samefile(cwd), "native session header mismatch")
-        segments.append((path, head, end))
-        base = event.get("history_base")
-        if base is None:
-            break
-        stop, end = base.get("end_ordinal_exclusive"), base.get("end_byte_offset")
-        require(base.get("thread_id") == thread and type(stop) is int and stop > 0
-                and stop == head.get("ordinal") and type(end) is int and end > 0,
-                "invalid native history boundary")
-        root = next((p for p in path.parents if p.name == "sessions"), None)
-        require(root is not None, "missing native sessions root")
-        matches = set()
-        for candidate in root.rglob("*-" + thread + "*.jsonl"):
-            prev = candidate.resolve(strict=True)
-            if (prev in seen or not prev.is_relative_to(root) or not _rollout_name(prev.name, thread)
-                    or prev.stat().st_size < end):
-                continue
-            with prev.open("rb") as stream:
-                stream.seek(max(0, end - 4096))
-                tail = stream.read(end - stream.tell())
-                if not tail.endswith(b"\n"):
-                    continue
-                # Locate the last complete record even for large tool responses.
-                while b"\n" not in tail[:-1] and len(tail) < end:
-                    stream.seek(max(0, end - 2 * len(tail)))
-                    tail = stream.read(end - stream.tell())
-                if json_object(tail[:-1].rsplit(b"\n", 1)[-1]).get("ordinal") == stop - 1:
-                    matches.add(prev)
-        require(len(matches) == 1, "missing or ambiguous native history prefix")
-        path = matches.pop()
-    for path, head, end in reversed(segments):
-        with path.open("rb") as stream:
-            require(json_object(stream.readline()) == head, "changed native session header")
-            while end is None or stream.tell() < end:
-                line = stream.readline() if end is None else stream.readline(end - stream.tell())
-                if not line.endswith(b"\n"):
-                    require(end is None, "incomplete native history prefix")
-                    break
-                yield json_object(line)
-
-
-def index(home, thread):
-    with closing(sqlite3.connect((home / "state_5.sqlite").as_uri() + "?mode=ro", uri=True, timeout=2)) as db:
-        row = db.execute("SELECT rollout_path, cwd FROM threads WHERE id=?", (thread,)).fetchone()
-    require(row is not None, "native thread is unavailable")
-    rollout, cwd = row
-    path, cwd = Path(rollout).resolve(strict=True), Path(cwd).resolve()
-    sessions = (home / "sessions").resolve(strict=True)
-    require(comparable_path(path).is_relative_to(comparable_path(sessions))
-            and _rollout_name(path.name, thread), "native index rollout outside the bound Codex home")
-    return path, cwd
 
 
 def _read_item(item, event, thread, turn, role):
