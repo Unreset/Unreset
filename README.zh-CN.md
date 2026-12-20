@@ -91,17 +91,19 @@ https://github.com/user-attachments/assets/768f2e17-2086-4a8d-8656-cf94f957df95
 
 ## 把你正在用的 AI 接进来
 
-**下载与升级** · [Windows x64 1.1.5](https://license.unreset.app/updates) · [Apple 芯片 Mac 1.1.5](https://license.unreset.app/updates/mac-arm64) · [Linux x64 自托管服务端 1.1.5](https://license.unreset.app/updates/linux-x64) · [云端接入工具 1.1.5](https://license.unreset.app/updates/cloud-clients) · [文件校验](https://unreset.app/updates/)
+**下载与升级** · [Windows x64 1.1.6](https://license.unreset.app/updates) · [Apple 芯片 Mac 1.1.6](https://license.unreset.app/updates/mac-arm64) · [Linux x64 自托管服务端 1.1.6](https://license.unreset.app/updates/linux-x64) · [云端接入工具 1.1.6](https://license.unreset.app/updates/cloud-clients) · [文件校验](https://unreset.app/updates/)
 
-[安装与接入指南 · 中文 (PDF, 1.1.5)](https://unreset.app/guides/1.1.5/unreset-zh.pdf)
+[安装与接入指南 · 中文 (PDF, 1.1.6)](https://unreset.app/guides/1.1.6/unreset-zh.pdf)
 
 **选哪一包？** 在自己的电脑上使用，选 Windows 或 Mac，按向导安装或点「复制给 AI」。想让手机和电脑共用记忆，在 Linux x64 服务器用 Docker Compose 部署一次，再把各端接到同一角色。电脑可用接入工具，支持自定义 MCP、Streamable HTTP 和 Bearer 的应用可用角色记忆密钥直连 HTTPS `/mcp`。只支持 OAuth 的聊天应用请查看[桌面连接条件与权限](FEATURES.zh-CN.md)。
 
-**1.1.5 · 在浏览器里管理角色记忆。** 自己部署了 Linux 云端？服务器升级到 1.1.5 后，用手机或电脑浏览器直接打开自己的 HTTPS 角色页，无需安装桌面软件。核对域名，只在页面内输入角色密钥，不要把密钥放进网址。确认角色后，即可查看人格和整理设置、检索长期记忆、编辑四份热记忆。Windows 和 Mac 的「连接已有云端」打开同一页。聊天应用的自动召回和整理仍需接入包。[查看操作步骤与权限](FEATURES.zh-CN.md)
+**1.1.6 · 在浏览器里管理角色记忆。** 自己部署了 Linux 云端？服务器升级到 1.1.6 后，用手机或电脑浏览器直接打开自己的 HTTPS 角色页，无需安装桌面软件。核对域名，只在页面内输入角色密钥，不要把密钥放进网址。确认角色后，即可查看人格和整理设置、检索长期记忆、编辑四份热记忆。Windows 和 Mac 的「连接已有云端」打开同一页。聊天应用的自动召回和整理仍需接入包。[查看操作步骤与权限](FEATURES.zh-CN.md)
 
-**Linux 云端模型。** 向量、重排和聊天可以分别选择服务商，独立填写地址、模型和密钥。升级可沿用原配置。接入格式有差异时，按 `DEPLOY.md` 核对支持的 JSON 字段映射。
+记忆底座只需要向量和重排两项检索服务。聊天和整理用什么模型，由你正在使用的聊天应用决定。无需为底座另选或购买聊天模型。 向量和重排可以分别配置地址、模型和密钥，已有库请沿用原向量模型和维度。已安装 1.1.4 或 1.1.5 的用户请保留可用配置和原库。1.1.5 旧指南中的整套模型自测会额外发起一次聊天请求，请跳过。升级后按新版说明只测向量和重排。不要把密钥发给他人。
 
-Mac 安装向导和管理页可打开云端角色页。部分日常操作仍需使用随包脚本，例如在安装目录运行 Unreset MCP.command 管理聊天连接。Linux 服务端不会主动提示新版，请管理员在下载页核对版本，再按 DEPLOY.md 第 7.3 节备份和升级。
+Windows x64 首装需联网下载依赖和模型，安装器为自签名，可能显示未知发布者。Apple 芯片 Mac 需 macOS 15 或更高版本，建议留出 25 GB。应用为本地签名，未经 Apple 公证。请核对来源、签名和下载页 SHA-256，校验不符请停止。Mac 部分操作仍用随包脚本，如 Unreset MCP.command。
+
+Linux x64 标准部署需要 Docker Engine、Compose 插件和 Python 3.11 或更高版本。1.1.4 和 1.1.5 没有更新提醒。管理员先从官网领取新版，解压到独立空目录，按新版 DEPLOY.md 第 7.3 节指向原项目过渡一次，不要另起服务。1.1.6 登录角色页后可在「概况」检查更新。管理员在原部署目录运行 sudo python3 -I ops/unreset_update.py，选 1 核对版本并确认升级。角色密钥不能升级服务器。升级后用原角色查一条旧记忆，写入新内容，等原批回执后在新对话检索。
 
 **仅限受邀试用码。** 每个码从首次成功激活起连续计时 30 天，所有设备共用同一截止时间。下载不会开始计时，续验、换机和重装不会延长试用期。使用 1.1.4 或更早版本时，请先升级到 1.1.5 或更高版本。付费许可不变。
 
