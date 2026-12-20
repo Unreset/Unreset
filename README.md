@@ -91,9 +91,19 @@ That’s why we want an AI to remember its own experience.
 
 ## Connect the AI you already use
 
-**Downloads and upgrades** · [Windows x64 1.1.4](https://license.unreset.app/updates) · [Apple silicon Mac 1.1.4](https://license.unreset.app/updates/mac-arm64) · [Self-hosted Linux x64 server 1.1.4](https://license.unreset.app/updates/linux-x64) · [Cloud client connectors 1.1.4](https://license.unreset.app/updates/cloud-clients) · [Checksums](https://unreset.app/updates/)
+**Downloads and upgrades** · [Windows x64 1.1.5](https://license.unreset.app/updates) · [Apple silicon Mac 1.1.5](https://license.unreset.app/updates/mac-arm64) · [Self-hosted Linux x64 server 1.1.5](https://license.unreset.app/updates/linux-x64) · [Cloud client connectors 1.1.5](https://license.unreset.app/updates/cloud-clients) · [Checksums](https://unreset.app/updates/)
+
+[Installation and Connection Guide · English (PDF, 1.1.5)](https://unreset.app/guides/1.1.5/unreset-en.pdf)
 
 **Which package do I need?** On your computer, choose Windows or Mac and follow the wizard or use **Copy for AI**. To share memories between a phone and a computer, deploy once with Docker Compose on Linux x64 and connect both devices to the same role. Use the connectors on a computer. Apps supporting custom MCP, Streamable HTTP and Bearer authentication can connect to HTTPS `/mcp` with a role memory key. For OAuth-only chat apps, check [desktop requirements and permissions](FEATURES.md).
+
+**1.1.5 · Manage role memories in your browser.** Running Unreset on your own Linux server? With server version 1.1.5, open your HTTPS role page in a phone or computer browser. No desktop app is required. Check the domain and enter the role key only on the page. Keep it out of the URL. Confirm your role, view its persona and review settings, search long-term memories and edit the four working memory files. **Connect to cloud** on Windows and Mac opens the same page. Automatic recall and reviews in chat still need the cloud client connectors. [See steps and permissions](FEATURES.md)
+
+**Models on Linux servers.** Choose a provider, URL, model and key separately for embeddings, reranking and chat. You can keep your existing configuration when upgrading. See `DEPLOY.md` for supported JSON field mappings.
+
+On Mac, the setup wizard and management view can open the cloud role page. Some tasks still use bundled scripts. For example, run Unreset MCP.command in the installation folder to manage chat connections. Linux servers do not send update notifications. Check the downloads page for new versions, then follow section 7.3 of DEPLOY.md to back up and upgrade.
+
+**Invitation-only trial codes.** Each code has one 30-day period starting with its first successful activation. It expires at the same time on every device. Downloading does not start the clock. Revalidation, switching devices and reinstalling do not extend the trial. Upgrade from 1.1.4 or earlier to 1.1.5 or later before using a trial code. Paid licenses are unchanged.
 
 **Local Shell MCP on desktop.** Authorizing this connection lets the assistant run commands and access files on your computer. Agree on a plan in Codex, then ask ChatGPT “Which version did we settle on?” Connect both apps to the same role so the assistant can look up that decision. ChatGPT (including Dots), Claude, Gemini (including Gemini Agent) and other clients can use **Unreset MCP** to recall and update memories and submit reviews if the account supports custom remote MCP and OAuth. Automatic triggers depend on the native integration.
 
@@ -117,7 +127,7 @@ See how [Codex handles a new message](adapters/codex/hook.py) or how [Claude Cod
 
 [Browse all seven adapters](adapters/README.md) · [Windows](adapters/FILES.csv) · [Mac](adapters/FILES.macos.csv) · [Connect a client](developer/README.md) · [Community adapters](adapters/community/README.md) · [Report a compatibility issue](https://github.com/Unreset/Unreset/issues/new?template=adapter-bug.md) · [Contribute](CONTRIBUTING.md)
 
-**Contributor reward.** Add an adapter for a new client or fix a major compatibility issue caused by a client update. Once we review and merge your PR, you’ll receive a free Unreset V1 personal license. [How to claim it](CONTRIBUTING.md#contributor-reward)
+**Contributor reward.** Add an adapter for a new client or fix a major compatibility issue caused by a client update. Once we review and merge your PR, you’ll receive a free Unreset V1 personal license if you haven’t purchased one. If you’ve already purchased one, you’ll receive an equivalent cash reward instead. [How to claim it](CONTRIBUTING.md#contributor-reward)
 
 ### Getting started
 

@@ -6,10 +6,12 @@
 
 ## Downloads and upgrades
 
-- [Windows x64 1.1.4](https://license.unreset.app/updates) — The tray shows the running version. From the graph view, you can install the local Hindsight management page on demand and select a role. The bundled guide covers in-place upgrades with an AI assistant or the command line, including how to keep role bindings and read-only archives.
-- [Apple silicon Mac 1.1.4](https://license.unreset.app/updates/mac-arm64) — Upgrade in place with an AI assistant or the command line and keep your backend, roles and client settings. The guide covers idle review settings and custom MCP connections.
-- [Self-hosted Linux x64 server 1.1.4](https://license.unreset.app/updates/linux-x64) — Extract the ZIP, verify SHA256SUMS.txt, then unpack the tar.gz archive and follow DEPLOY.md on the server.
-- [Cloud client connectors 1.1.4](https://license.unreset.app/updates/cloud-clients) — To connect to an existing server, extract the ZIP on your computer and follow README.md with Python 3.11 or later and a role key from your server.
+- [Windows x64 1.1.5](https://license.unreset.app/updates) — The tray shows the running version. From the graph view, you can install the local Hindsight management page on demand and select a role. The bundled guide covers in-place upgrades with an AI assistant or the command line, including how to keep role bindings and read-only archives.
+- [Apple silicon Mac 1.1.5](https://license.unreset.app/updates/mac-arm64) — Upgrade in place with an AI assistant or the command line and keep your backend, roles and client settings. The guide covers idle review settings and custom MCP connections.
+- [Self-hosted Linux x64 server 1.1.5](https://license.unreset.app/updates/linux-x64) — Extract the ZIP, verify SHA256SUMS.txt, then unpack the tar.gz archive and follow DEPLOY.md on the server.
+- [Cloud client connectors 1.1.5](https://license.unreset.app/updates/cloud-clients) — To connect to an existing server, extract the ZIP on your computer and follow README.md with Python 3.11 or later and a role key from your server.
+
+[Installation and Connection Guide · English (PDF, 1.1.5)](https://unreset.app/guides/1.1.5/unreset-en.pdf)
 
 On Apple silicon Macs, Codex, Claude Code, DeepSeek Harness and Hermes support context loading and recall. For remote MCP with ChatGPT, Claude or Gemini, select Unreset MCP in the setup wizard (via Gemini App on Mac 1.1.3). After setup, open `Unreset MCP.command` in the installation folder to add or manage connections and follow guide.md in the profile folder. An authorized assistant can run commands and access files as your macOS user.
 
@@ -23,21 +25,50 @@ On Apple silicon Macs, Codex, Claude Code, DeepSeek Harness and Hermes support c
 - **Custom MCP on a phone or computer.** If the app and account allow a custom Streamable HTTP server with Bearer authentication, enter the server’s HTTPS URL ending in `/mcp` and the role memory key. If the app asks for a header, use `Authorization: Bearer <role-memory-key>`. List the tools, check the role with `context` and try a query with `recall`. This endpoint provides memory tools without shell access. The product activation key and model API key cannot replace a role memory key. OAuth-only clients cannot connect this way.
 - **Check that it works.** Connect both devices to the same role on the same server. Ask the first assistant to review an agreement and check the receipt. In a new chat on the second device, ask for the original wording. Automatic recall sends the current query to your server. A review sends the selected conversation text. For separate identities, use separate roles and their own credentials.
 
+## 1.1.5 · Manage role memories in your browser
+
+Once your own Linux server runs Unreset 1.1.5 or later, you can manage a role’s memories directly in a browser on your phone or computer. You don’t need to install a desktop app or activate a local service on that device.
+
+1. **Open your role page.** Copy the address below and replace the example domain with yours. Keep any custom HTTPS port, as in `memory.example.com:8443`. Leave server administration ports private.
+   - English · `https://memory.example.com/mcp?ui=1&lang=en`
+   - 中文 · `https://memory.example.com/mcp?ui=1&lang=zh`
+2. **Check the domain and role.** Verify the HTTPS domain and port, then enter the role key only on the page. Keep it out of the URL, chats and AI installation instructions. Model API keys and product activation codes won’t work here. Confirm the role shown after you connect.
+3. **Check and edit memories.** View the persona and read-only review settings, then search long-term memories. Depending on your role’s permissions, you can read and edit four working memory files (`USER.md`, `MEMORY.md`, `SELF_NOTE.md` and `CURRENT_STATE.md`). Reopen a saved file to verify your changes. Disconnecting leaves local data unchanged.
+
+**Open the same page from Windows or Mac.** Choose **Connect to cloud** on the installer’s welcome screen. If you already have the app, use **Apps & roles** or the tray menu on Windows, or the management view in the main app on Mac. Enter only your HTTPS base URL or `/mcp` address, keeping any custom port. Your default browser opens the same page. **Existing memory bank** connects a local memory service to a compatible long-term store.
+
+**Chat apps, graph access and server administration.** Automatic recall and reviews require the cloud client connectors and a chat app that supports the relevant triggers. The graph has its own entry point. A role key only grants access to that role. Administrators use `DEPLOY.md` on the server to create roles, rotate keys, change global settings, back up the server or upgrade it.
+
+**Choose a language.** The Windows app and tray menu support Chinese and English. The Mac management view and bundled guides are available in both languages. Follow the Linux deployment guide to select a language. English deployments use English templates. For full instructions, see the Chinese or English edition of the *Installation and Connection Guide*.
+
+**Three model services on Linux.** Embeddings turn text into vectors, reranking orders search results, and the chat service handles model requests that need it. Each can have its own provider, URL, model and key. The original conversation model still reviews ordinary chats. You can retain your settings and keys when upgrading. Keep the existing embedding model and dimensions for an existing memory bank. If you move reranking to another domain or port, configure its credentials separately.
+
+**Check the API format.** New installations default to `flat` reranking. Older configurations without an explicit format keep `dashscope`. If field names differ, follow `DEPLOY.md` to map request fields and response paths for the relevant service in `model-interfaces.json`. Chat mappings read text from non-streaming JSON responses. Test each service using the guide before connecting your apps.
+
+**If the memory service rejects a cloud review.** Check the original batch receipt first. For an explicit 401 or 403, restore access, then resume the same batch in the original conversation if the client supports it. Only the rejected parts can be sent again, and only if the original store confirms the document is absent, no job was accepted and the same request ID can safely be reused. After a timeout or if a job ID exists, check its status before taking further action. Verify the stored results and any gaps in the source text.
+
+On Mac, the setup wizard and management view can open the cloud role page. Some tasks still use bundled scripts. For example, run Unreset MCP.command in the installation folder to manage chat connections. Linux servers do not send update notifications. Check the downloads page for new versions, then follow section 7.3 of DEPLOY.md to back up and upgrade.
+
+**Invitation-only trial codes.** Each code has one 30-day period starting with its first successful activation. It expires at the same time on every device. Downloading does not start the clock. Revalidation, switching devices and reinstalling do not extend the trial. Upgrade from 1.1.4 or earlier to 1.1.5 or later before using a trial code. Paid licenses are unchanged.
+
 ## Upgrade or add an app
 
 - **Windows in-place upgrade.** Open the new installer and confirm the original folder to keep existing roles and connections. If a download stalls, use the update window to check again. To add an app, select it and its existing role. If DeepSeek Harness (DSH) still points to an older installation, confirm the old folder and role to move that connection without creating a new DSH profile.
 - **Missing Windows database files.** Setup tries to replace missing PostgreSQL runtime files and restart the database. If that fails, keep the database and the error details. Check file permissions, security software logs and network access, then retry in the existing folder. This repair covers missing program files.
 - **Mac.** Upgrade in the existing folder to keep your roles and app profiles. You can open `Unreset MCP.command` to manage custom chat connections without reinstalling the other adapters.
-- **Linux.** Section 3 of `DEPLOY.md` covers a new installation. For an existing service, follow section 7.3 for backup, upgrade and verification. Check the embeddings base URL and the full reranking URL. Both use the same model key. After the upgrade, use `context` and `recall` in the original client to verify the role and its memories.
+- **Linux.** Section 3 of `DEPLOY.md` covers a new installation. For an existing service, follow section 7.3 for backup, upgrade and verification. Check the embeddings base URL and the full reranking URL. You can keep existing settings or configure separate keys in 1.1.5. After the upgrade, use `context` and `recall` in the original client to verify the role and its memories.
 
 ## Use Operit 2 on Android
+
 
 The [cloud client connectors](https://license.unreset.app/updates/cloud-clients) include an optional Operit 2 plugin alongside the seven adapters. We tested Operit 2 v2.0.0-rc.1 on Android. You need a model that can call tools and a phone that can reach your Unreset server. You do not need Python on the phone. Follow `operit/README.md` or give the guide to an assistant.
 
 1. **Manual lookup.** In Package Manager → Extensions → menu, add a Streamable HTTP MCP service named `unreset`. Enter your server’s HTTPS address ending in `/mcp`. Put just the role memory key in Bearer Token. Enable the service and check the role with `unreset:context`. You can stop here for manual lookups.
-2. **Automatic recall and review.** From the same menu, import `operit/Unreset-Operit-0.3.3.toolpkg`. Enable Unreset Memory and its chat review subpackage. Open Unreset Settings in the sidebar, confirm the service name and save. In a new chat, ask about an earlier conversation in your own words. Operit manages tool permissions.
+2. **Automatic recall and review.** From the same menu, import `operit/Unreset-Operit-0.3.4.toolpkg`. Enable Unreset Memory and its chat review subpackage. Open Unreset Settings in the sidebar, confirm the service name and save. In a new chat, ask about an earlier conversation in your own words. Operit manages tool permissions.
 3. **Choose when to review.** Automatic recall is on by default and sends ordinary questions to the selected memory service. Idle and context usage checks are both off by default. The initial idle settings are 24 hours and at least two new user messages. Context checks use the latest reply’s combined input and output tokens. Check the context window when changing models. Reviews send the available transcript from the current chat. Android may delay checks while Operit is suspended.
 4. **Check the result.** If a review stops, select the existing batch under pending reviews in settings and choose 检查并继续 (Check and continue). Check the receipt after the model submits. A trigger or queue entry alone does not confirm that memories were saved.
+
+**Tool permissions.** In Operit 2 v2.0.0-rc.1, check the service and tool in each chat prompt. For trusted tools, tap **✓✓ Always allow** at the lower right. The middle button allows one call. Preparing the transcript, checking sources, submitting and checking receipts (`prepare`, `source`, `submit`, `status`) may each prompt separately. Approval carried across chats in the same run. Restarting the process may prompt again. The auto-approve list did not suppress every prompt in the default read/write mode. No global full access, root or accessibility service is needed. If interrupted, check the original batch and avoid resubmitting accepted work.
 
 Use the same role on your phone and computer to share memories. The plugin leaves Operit’s own memory store untouched. The included `instructions.txt` and `unreset/SKILL.md` are optional. With the plugin enabled, you usually do not need them.
 

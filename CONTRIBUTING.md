@@ -4,9 +4,9 @@
 
 ### Contributor reward
 
-Add an adapter for a new client or fix a major compatibility issue caused by a client update. Once we review and merge your PR, you’ll receive a free Unreset V1 personal license. You can claim it as soon as the PR is merged, even if the integration hasn’t shipped in the installer yet.
+Add an adapter for a new client or fix a major compatibility issue caused by a client update. Once we review and merge your PR, you’ll receive a free Unreset V1 personal license if you haven’t purchased one. If you’ve already purchased one, you’ll receive an equivalent cash reward instead. You can claim your reward right away, even if the integration hasn’t shipped in the installer yet.
 
-A major issue breaks or seriously disrupts a core workflow. Examples include a client that can no longer connect, recall memories or save new ones after an update. We welcome smaller fixes too, but they don’t qualify for a license.
+A major issue breaks or seriously disrupts a core workflow. Examples include a client that can no longer connect, recall memories or save new ones after an update. We welcome smaller fixes too, but they don’t qualify for this reward.
 
 Email [support@unreset.app](mailto:support@unreset.app) with the merged PR link and your GitHub username. We’ll confirm authorship and arrange delivery privately. Keep your email address and license key out of public issues and PRs.
 
@@ -29,11 +29,11 @@ Community maintainers look after their integrations. A merged patch does not aut
 
 #### 社区贡献奖励
 
-为新客户端开发适配器，或修复客户端升级造成的重大兼容问题，PR 经审核合并后，我们会送你一份 Unreset V1 个人版授权。合并后即可领取，无需等到适配器随安装包发布。
+为新客户端开发适配器，或修复客户端升级造成的重大兼容问题，PR 经审核合并后即可领取奖励。尚未购买 Unreset V1 个人版的贡献者可免费获得一份个人版授权。已购买的贡献者可获得等额现金奖励。无需等到适配器随安装包发布。
 
-重大兼容问题会导致核心功能失效或严重受阻，例如客户端升级后无法接入、无法召回记忆或无法保存新记忆。普通小修也欢迎提交，但不在赠送授权的范围内。
+重大兼容问题会导致核心功能失效或严重受阻，例如客户端升级后无法接入、无法召回记忆或无法保存新记忆。普通小修也欢迎提交，但不在奖励范围内。
 
-请把已合并的 PR 链接和 GitHub 用户名发到 [support@unreset.app](mailto:support@unreset.app)。我们会核对贡献者身份，私下发放授权。请在邮件中沟通领取信息，保护好个人邮箱和激活码。
+请把已合并的 PR 链接和 GitHub 用户名发到 [support@unreset.app](mailto:support@unreset.app)。我们会核对贡献者身份，私下发放奖励。请在邮件中沟通领取信息，保护好个人邮箱和激活码。
 
 #### 如何参与
 
