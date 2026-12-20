@@ -2,6 +2,8 @@
 
 <p align="center"><img src="assets/unreset-technical-banner-zh.png" width="528" alt="Unreset · 构建 Transformer 架构下最自主的记忆系统"></p>
 
+**[▶ 观看技术介绍 · 4:59](https://unreset.app/zh-CN/#technical-intro)**　[下载原片 · 1080p MP4](https://github.com/Unreset/Unreset/releases/download/media-tech-intro-20261219/Unreset-Tech-Intro-ZH-1080p.mp4)
+
 # 一切可换，无需重来。
 
 **你的 AI 应当随时代成长，而不是被时代清零。**

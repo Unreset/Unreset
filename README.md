@@ -2,6 +2,8 @@
 
 <p align="center"><img src="assets/unreset-technical-banner.png" width="528" alt="Unreset · Building the most autonomous memory system of the Transformer era"></p>
 
+**[▶ Watch the technical introduction · 5:39](https://unreset.app/en/#technical-intro)**　[Download original · 1080p MP4](https://github.com/Unreset/Unreset/releases/download/media-tech-intro-20261219/Unreset-Tech-Intro-EN-1080p.mp4)
+
 # Switch anything. Reset nothing.
 
 **Your AI should grow with the times—not get reset by them.**
