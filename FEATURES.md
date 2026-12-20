@@ -4,9 +4,13 @@
 
 **Platform support**　Windows x64 and Apple silicon Macs (macOS 15+) support chat export migration in batches, manual Markdown imports, scheduled inbox imports and automated health checks.
 
+## Downloads and upgrades
+
+- [Windows x64 1.1.3](https://license.unreset.app/updates) — The tray shows the running version. The bundled guide covers in-place upgrades with an AI assistant or the command line, including how to keep role bindings and read-only archives.
+
 ## Use memory directly in a chat app
 
-The optional **Unreset MCP** connection in Windows 1.1.2 uses Local Shell MCP. Your account and workspace in ChatGPT (including Dots), Claude, Gemini (including Gemini Agent) or another app must support custom remote MCP and OAuth. If you only use Codex, Claude Code, DeepSeek Harness, Hermes or Antigravity, follow the native setup guide for that client.
+The optional **Unreset MCP** connection in Windows 1.1.3 uses Local Shell MCP. Your account and workspace in ChatGPT (including Dots), Claude, Gemini (including Gemini Agent) or another app must support custom remote MCP and OAuth. If you only use Codex, Claude Code, DeepSeek Harness, Hermes or Antigravity, follow the native setup guide for that client.
 
 1. **Choose a role.** Select Unreset MCP during setup and bind it to your existing role. For separate identities, use separate banks and add the role name to each connection label. You can keep existing Local Shell MCP connections and authorizations.
 2. **Check permissions.** Use Tailscale Funnel or your own HTTPS domain. An authorized assistant can run commands as your Windows user and read or write files outside the memory folder. Connect only trusted accounts. Where available, choose Always Ask or Always Allow in the client.

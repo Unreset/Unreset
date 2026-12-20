@@ -4,9 +4,13 @@
 
 **适用平台**　Windows x64 和 Apple 芯片 Mac（macOS 15 及以上）都支持历史聊天分批迁移、Markdown 手动导入、定时导入和运行巡检。
 
+## 下载与升级
+
+- [Windows x64 1.1.3](https://license.unreset.app/updates) — 可在托盘查看当前运行版本。随包指南说明如何用 AI 或命令行原地升级，保留角色绑定和只读档案。
+
 ## 在聊天应用里直接用记忆
 
-Windows 1.1.2 的可选连接 **Unreset MCP** 使用 Local Shell MCP。ChatGPT（含 Dots）、Claude、Gemini（含 Gemini Agent）或其他应用的当前账号和工作区需要支持自定义远程 MCP 与 OAuth。只用 Codex、Claude Code、DeepSeek Harness、Hermes 或 Antigravity 时，按各自原生指南接入即可。
+Windows 1.1.3 的可选连接 **Unreset MCP** 使用 Local Shell MCP。ChatGPT（含 Dots）、Claude、Gemini（含 Gemini Agent）或其他应用的当前账号和工作区需要支持自定义远程 MCP 与 OAuth。只用 Codex、Claude Code、DeepSeek Harness、Hermes 或 Antigravity 时，按各自原生指南接入即可。
 
 1. **选角色。** 在安装向导中选择 Unreset MCP，绑定要继续使用的角色。不同身份可以分开建库，连接名后加角色名即可区分。已有 Local Shell MCP 连接和授权可以保留。
 2. **确认权限。** 通过 Tailscale Funnel 或自己的 HTTPS 域名提供连接地址。授权后，助手能以当前 Windows 用户的权限运行命令、读写记忆目录以外的文件。只连接可信账号。客户端提供工具审批选项时，可以选择每次询问或始终允许。

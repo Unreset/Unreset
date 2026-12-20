@@ -91,7 +91,9 @@ That’s why we want an AI to remember its own experience.
 
 ## Connect the AI you already use
 
-**Custom MCP connections in Windows 1.1.2.** Agree on a plan in Codex, then ask ChatGPT “Which version did we settle on?” Connect both apps to the same role so the assistant can look up that decision. ChatGPT (including Dots), Claude, Gemini (including Gemini Agent) and other clients can use **Unreset MCP** to recall and update memories and submit reviews if the account supports custom remote MCP and OAuth. Automatic triggers depend on the native integration.
+**Downloads and upgrades** · [Windows x64 1.1.3](https://license.unreset.app/updates) · [Checksums](https://unreset.app/updates/)
+
+**Custom MCP connections in Windows 1.1.3.** Agree on a plan in Codex, then ask ChatGPT “Which version did we settle on?” Connect both apps to the same role so the assistant can look up that decision. ChatGPT (including Dots), Claude, Gemini (including Gemini Agent) and other clients can use **Unreset MCP** to recall and update memories and submit reviews if the account supports custom remote MCP and OAuth. Automatic triggers depend on the native integration.
 
 **Seven adapters included.** Codex, Claude Code, Hermes, Antigravity, DeepSeek Harness, Gemini App and Gemini Web CLI. [Check support for each client](https://unreset.app/en/#clients)
 
