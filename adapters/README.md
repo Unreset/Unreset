@@ -1,6 +1,6 @@
 # Unreset client adapters
 
-Windows x64 and Apple silicon Mac · Unreset 1.1.6
+Windows x64 and Apple silicon Mac · Unreset 1.1.7
 
 [Review options by client](../FEATURES.md) · [简体中文](README.zh-CN.md) · [Developer guide](../developer/README.md) · [Interface](../developer/ADAPTER_SPEC.md) · [Contribute](../CONTRIBUTING.md)
 

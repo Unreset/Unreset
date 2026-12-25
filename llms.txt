@@ -5,7 +5,7 @@
 ## Architecture
 - A role has its own local files for identity, user context, shared experience, self-notes and current work, plus a persistent memory bank. Multiple clients can share a role. A different role can have a different bank.
 - Client adapters connect the conversation to a Hindsight-based backend. Automatic recall and reranking provide context. The assistant can actively search facts, observations and original messages, submit corrections, and check write receipts.
-- Unreset does not host your chats. A cloud model receives the context sent to it by the client. Memory is not automatically synchronized between devices.
+- Unreset does not host your chats. A cloud model receives the context sent to it by the client. A local desktop installation keeps its own bank. A self-hosted Linux x64 server lets phones and computers use the same role and memory bank; separate roles remain isolated.
 
 ## Evidence and limits
 - Internal blind comparison on six real conversations spanning 50 days, 263 added messages, five checkpoints, 24 questions, 96 points. The starting snapshot held 7,056 memories, 501 documents and 6,347 passages. The four configurations produced 96 answers, graded under a frozen rubric.
@@ -18,21 +18,25 @@
 - [Methods and evidence](https://unreset.app/research/evidence)
 - [Source data, checksums and replay](https://github.com/Unreset/Unreset/tree/main/research)
 
-## Clients, licenses and platforms
-- Seven included adapters: Codex, Claude Code, DeepSeek Harness, Antigravity, Hermes, Gemini App and Gemini Web CLI. Client capabilities depend on version, permissions and sign-in. Ordinary browser chats use the supplied Markdown template and file importer.
-- [Adapter source](https://github.com/Unreset/Unreset/tree/main/adapters) — original adapter code and developer tools are Apache-2.0. Third-party components retain their licenses. The commercial core is sold separately from the open source code.
-- Windows x64 and Apple silicon Mac (macOS 15 or later). No Docker required. Both can import prepared Markdown files on demand. Both can split exported chats into batches, resume an interrupted migration and verify receipts for the selected role. On Mac, run bash run.command history --help from the installation directory. Both support scheduled imports and health checks. On Mac, use bash run.command archive --help to prepare batches from existing local sessions in five supported clients. Review the batches before importing them. The included guide explains how to enable login startup, daily imports, health checks and rotating file snapshots. These tasks are off by default. File snapshots exclude the long-term memory database. Use a full backup for that. Scheduled import processes files already supplied by the user.
-- [Feature guide](https://unreset.app/research/features) · [中文功能指南](https://unreset.app/research/features-zh) · [Installation](https://unreset.app/en/#docs)
+## Clients, licenses and platforms (1.1.7)
+- Windows x64 and Apple silicon Mac (macOS 15+): native desktop installation, no Docker. Local-only setup requires no public port or Tailscale.
+- Self-hosted Linux x64: Docker Engine and Compose on your own server, HTTPS and role keys. Cloud client connectors (Python 3.11+ on computer) and Android Operit 2 plugin 0.3.6 share the same role memory across devices; no root or accessibility permission required on Android. Browser role page lets you manage memories directly from phone or desktop.
+- Dedicated memory-only Unreset MCP: the default desktop chat connection in 1.1.7, authorized role memory tools only, no shell or arbitrary OS files. Persistent OAuth, random PIN copy/reset, single-role /mcp or multi-role /roles/<role>/mcp. Separate Linux /mcp uses Bearer role key, not OAuth. Optional Local Shell MCP remains for advanced computer operation.
+- Seven adapters: Codex, Claude Code, DeepSeek Harness, Antigravity, Hermes, Gemini App and Gemini Web CLI. ChatGPT, Claude and Gemini web clients require support for custom remote MCP and OAuth; ordinary unsupported chats can use Markdown import. Native integrations provide their supported automatic context and review hooks; direct MCP is on demand.
+- Operit 2 0.3.6 model-led role binding and optional rebind before formal batches, compact preparation and paged transcript, key rotation preserves existing chat, deleted chats retain batch receipts.
+- Fixed 14-day full hot-memory maintenance reminder independent of daily edits; model decides what to maintain. Desktop Ask AI provides installation and document paths for troubleshooting.
+- [Adapter source](https://github.com/Unreset/Unreset/tree/main/adapters): original adapter code and developer tools Apache-2.0; third-party licenses retained. Commercial core separate.
+- [Feature guide](https://unreset.app/research/features) · [中文功能指南](https://unreset.app/research/features-zh) · [Installation](https://unreset.app/en/#docs) · [1.1.7 release notes](https://unreset.app/updates/#release-117)
 
 ## Purchase and data access
-- $9.90 USD international early-bird price, one-time purchase for a perpetual V1 personal, noncommercial license. Up to two active base devices. Includes both installers and public V1 updates. Taxes may apply. Third-party AI and hosting charges are separate.
+- Standard $9.90 USD / ¥39.9; Founder $24.90 USD / ¥99 (same software features; first setup assistance and participation benefits). One-time purchase for a perpetual V1 personal, noncommercial license. Up to two active base devices. Includes both installers and public V1 updates. Taxes may apply. Third-party AI and hosting charges are separate.
 - Initial activation and periodic verification require internet. If a license becomes invalid, you can still read, search, export, back up and restore existing memories. New writes, reviews and maintenance require a valid license.
 - [Pricing and delivery](https://unreset.app/en/#pricing) · [Software license](https://unreset.app/legal/01-license) · [Privacy](https://unreset.app/legal/03-privacy) · [Repository](https://github.com/Unreset/Unreset)
 - Support: support@unreset.app
 
 ## 中文速查
 Unreset 让参与对话的 AI 整理、检索、核实原文和修正记忆。每个角色有独立的常驻资料与长期库，用户掌握数据。50 天对话的 24 题内部盲评中，默认单阶段方案得 92/96，原生 Hindsight 开启首轮同步召回后得 79/96。相同 API 单价下，估算成本分别为 3.45 与 8.95 美元。结果仅代表这组测试。
-Windows x64 和 Apple 芯片 Mac（macOS 15 及以上）都支持按 Markdown 模板导入网页聊天。两端都能分批迁入历史聊天，按角色核对回执，中断后可继续。两端都支持定时导入和运行巡检。V1 个人非商业许可国际早鸟价为 9.90 美元，一次买断。许可失效后，已有记忆仍可读取、检索、导出、备份和恢复。
+1.1.7 支持 Windows x64、Apple 芯片 Mac（macOS 15+）本地免 Docker、Linux x64 Docker Compose 自托管及安卓 Operit 2 插件 0.3.6。Linux 服务器供手机电脑共用一个角色记忆库，可直接在浏览器管理角色。新桌面日常聊天连接默认专用原生记忆 MCP（仅记忆工具、无 Shell/任意文件访问、持久 OAuth、多角色路径分流）；通用 Local Shell MCP 按需选用。七端适配、固定 14 天全面维护提醒、Win/Mac 问 AI 排障。标准版 ¥39.9 / $9.90，创始人版 ¥99 / $24.90，软件功能相同，一次购买 V1 授权；许可失效仍可读、搜、导出、备份、恢复已有数据。
 
 ## Retrieval setup and hardware
 

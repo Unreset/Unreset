@@ -33,29 +33,54 @@ REVIEW_FENCES = (FENCE, FENCE + "text", FENCE + "json")
 logger = logging.getLogger(__name__)
 
 
-def split_final(text):
+def split_final_detail(text):
     """Extract the terminal envelope, including when Gemini renders a code block."""
     text = text.replace("\r\n", "\n")
     answer, marker, tail = text.partition("\n" + FINAL_START + "\n")
     if not marker and text.startswith(FINAL_START + "\n"):
         answer, marker, tail = "", FINAL_START, text[len(FINAL_START) + 1:]
     if not marker:
-        return text, None
+        return text, None, None
     raw, end, suffix = tail.partition("\n" + FINAL_END)
     if answer.rstrip().endswith(REVIEW_FENCES):
         answer = answer.rstrip().rpartition("\n")[0]
     if not end or suffix.strip() not in {"", FENCE} or len(raw) > 262144:
-        return answer.rstrip(), None
+        return answer.rstrip(), None, None
     try:
         data = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        # Message is parser-defined, never include raw JSON or surrounding user text.
+        # Recover only if the original batch can be proven as a complete,
+        # first top-level JSON member before the malformed part. Never infer
+        # a batch from a string buried inside the user's payload.
+        match = re.match(r'\s*\{\s*"batch"\s*:\s*"([0-9a-f]{64})"\s*[,}]', raw)
+        error = {"kind": "invalid_json", "line": exc.lineno, "column": exc.colno,
+                 "reason": "invalid_escape" if exc.msg.startswith("Invalid " + chr(92)) else "syntax"}
+        if match and match.end() <= exc.pos:
+            error["batch"] = match.group(1)
+        return answer.rstrip(), None, error
     except ValueError:
-        return answer.rstrip(), None
+        return answer.rstrip(), None, None
     if not (isinstance(data, dict) and {"batch", "payload"} <= data.keys() <= {"batch", "payload", "finish_turn"}
             and type(data.get("finish_turn", False)) is bool
             and isinstance(data["batch"], str) and BATCH.fullmatch(data["batch"])
             and isinstance(data["payload"], dict)):
-        return answer.rstrip(), None
-    return answer.rstrip(), data
+        return answer.rstrip(), None, None
+    return answer.rstrip(), data, None
+
+
+def split_final(text):
+    answer, draft, _error = split_final_detail(text)
+    return answer, draft
+
+
+def final_error_text(error):
+    if (not isinstance(error, dict) or error.get("kind") != "invalid_json"
+            or type(error.get("line")) is not int or type(error.get("column")) is not int):
+        return ""
+    reason = "invalid escape" if error.get("reason") == "invalid_escape" else "syntax"
+    return "JSON syntax error (%s) at line %d, column %d (envelope JSON only)." % (
+        reason, error["line"], error["column"])
 
 
 def stream_reply(text):
@@ -74,9 +99,15 @@ def stream_reply(text):
     return text
 
 
-def prompt_for(handle, *, boundary=None, resume_batch=None, language="zh", scheduled=False):
+def prompt_for(handle, *, boundary=None, resume_batch=None, language="zh", scheduled=False, final_error=None):
     prompt = f"\n\n[mc21:{handle}]"
     if resume_batch:
+        message = final_error_text(final_error)
+        if message:
+            prompt += ("\n" + message + " Call prepare for the original batch first and verify its state. "
+                       "Only correct the original terminal JSON when it is still awaiting a draft. "
+                       "Preserve every field and original meaning, encode backslashes using standard "
+                       "JSON escaping, and do not start a new batch.")
         hint = (f"Original review batch: {resume_batch}. If continuing the review, use prepare with this batch."
                 if language == "en" else f"原整理批次 {resume_batch}。需要续办时，用 prepare 选择该批。")
         return prompt + "\n" + hint
@@ -372,9 +403,10 @@ class NativeReviewHost:
     async def queue_cli(self, config, item, draft):
         data = dict(item.journal, draft=draft, phase="submitting", retry_at=0,
                     cli_ticket=secrets.token_urlsafe(32))
+        data.pop("final_error", None)
         _, profile, conversation = data["snapshot"]["thread"].split(":")
         conversation = data.get("job_conversation", conversation)
-        if not await asyncio.to_thread(self.sources.save_job, profile, conversation, data):
+        if not await asyncio.to_thread(self.sources.save_job, profile, conversation, data, expected=item.journal):
             return {"batch": draft["batch"], "state": "submission_conflict",
                     "receipt_text": "原会话有另一批待处理，本次未排入保存。"}
         return {"batch": draft["batch"], "state": "verification_pending",
@@ -391,7 +423,7 @@ class NativeReviewHost:
                     or current["snapshot"]["thread"].split(":")[1] != profile
                     or current["draft"]["batch"] != current["batch"]):
                 return
-            await self.submit_saved(config, dict(job, retry_at=time.time() + 60), resume_saved=bool(job["retry_at"]))
+            await self.submit_saved(config, dict(job, retry_at=time.time() + 60), resume_saved=bool(job["retry_at"]), expected=job)
         except (OSError, ValueError, RuntimeError, sqlite3.Error, KeyError, TypeError):
             logger.exception("CLI review could not be verified")
         finally:
@@ -399,14 +431,19 @@ class NativeReviewHost:
 
     async def submit(self, config, item, draft):
         data = dict(item.journal, draft=draft, phase="submitting", retry_at=time.time() + 60)
-        return await self.submit_saved(config, data, resume_saved=False)
+        return await self.submit_saved(config, data, resume_saved=False, expected=item.journal)
 
-    async def submit_saved(self, config, data, *, resume_saved=True):
+    async def submit_saved(self, config, data, *, resume_saved=True, expected=None):
+        data = dict(data)
+        data.pop("final_error", None)
         snap, draft = data["snapshot"], data["draft"]
         _, profile, conversation = snap["thread"].split(":")
         conversation = data.get("job_conversation", conversation)
         options = {"scheduled_boundary": data.get("core_boundary", data.get("boundary"))}
-        saved = await asyncio.to_thread(self.sources.save_job, profile, conversation, data)
+        saved = await asyncio.to_thread(self.sources.save_job, profile, conversation, data, expected=expected)
+        if not saved:
+            return {"batch": draft["batch"], "state": "submission_conflict",
+                    "receipt_text": "Original review state changed; check the original batch before retrying."}
         try:
             prior = data.get("receipt") or {}
             if resume_saved and prior.get("state") == "support_check_pending" and prior.get("revision"):
@@ -418,7 +455,7 @@ class NativeReviewHost:
                       "receipt_text": heading + "\n" + str(exc)}
             if saved:
                 await asyncio.to_thread(self.sources.save_job, profile, conversation,
-                                        dict(data, phase="blocked", receipt=result))
+                                        dict(data, phase="blocked", receipt=result), expected=data)
             await self.event(config, "submit", "conflict")
             return result
         except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
@@ -428,9 +465,10 @@ class NativeReviewHost:
                     "receipt_text": "Review verification pending." if config.get("language") == "en" else "记忆整理待核验。"}
         receipt = result["verified_receipt"]
         from .role_hot_ledger import submission_progress
+        claimed = dict(data)
         data, covered, complete, needs_model = submission_progress(receipt, result, data)
         if saved:
-            await asyncio.to_thread(self.sources.save_job, profile, conversation, data, covered=covered)
+            await asyncio.to_thread(self.sources.save_job, profile, conversation, data, covered=covered, expected=claimed)
         if complete:
             await self.event(config, "submit", "unverified", "recovered")
             if data.get("boundary") and receipt["coverage_complete"]:
@@ -450,12 +488,14 @@ class NativeReviewHost:
 
     async def event(self, config, stage, reason, status="failed", component="receipt"):
         directory = config.get("runtime_event_dir") or os.environ.get("MEMORY_RUNTIME_EVENT_DIR")
-        if not directory:
-            return
+        # No override means the selected Core's own runtime-alerts directory.
+        # Never silently drop a False acknowledgement (e.g. invalid binding).
         try:
-            await asyncio.to_thread(self.core, config, "event",
+            result = await asyncio.to_thread(self.core, config, "event",
                                     dict(component=component, stage=stage, reason=reason,
                                          status=status, directory=directory), None)
+            if not isinstance(result, dict) or result.get("ok") is not True:
+                logger.warning("Gemini MC2.1 runtime event was not acknowledged")
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
             logger.warning("Gemini MC2.1 runtime event could not be recorded")
 

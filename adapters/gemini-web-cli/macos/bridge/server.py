@@ -846,6 +846,25 @@ def format_usage_markdown(official_override: Optional[Dict[str, Any]] = None) ->
     return "\n".join(lines)
 
 
+def count_owner_turn_for(origin, count_in_session):
+    """Use identical eligibility for the DOM owner metric and bridge ledger."""
+    return count_in_session and origin not in ("care", "control", "scheduled")
+
+
+def external_error_diagnostic(event):
+    """Classify only explicit transport metadata; never guess from message content."""
+    if event.get("code") == "agent_error" and event.get("reason") == "PERMISSION_DENIED":
+        return ("External service reported PERMISSION_DENIED. Local receipt is not established; "
+                "check the original batch and authorized service status before any explicit retry.")
+    return None
+
+
+def external_error_message(event):
+    original = event.get("error") or "Unknown Gemini Web error"
+    diagnostic = external_error_diagnostic(event)
+    return f"{original}\n{diagnostic}" if diagnostic else original
+
+
 async def execute_web_turn(
     ext: ExtensionConnection,
     prompt_text: str,
@@ -880,6 +899,7 @@ async def execute_web_turn(
         return
     session = target_session if target_session is not None else state.session_for(ext)
     conversation = target.conversation
+    count_owner_turn = count_owner_turn_for(source_origin, count_in_session)
     # Apply the handoff at submission so every normal first turn uses it.
     if count_in_session and not conversation and session.pending_rotation_context:
         prompt_text = session.pending_rotation_context + prompt_text
@@ -932,7 +952,7 @@ async def execute_web_turn(
         if previous and previous.get("phase") == "submitting" and previous.get("draft"):
             # The saved terminal may already have committed. Verify it before
             # asking the model to author any continuation.
-            await host.submit_saved(memory_review_config, previous)
+            await host.submit_saved(memory_review_config, previous, expected=previous)
             previous = await asyncio.to_thread(host.sources.job, role_profile, conversation)
         if previous and (previous.get("phase") in ("complete", "opening", "rotated", "superseded")
                          or (previous.get("phase") == "blocked" and not previous.get("batch"))
@@ -948,7 +968,8 @@ async def execute_web_turn(
         host.handles[handle].legacy_pending = legacy_pending
         prompt_text += native_review.prompt_for(handle, boundary=scheduled_boundary, resume_batch=resume_batch,
                                                 language=memory_review_config.get("language", "zh"),
-                                                scheduled=source_origin == "scheduled")
+                                                scheduled=source_origin == "scheduled",
+                                                 final_error=(previous or {}).get("final_error"))
         review_required = source_origin == "scheduled"
         if review_required:
             apply_prefix = require_native_mcp = True
@@ -961,7 +982,7 @@ async def execute_web_turn(
         "images": images,
         "strictImages": canonical_discord_answer and bool(images),
         "awaitOwnerApproval": canonical_discord_answer,
-        "countOwnerTurn": count_in_session and source_origin not in ("care", "control"),
+        "countOwnerTurn": count_owner_turn,
         "trackReviewSource": tracking,
         "newChat": new_chat,
         "settleMs": max(800, int(stream_cfg.get("settle_ms") or 1000)),
@@ -1218,7 +1239,7 @@ async def execute_web_turn(
                 if native_bound and ev.get("unknownState") is not True and (
                         code in ("cancelled", "interrupted") or ev.get("reason") == "owner_web_stop"):
                     terminal_outcome = "interrupted"
-                err_msg = ev.get("error") or "Unknown Gemini Web error"
+                err_msg = external_error_message(ev)
                 if internal_turn is not None:
                     stamp_browser_phase(internal_turn, "sw_received", ev.get("swReceivedAt"))
                 if code == "stop_unconfirmed":
@@ -1248,9 +1269,10 @@ async def execute_web_turn(
                 final_text = ev.get("finalText") or out_text_acc
                 canonical = ev.get("finalText") if isinstance(ev.get("finalText"), str) else ""
                 receipt = None
+                source_final_ok = False
                 if tracking and native_bound and (canonical or saved_media_recs) and ev.get("nativeResponseId"):
                     source_text = native_review.source_reply(canonical, source_origin, review=bool(handle))
-                    await asyncio.to_thread(
+                    source_final_ok = await asyncio.to_thread(
                         host.sources.finish, turn_id, canonical, source_text, ev["nativeResponseId"],
                         len(saved_media_recs), ev.get("reviewBranch"), native_user=ev.get("nativeUserId"),
                         anchor=ev.get("nativeUserAnchor"), cite_reply=source_origin not in ("care", "scheduled", "control"),
@@ -1258,13 +1280,14 @@ async def execute_web_turn(
                 program_reply = ""
                 if handle:
                     item = host.handles[handle]
-                    final_text, draft = native_review.split_final(canonical)
+                    final_text, draft, final_error = native_review.split_final_detail(canonical)
                     if not canonical:
                         final_text = native_review.stream_reply(review_stream)
-                    if (draft and item.snapshot and item.journal and item.batch == draft["batch"] and native_bound
+                    final_bound = bool(item.snapshot and item.journal and item.batch and native_bound and source_final_ok
                              and turn_identity(browser_turn.connection) == browser_turn.origin
                              and role_rotation.current_conversation(browser_turn.connection) == conversation
-                            and ev.get("nativeResponseId") and ev.get("conversationPath") == f"/app/{conversation}"):
+                            and ev.get("nativeResponseId") and ev.get("conversationPath") == f"/app/{conversation}")
+                    if draft and final_bound and item.batch == draft["batch"]:
                         if cli_follow and source_origin == "cli":
                             receipt = await host.queue_cli(memory_review_config, item, draft)
                         else:
@@ -1282,6 +1305,17 @@ async def execute_web_turn(
                         terminal_outcome = "program_finished"
                         receipt = dict(item.program_receipt, program_finished=True)
                         program_reply = receipt["receipt_text"]
+                    elif (final_error and final_bound and final_error.get("batch") == item.batch
+                          and not item.deferred and item.intent != "wait_for_confirmation"):
+                        queued = await asyncio.to_thread(
+                            host.sources.record_invalid_final, role_profile,
+                            item.journal.get("job_conversation", conversation), item.journal, final_error)
+                        if queued:
+                            await host.event(memory_review_config, "submit", "unverified")
+                        final_text = "\n\n".join(filter(None, [final_text, native_review.final_error_text(final_error),
+                            "Original batch retained; repair requested." if queued == "waiting_model"
+                            else "Original batch retained; automatic retry limit reached." if queued == "blocked"
+                            else "Original batch status unchanged; check before retry."]))
                     elif item.batch or draft or review_required:
                         waiting = item.intent == "wait_for_confirmation"
                         if item.journal and item.batch and not item.deferred:
@@ -1294,11 +1328,12 @@ async def execute_web_turn(
                             await asyncio.to_thread(host.sources.save_job, role_profile,
                                                     item.journal.get("job_conversation", conversation),
                                                     dict(item.journal, phase=phase,
-                                                         receipt=previous_receipt, retry_at=time.time() + 60))
+                                                         receipt=previous_receipt, retry_at=time.time() + 60),
+                                                     expected=item.journal)
                         if not waiting and (item.intent == "submit_this_turn" or draft):
                             language = memory_review_config.get("language")
                             note = "Review awaits a verified submission." if language == "en" else "记忆整理尚无可核验的终稿。"
-                            final_text = "\n\n".join(filter(None, [final_text, note]))
+                            final_text = "\n\n".join(filter(None, [final_text, native_review.final_error_text(final_error), note]))
                 tool_cards = int(ev.get("toolCards") or 0)
                 active_model = str(ev.get("activeModel") or ext.active_model or model_alias)
                 if turn_identity(browser_turn.connection) == browser_turn.origin:
@@ -1345,7 +1380,7 @@ async def execute_web_turn(
                 out_tokens = estimate_tokens((canonical or review_stream) if handle else final_text)
                 native_resp = str(ev.get("nativeResponseId") or "")
                 known_response = bool(native_resp and native_resp in session.completed_response_ids)
-                if count_in_session and not known_response:
+                if count_owner_turn and not known_response:
                     if native_resp:
                         if len(session.completed_response_ids) >= 512:
                             session.completed_response_ids.pop()
@@ -1863,6 +1898,8 @@ async def recover_review_final(ext, config, job):
     host = state.memory_review
     if job.get("tab") != ext.tab_id or job.get("doc") != ext.doc_id or not job.get("snapshot"):
         return False
+    if job["snapshot"].get("thread") != "gemini_web:" + ext.profile_id + ":" + role_rotation.current_conversation(ext):
+        return False
     replay = BrowserTurn(job["turn"], ext)
     replay.lose_connection(ext)
     frame = replay.begin_replay(ext)
@@ -1880,15 +1917,30 @@ async def recover_review_final(ext, config, job):
                     or event.get("conversationPath") != "/app/" + role_rotation.current_conversation(ext)):
                 return False
             await host.terminal(config, job["snapshot"], job["batch"], replay.turn_id, "normal")
-            _, draft = native_review.split_final(event["finalText"])
-            if not draft or draft["batch"] != job["batch"]:
-                return False
             raw = event["finalText"]
-            await asyncio.to_thread(host.sources.finish, replay.turn_id, raw, native_review.split_final(raw)[0],
+            answer, draft, final_error = native_review.split_final_detail(raw)
+            raw_saved = await asyncio.to_thread(host.sources.finish, replay.turn_id, raw, answer,
                                     event["nativeResponseId"], 0, event.get("reviewBranch"),
                                     native_user=event.get("nativeUserId"), anchor=event.get("nativeUserAnchor"),
                                     cite_reply=not job.get("boundary"))
-            await host.submit_saved(config, dict(job, draft=draft, phase="submitting", retry_at=time.time() + 60))
+            if not raw_saved:
+                return False
+            if not draft or draft["batch"] != job["batch"]:
+                if not final_error or final_error.get("batch") != job["batch"]:
+                    return False
+                _, profile, conversation = job["snapshot"]["thread"].split(":")
+                queued = await asyncio.to_thread(host.sources.record_invalid_final, profile,
+                                                 job.get("job_conversation", conversation), job, final_error)
+                if queued:
+                    await host.event(config, "submit", "unverified")
+                acknowledge_browser_turn(replay)
+                return True
+            current = await asyncio.to_thread(host.sources.job, ext.profile_id,
+                                              job.get("job_conversation", role_rotation.current_conversation(ext)))
+            if current != job or current.get("draft") is not None or current.get("phase") != "awaiting_final":
+                acknowledge_browser_turn(replay)
+                return True
+            await host.submit_saved(config, dict(job, draft=draft, phase="submitting", retry_at=time.time() + 60), expected=job)
             acknowledge_browser_turn(replay)
             return True
     except asyncio.TimeoutError:
@@ -1937,13 +1989,16 @@ async def run_scheduled_reviews(bridge):
                 phase = job.get("phase")
                 if phase == "submitting" and job.get("draft"):
                     if not job.get("cli_ticket"):
-                        await host.submit_saved(config, job)
+                        await host.submit_saved(config, job, expected=job)
                     continue
                 if phase == "awaiting_final":
                     if not await recover_review_final(ext, config, job):
-                        await asyncio.to_thread(host.sources.save_job, profile, target.conversation,
-                                                dict(job, phase="blocked"))
-                        await host.event(config, "verify", "unverified")
+                        current = await asyncio.to_thread(host.sources.job, profile, target.conversation)
+                        if current == job:
+                            saved = await asyncio.to_thread(host.sources.save_job, profile, target.conversation,
+                                                            dict(job, phase="blocked"), expected=job)
+                            if saved:
+                                await host.event(config, "verify", "unverified")
                     continue
                 model_resume = phase == "waiting_model" and job.get("batch")
                 if not (job.get("boundary") or model_resume) or phase not in ("scheduled", "waiting_model", "complete"):

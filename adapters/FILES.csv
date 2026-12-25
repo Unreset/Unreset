@@ -55,8 +55,8 @@ adapters/gemini-web-cli/bridge/features/context_inject.py,MIT-Web,adapters/gemin
 adapters/gemini-web-cli/bridge/features/custom_commands.py,MIT-Web,adapters/gemini-web-cli/bridge/features/custom_commands.py,a9769a4adf75fc16da78686f683224fcd99cc2e909ad5f75403362a164f22a98
 adapters/gemini-web-cli/bridge/features/goal_runner.py,MIT-Web,adapters/gemini-web-cli/bridge/features/goal_runner.py,780863042b1b25a15bf4062c6fe01c2949b9ab27a917e61bbd6eed3d0125d032
 adapters/gemini-web-cli/bridge/features/memory.py,MIT-Web,adapters/gemini-web-cli/bridge/features/memory.py,6acc114b6213442e5fe03bde570fae7b6258c79e8052ff5eb3ed2307dba34968
-adapters/gemini-web-cli/bridge/features/native_review.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/native_review.py,c9bd68940cb14ee14376ea8baee256add7b32eebdc0d112cf5fd570fd20224d7
-adapters/gemini-web-cli/bridge/features/native_review_source.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/native_review_source.py,9ebd8f7aff0fa8b1b5dd6565776113ed42190b7e2d5df124332bcbc8541c4a2d
+adapters/gemini-web-cli/bridge/features/native_review.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/native_review.py,3f385f33353bbd15a5cc1202fa671d947a913d0e09f0c7d06c5be5b847cd9437
+adapters/gemini-web-cli/bridge/features/native_review_source.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/native_review_source.py,1a672866eff5152373c474a37e1c71c9e0c030b575f0848b42f698dc2b165eff
 adapters/gemini-web-cli/bridge/features/plan_mode.py,MIT-Web,adapters/gemini-web-cli/bridge/features/plan_mode.py,d377501388d679b4bee982ef7f1d937c4105558cd9c5c3ecae28a689bf55093d
 adapters/gemini-web-cli/bridge/features/role_memory.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/role_memory.py,451aaa51bb86892bbd2f3f6513f1b1fcfa6a494d1c88a04dd52877be1ac10940
 adapters/gemini-web-cli/bridge/features/role_recall.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/role_recall.py,88ed77024b8e80d3a79bb229cf7661786d30d1008a8fa3db646d9d3c968522cf
@@ -70,7 +70,7 @@ adapters/gemini-web-cli/bridge/mac_proc.py,MIT-Web,adapters/gemini-web-cli/bridg
 adapters/gemini-web-cli/bridge/media_store.py,MIT-Web,adapters/gemini-web-cli/bridge/media_store.py,6fab27bedd6d36ca2a35e4886eb8f97939aaad8ef35fdc9f025212fe45893df2
 adapters/gemini-web-cli/bridge/protocols/__init__.py,MIT-Web,adapters/gemini-web-cli/bridge/protocols/__init__.py,72bf685430abb1f3757d0adf3e54f138039826a88d2e06feac8d785de5cb4b22
 adapters/gemini-web-cli/bridge/protocols/openai_chat.py,MIT-Web,adapters/gemini-web-cli/bridge/protocols/openai_chat.py,e802ed969e53ac6fbe2fcf6451f634dab1b7c0b9d0e40581afc3371a1078c0b3
-adapters/gemini-web-cli/bridge/server.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/server.py,9aca686d25a41750a184f85d884bacea4a3f6a11897f31b4ef9857efd5cbb74f
+adapters/gemini-web-cli/bridge/server.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/server.py,f5665e09ddd8d1c17bf9ed4d716a9443be55682c4054f386203532e9218c24f6
 adapters/gemini-web-cli/bridge/static/app.js,MIT-Web,adapters/gemini-web-cli/bridge/static/app.js,e0c2dc243714b1973b241afb6466127f974dc8b447f6375c7da2591bd35a2a00
 adapters/gemini-web-cli/bridge/static/index.html,MIT-Web,adapters/gemini-web-cli/bridge/static/index.html,3fd08c970541dd46969ef944ca966da6007d5019031c377779c000c962f28deb
 adapters/gemini-web-cli/bridge/static/style.css,MIT-Web,adapters/gemini-web-cli/bridge/static/style.css,60d7433edabbfdc94471ee8ff7c5443dd40dd8f3d80258822adee6a5229edb20
@@ -109,7 +109,7 @@ adapters/hermes/native_host/host/tools/memory_tool_store.py,Apache-2.0 + MIT-Her
 adapters/hermes/native_host/host/tools/skills_tool.py,Apache-2.0 + MIT-Hermes,adapters/hermes/native_host/host/tools/skills_tool.py,5fee2f2b0e64fa049e4cbfb04c3de014a94ae301629ea2669cde245c3ec42d19
 adapters/hermes/native_host/host/tools/write_approval.py,Apache-2.0 + MIT-Hermes,adapters/hermes/native_host/host/tools/write_approval.py,9253dfec249d399b4f5850882751892fdedbc2f26906bad92f2337376b81638d
 adapters/hermes/native_host/install.py,Apache-2.0,adapters/hermes/native_host/install.py,8aa6036ebf10be40b98a52f89e1fdaebae64bf04f0b8e4dbeeab1592dbd8ccf4
-adapters/hermes/native_host/manifest.json,Apache-2.0,adapters/hermes/native_host/manifest.json,7e72c4fc690ed57de742ef947ce2e78777c74ad70baaa954daf52a6e25d6e25a
+adapters/hermes/native_host/manifest.json,Apache-2.0,adapters/hermes/native_host/manifest.json,ed5a0cc92af2e85cd94715451ba08d24d676b74e03c89ad025a44780c56d00fa
 adapters/hermes/native_host/profile/memory-control/__init__.py,Apache-2.0,adapters/hermes/native_host/profile/memory-control/__init__.py,c63068ec5ffd56ff99141dc1d7ecf2672ac52a3b42b96c0552788f95cf9350a2
 adapters/hermes/native_host/profile/memory-control/plugin.yaml,Apache-2.0,adapters/hermes/native_host/profile/memory-control/plugin.yaml,10ad791e0ded1e146083a811e6660a9ff4a4e584b7fda921358567c106eb4ae1
 adapters/hermes/provider/__init__.py,Apache-2.0,adapters/hermes/provider/__init__.py,d397b236d7f7e84b13d826d77530b56167d18c0f2cf5415f94ab294d45420fbf

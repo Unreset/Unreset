@@ -53,8 +53,8 @@ adapters/gemini-web-cli/macos/bridge/features/context_inject.py,MIT-Web,adapters
 adapters/gemini-web-cli/macos/bridge/features/custom_commands.py,MIT-Web,adapters/gemini-web-cli/bridge/features/custom_commands.py,27d03d4344379e230362071ede20c40dfd8e3dfc2e3d96c034bbbe9978d5bf57
 adapters/gemini-web-cli/macos/bridge/features/goal_runner.py,MIT-Web,adapters/gemini-web-cli/bridge/features/goal_runner.py,4dea6ba6189ae277e35a9dc99c014d086a1496a460b3020ce099b74f4661f856
 adapters/gemini-web-cli/macos/bridge/features/memory.py,MIT-Web,adapters/gemini-web-cli/bridge/features/memory.py,00aecdd108bf15168fe50919e0d7b6eb3949cda8e70db123ee45d61056fded98
-adapters/gemini-web-cli/bridge/features/native_review.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/native_review.py,c9bd68940cb14ee14376ea8baee256add7b32eebdc0d112cf5fd570fd20224d7
-adapters/gemini-web-cli/bridge/features/native_review_source.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/native_review_source.py,9ebd8f7aff0fa8b1b5dd6565776113ed42190b7e2d5df124332bcbc8541c4a2d
+adapters/gemini-web-cli/bridge/features/native_review.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/native_review.py,3f385f33353bbd15a5cc1202fa671d947a913d0e09f0c7d06c5be5b847cd9437
+adapters/gemini-web-cli/bridge/features/native_review_source.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/native_review_source.py,1a672866eff5152373c474a37e1c71c9e0c030b575f0848b42f698dc2b165eff
 adapters/gemini-web-cli/macos/bridge/features/plan_mode.py,MIT-Web,adapters/gemini-web-cli/bridge/features/plan_mode.py,aeb779011138d4e4366d55ce06f104b421e6956f30e805178fb76138cfbac532
 adapters/gemini-web-cli/bridge/features/role_memory.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/role_memory.py,451aaa51bb86892bbd2f3f6513f1b1fcfa6a494d1c88a04dd52877be1ac10940
 adapters/gemini-web-cli/bridge/features/role_recall.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/features/role_recall.py,88ed77024b8e80d3a79bb229cf7661786d30d1008a8fa3db646d9d3c968522cf
@@ -68,7 +68,7 @@ adapters/gemini-web-cli/macos/bridge/mac_proc.py,MIT-Web,adapters/gemini-web-cli
 adapters/gemini-web-cli/macos/bridge/media_store.py,MIT-Web,adapters/gemini-web-cli/bridge/media_store.py,5b5b2ecd98e6ef64c06c7bd2b5ddcda14b7f44c1720c57b35f2c2bf8346a6aab
 adapters/gemini-web-cli/macos/bridge/protocols/__init__.py,MIT-Web,adapters/gemini-web-cli/bridge/protocols/__init__.py,0220fac34401c9e709fdfc9508ecfe367b1ff57b5d8bb2ea92404c34c8c73196
 adapters/gemini-web-cli/macos/bridge/protocols/openai_chat.py,MIT-Web,adapters/gemini-web-cli/bridge/protocols/openai_chat.py,44edaf9c2300d4da34c0ec4e9a04f877c184c2594982d6e68813f182a4a84614
-adapters/gemini-web-cli/macos/bridge/server.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/server.py,b37143ea87b4c82f401a5c3b639db1878c78a014ecb302a2cccde9b7eae0981e
+adapters/gemini-web-cli/macos/bridge/server.py,Apache-2.0 + MIT-Web,adapters/gemini-web-cli/bridge/server.py,dacc6ef96da2c68fcc41d339eb81da207644f4303d84bf444f65d80236e4b579
 adapters/gemini-web-cli/bridge/static/app.js,MIT-Web,adapters/gemini-web-cli/bridge/static/app.js,e0c2dc243714b1973b241afb6466127f974dc8b447f6375c7da2591bd35a2a00
 adapters/gemini-web-cli/bridge/static/index.html,MIT-Web,adapters/gemini-web-cli/bridge/static/index.html,3fd08c970541dd46969ef944ca966da6007d5019031c377779c000c962f28deb
 adapters/gemini-web-cli/bridge/static/style.css,MIT-Web,adapters/gemini-web-cli/bridge/static/style.css,60d7433edabbfdc94471ee8ff7c5443dd40dd8f3d80258822adee6a5229edb20

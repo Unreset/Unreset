@@ -248,7 +248,18 @@ class SourceLedger:
 
     def finish(self, turn, raw, content, native_reply, files, branch, *, native_user=None, anchor=None, cite_reply=True):
         with self.db() as db:
-            original = db.execute("SELECT native_user,branch FROM gemini_source_turns WHERE turn=?", (turn,)).fetchone()
+            original = db.execute("SELECT native_user,native_reply,branch,terminal,origin FROM gemini_source_turns WHERE turn=?", (turn,)).fetchone()
+            if original is None:
+                return False
+            existing = db.execute("SELECT raw,external_id FROM gemini_source_messages WHERE turn=? AND ordinal=-1 AND version=1", (turn,)).fetchone()
+            if original["terminal"] == 1:
+                # A reconnect may replay the same settled native response. Keep its
+                # original capture time, raw bytes, native identity and branch witness.
+                return (original["native_reply"] == native_reply
+                        and ((existing is None and not (raw or files))
+                             or (existing is not None and existing["external_id"] == native_reply
+                                 and existing["raw"] == raw)))
+            cite_reply = cite_reply and original["origin"] not in ("care", "scheduled", "control")
             saved = json.loads(original["branch"] or "null") if original else None
             saved_user = source_user_id(original["native_user"]) if original else None
             saved_anchor = (saved or {}).get("bound_anchor")
@@ -266,6 +277,7 @@ class SourceLedger:
             if raw or files:
                 self.add(db, turn, -1, "assistant" if cite_reply else "control", native_reply, 1, content,
                          raw, {"count": files, "state": "captured"}, time.time(), "bridge_observed")
+            return True
 
     def program_end(self, turn):
         with self.db() as db:
@@ -312,7 +324,7 @@ class SourceLedger:
                 if user:
                     by_user.setdefault(user, []).append(row)
                 if anchor or witness.get("anchor"):
-                    by_anchor[anchor or witness["anchor"]] = row
+                    by_anchor.setdefault(anchor or witness["anchor"], []).append(row)
             messages = []
             seen = set()
             for index, native in enumerate(visible):
@@ -321,7 +333,11 @@ class SourceLedger:
                     continue
                 native_id = native.get("user")
                 choices = by_user.get(native_id, [])
-                row = by_anchor.get(native.get("anchor"))
+                anchored = by_anchor.get(native.get("anchor"), [])
+                if len(anchored) > 1:
+                    gaps += 1
+                    continue
+                row = anchored[0] if anchored else None
                 if (row is None and len(choices) == 1
                         and (not native.get("anchor") or not witnesses[choices[0]["turn"]].get("anchor"))):
                     row = choices[0]
@@ -539,12 +555,43 @@ class SourceLedger:
                 "SELECT conversation,data FROM gemini_review_jobs WHERE profile=? ORDER BY updated", (profile,),
             )]
 
-    def save_job(self, profile, conversation, data, *, covered=0, reserve=False):
+    def record_invalid_final(self, profile, conversation, expected, error):
+        # All state checks and the update are one transaction. Never queue a
+        # retry for an already accepted, saving, or concurrently changed batch.
+        with self.db() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT data FROM gemini_review_jobs WHERE profile=? AND conversation=?",
+                             (profile, conversation)).fetchone()
+            if not row:
+                return False
+            current = json.loads(row["data"])
+            prior_receipt = current.get("receipt") or {}
+            if (current.get("phase") != "awaiting_final"
+                    or not current.get("batch")
+                    or error.get("batch") != current["batch"]
+                    or current != expected
+                    or current.get("draft") is not None
+                    or current.get("cli_ticket")
+                    or (prior_receipt and (prior_receipt.get("state") != "lookup_pending"
+                                          or set(prior_receipt) - {"state", "batch", "resume_query"}))):
+                return False
+            attempts = current.get("model_attempts", 0)
+            # Use the existing two-attempt budget; no extra independent retry loop.
+            data = dict(current, final_error=error,
+                        phase="waiting_model" if attempts < 2 else "blocked",
+                        retry_at=time.time() + 60)
+            db.execute("UPDATE gemini_review_jobs SET data=?,updated=? WHERE profile=? AND conversation=?",
+                       (json.dumps(data, ensure_ascii=False), time.time(), profile, conversation))
+        return data["phase"]
+
+    def save_job(self, profile, conversation, data, *, covered=0, reserve=False, expected=None):
         with self.db() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT data FROM gemini_review_jobs WHERE profile=? AND conversation=?",
                              (profile, conversation)).fetchone()
             previous = json.loads(row["data"]) if row else {}
+            if expected is not None and previous != expected:
+                return False
             phase = previous.get("phase")
             if phase == "submitting" and previous.get("cli_ticket") and previous["cli_ticket"] != data.get("cli_ticket"):
                 return False
