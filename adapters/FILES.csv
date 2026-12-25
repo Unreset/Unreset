@@ -20,7 +20,7 @@ adapters/claude-code/entry.py,Apache-2.0,adapters/claude-code/entry.py,432d90abf
 adapters/claude-code/launch.py,Apache-2.0,adapters/claude-code/launch.py,9612d726966fc5e0f77f6e5a5bdbd4823da8b52edbf2b1bb380f23448aa9565b
 adapters/claude-code/native_session.py,Apache-2.0,adapters/claude-code/native_session.py,b818280b19571bbd0de29fc52470b5d20eeb4e311001832aa44731fd31dab3fa
 adapters/claude-code/server.py,Apache-2.0,adapters/claude-code/server.py,fd7011c10174b156b4aca76b3668ce767966f4ab1758912a84d6aa16ed39fd16
-adapters/claude-code/setup.py,Apache-2.0,adapters/claude-code/setup.py,2afbc9bb00ac9ed3e8b371242dfbd0768b1b2172f4d08efc08ad477cb50368aa
+adapters/claude-code/setup.py,Apache-2.0,adapters/claude-code/setup.py,1d29d73e42d1a7f8b0e164c8cc12f5ee9ab8bb3161cd68b3f0acbda2aa17fd66
 adapters/codex/adapter.json,Apache-2.0,adapters/codex/adapter.json,37040b2ff2407e67abf6ff2f3c633a5a0784fc517dd6d5496906417864a78966
 adapters/codex/desktop_receipt.ps1,Apache-2.0,adapters/codex/desktop_receipt.ps1,581230debda6d5fa18520c7392871ec340ef968ecbbde5c81e14a66c199d20b0
 adapters/codex/desktop_receipt.py,Apache-2.0,adapters/codex/desktop_receipt.py,d2d750d7c8c42049512c5001ba369c00c8c9eec6fc0547f7887f9c781b8b705e

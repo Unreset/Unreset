@@ -6,10 +6,10 @@
 
 ## Downloads and upgrades
 
-- [Windows x64 1.1.7](https://license.unreset.app/updates) — The tray shows the running version. From the graph view, you can install the local Hindsight management page on demand and select a role. The bundled guide covers in-place upgrades with an AI assistant or the command line, including how to keep role bindings and read-only archives.
-- [Apple silicon Mac 1.1.7](https://license.unreset.app/updates/mac-arm64) — Upgrade in place with an AI assistant or the command line and keep your backend, roles and client settings. The guide covers idle review settings and custom MCP connections.
-- [Self-hosted Linux x64 server 1.1.7](https://license.unreset.app/updates/linux-x64) — Extract the ZIP, verify SHA256SUMS.txt, then unpack the tar.gz archive and follow DEPLOY.md on the server.
-- [Cloud client connectors 1.1.7](https://license.unreset.app/updates/cloud-clients) — To connect to an existing server, extract the ZIP on your computer and follow README.md with Python 3.11 or later and a role key from your server.
+- [Windows x64 1.1.8](https://license.unreset.app/updates) — The tray shows the running version. From the graph view, you can install the local Hindsight management page on demand and select a role. The bundled guide covers in-place upgrades with an AI assistant or the command line, including how to keep role bindings and read-only archives.
+- [Apple silicon Mac 1.1.8](https://license.unreset.app/updates/mac-arm64) — Upgrade in place with an AI assistant or the command line and keep your backend, roles and client settings. The guide covers idle review settings and custom MCP connections.
+- [Self-hosted Linux x64 server 1.1.8](https://license.unreset.app/updates/linux-x64) — Extract the ZIP, verify SHA256SUMS.txt, then unpack the tar.gz archive and follow DEPLOY.md on the server.
+- [Cloud client connectors 1.1.8](https://license.unreset.app/updates/cloud-clients) — To connect to an existing server, extract the ZIP on your computer and follow README.md with Python 3.11 or later and a role key from your server.
 
 [Installation and Connection Guide · English (PDF, 1.1.6 base guide)](https://unreset.app/guides/1.1.6/unreset-en.pdf)
 
@@ -17,7 +17,7 @@ On Apple silicon Macs, Codex, Claude Code, DeepSeek Harness and Hermes support c
 
 ## Choose where to keep your memories
 
-For local-only installation, skip remote setup entirely: no Tailscale, Docker or public port is required. For troubleshooting, select Ask AI in the Windows or Mac control center; preview and copy the installation and guide paths without credentials. A web-only assistant can tell you which guide or screenshot to share. The linked 1.1.6 PDF is a base guide; follow the 1.1.7 bundled guide and release supplement for updated steps.
+For local-only installation, skip remote setup entirely: no Tailscale, Docker or public port is required. For troubleshooting, select Ask AI in the Windows or Mac control center; preview and copy the installation and guide paths without credentials. A web-only assistant can tell you which guide or screenshot to share. The linked 1.1.6 PDF is a base guide; follow the 1.1.8 bundled guide and release supplement for updated steps.
 
 
 
@@ -29,9 +29,9 @@ For local-only installation, skip remote setup entirely: no Tailscale, Docker or
 - **Custom MCP on a phone or computer.** If the app and account allow a custom Streamable HTTP server with Bearer authentication, enter the server’s HTTPS URL ending in `/mcp` and the role memory key. If the app asks for a header, use `Authorization: Bearer <role-memory-key>`. List the tools, check the role with `context` and try a query with `recall`. This endpoint provides memory tools without shell access. The product activation key and model API key cannot replace a role memory key. OAuth-only clients cannot connect this way.
 - **Check that it works.** Connect both devices to the same role on the same server. Ask the first assistant to review an agreement and check the receipt. In a new chat on the second device, ask for the original wording. Automatic recall sends the current query to your server. A review sends the selected conversation text. For separate identities, use separate roles and their own credentials.
 
-## 1.1.7 · Manage role memories in your browser
+## 1.1.8 · Manage role memories in your browser
 
-Once your own Linux server runs Unreset 1.1.7, you can manage a role’s memories directly in a browser on your phone or computer. You don’t need to install a desktop app or activate a local service on that device.
+Once your own Linux server runs Unreset 1.1.8, you can manage a role’s memories directly in a browser on your phone or computer. You don’t need to install a desktop app or activate a local service on that device.
 
 1. **Open your role page.** Copy the address below and replace the example domain with yours. Keep any custom HTTPS port, as in `memory.example.com:8443`. Leave server administration ports private.
    - English · `https://memory.example.com/mcp?ui=1&lang=en`
@@ -53,7 +53,7 @@ The memory service needs only embeddings and reranking. Your chat app chooses th
 
 Windows x64 needs Internet access for dependencies and models on first install. Its self-signed installer may show an unknown publisher. Apple silicon Macs require macOS 15 or later. Allow 25 GB of free space. The app is locally signed and not notarized by Apple. Verify the source, signature and published SHA-256 before opening. Stop on a mismatch. Some Mac tasks still use scripts such as Unreset MCP.command.
 
-Standard Linux x64 deployments require Docker Engine, the Compose plugin and Python 3.11 or later. Versions 1.1.4 and 1.1.5 have no update alerts. An administrator must download the new ZIP, extract it into a separate empty directory and follow section 7.3 of the new DEPLOY.md to upgrade the original project once. Do not start a second service. In 1.1.7, check for updates in Overview on the role page. In the original deployment directory, the administrator runs sudo python3 -I ops/unreset_update.py and selects 1 to review and confirm the upgrade. A role key cannot upgrade the server. Verify an old memory, save new material, wait for the original batch receipt and retrieve it in a new chat with the same role.
+Standard Linux x64 deployments require Docker Engine, the Compose plugin and Python 3.11 or later. Versions 1.1.4 and 1.1.5 have no update alerts. An administrator must download the new ZIP, extract it into a separate empty directory and follow section 7.3 of the new DEPLOY.md to upgrade the original project once. Do not start a second service. In 1.1.8, check for updates in Overview on the role page. In the original deployment directory, the administrator runs sudo python3 -I ops/unreset_update.py and selects 1 to review and confirm the upgrade. A role key cannot upgrade the server. Verify an old memory, save new material, wait for the original batch receipt and retrieve it in a new chat with the same role.
 
 **Invitation-only trial codes.** Each code has one 30-day period starting with its first successful activation. It expires at the same time on every device. Downloading does not start the clock. Revalidation, switching devices and reinstalling do not extend the trial. Upgrade from 1.1.4 or earlier to 1.1.5 or later before using a trial code. Paid licenses are unchanged.
 
@@ -66,14 +66,17 @@ Standard Linux x64 deployments require Docker Engine, the Compose plugin and Pyt
 
 ## Use Operit 2 on Android
 
-Linux server releases now include the matching cloud client toolkit (all seven adapters) and Operit 2 plugin. Once your server is updated, sign into your own HTTPS role page (/mcp?ui=1) and download either package directly. No separate order or manual delivery is needed; install the plugin yourself on your phone. If you already installed the first Linux 1.1.7 build before the bundle was added, the original updater cannot detect a replacement with the same version number. Reinstall the current signed 1.1.7 package using the existing in-place upgrade procedure; preserve the original project and data.
+Operit 2 plugin 0.3.7 supports multiple authorized roles on one Linux server through a single MCP connection using a multi-role token (existing single-role keys remain supported). The model chooses an authorized role for a new chat; you can rebind before the first formal batch and existing batches remain tied to their original role. Manage your Linux role from the browser: backgrounding the page preserves the login and drafts; password managers, persona editing and actual license status are supported.
+
+
+Linux server releases now include the matching cloud client toolkit (all seven adapters) and Operit 2 plugin. Once your server is updated, sign into your own HTTPS role page (/mcp?ui=1) and download either package directly. No separate order or manual delivery is needed; install the plugin yourself on your phone. Upgrade in place using the bundled guide, preserving the original project and data.
 
 
 
 The [cloud client connectors](https://license.unreset.app/updates/cloud-clients) include an optional Operit 2 plugin alongside the seven adapters. We tested Operit 2 v2.0.0-rc.1 on Android. You need a model that can call tools and a phone that can reach your Unreset server. You do not need Python on the phone. Follow `operit/README.md` or give the guide to an assistant.
 
-1. **Manual lookup.** In Package Manager → Extensions → menu, add a Streamable HTTP MCP service named `unreset`. Enter your server’s HTTPS address ending in `/mcp`. Put just the role memory key in Bearer Token. Enable the service and check the role with `unreset:context`. You can stop here for manual lookups.
-2. **Automatic recall and review.** From the same menu, import `operit/Unreset-Operit-0.3.6.toolpkg`. Enable Unreset Memory and its chat review subpackage. Open Unreset Settings in the sidebar, confirm the service name and save. In a new chat, ask about an earlier conversation in your own words. Operit manages tool permissions.
+1. **Manual lookup.** In Package Manager → Extensions → menu, add a Streamable HTTP MCP service named `unreset`. Enter your server’s HTTPS address ending in `/mcp`. For a single role, use its role key in Bearer Token; for several authorized roles on the same server, create a multi-role token and use a single MCP connection. Enable the service and check the role with `unreset:context`. You can stop here for manual lookups.
+2. **Automatic recall and review.** From the same menu, import `operit/Unreset-Operit-0.3.7.toolpkg`. Enable Unreset Memory and its chat review subpackage. Open Unreset Settings in the sidebar, confirm the service name and save. In a new chat, ask about an earlier conversation in your own words. Operit manages tool permissions.
 3. **Choose when to review.** Automatic recall is on by default and sends ordinary questions to the selected memory service. Idle and context usage checks are both off by default. The initial idle settings are 24 hours and at least two new user messages. Context checks use the latest reply’s combined input and output tokens. Check the context window when changing models. Reviews send the available transcript from the current chat. Android may delay checks while Operit is suspended.
 4. **Check the result.** If a review stops, select the existing batch under pending reviews in settings and choose 检查并继续 (Check and continue). Check the receipt after the model submits. A trigger or queue entry alone does not confirm that memories were saved.
 
@@ -81,7 +84,7 @@ The [cloud client connectors](https://license.unreset.app/updates/cloud-clients)
 
 Use the same role on your phone and computer to share memories. The plugin leaves Operit’s own memory store untouched. The included `instructions.txt` and `unreset/SKILL.md` are optional. With the plugin enabled, you usually do not need them.
 
-Operit 2 plugin 0.3.6 supports multiple named roles. The model chooses a configured role for each new conversation; before the first formal review batch, you can change or remove the binding with transcript separation. After a formal batch, the conversation stays tied to its original role. Compact review preparation and paginated source retrieval prevent long Chinese transcripts from being clipped. Key rotation preserves existing chats and batches. Deleted chats with a batch retain read-only receipts; verified orphan records without a batch can be cleared.
+Operit 2 plugin 0.3.7 supports multiple authorized roles on one Linux server through a single MCP connection using a multi-role token (existing single-role keys remain supported). The model chooses an authorized role for a new chat; you can rebind before the first formal batch and existing batches remain tied to their original role. The model chooses a configured role for each new conversation; before the first formal review batch, you can change or remove the binding with transcript separation. After a formal batch, the conversation stays tied to its original role. Compact review preparation and paginated source retrieval prevent long Chinese transcripts from being clipped. Key rotation preserves existing chats and batches. Deleted chats with a batch retain read-only receipts; verified orphan records without a batch can be cleared.
 
 ## How the seven adapters differ
 
@@ -103,10 +106,10 @@ With a direct memory MCP connection, the host and model decide when to call tool
 
 ## Connect a chat app to your desktop
 
-Unreset 1.1.7 makes the dedicated memory-only **Unreset MCP** the default for new desktop chat connections. It exposes only the selected role's authorized memory tools, with no shell or arbitrary local file access. ChatGPT (including Dots), Claude, Gemini and other clients need custom remote MCP and OAuth support. Native adapters continue to use their own setup guides.
+Unreset 1.1.8 makes the dedicated memory-only **Unreset MCP** the default for new desktop chat connections. It exposes only the selected role's authorized memory tools, with no shell or arbitrary local file access. ChatGPT (including Dots), Claude, Gemini and other clients need custom remote MCP and OAuth support. Native adapters continue to use their own setup guides.
 
 1. Select daily chat in the Windows wizard or Unreset MCP in the Mac wizard, choose the role, then start the service.
-2. Use your own HTTPS domain/reverse proxy or optional Tailscale Funnel. Use /mcp for a single role or /roles/<role>/mcp for multiple roles; each grant is bound to its role. Generate, copy or reset the random PIN in the desktop control center.
+2. Use your own HTTPS domain/reverse proxy or optional Tailscale Funnel. Use the permanent /roles/<role>/mcp endpoint; the original /mcp address and authorization remain valid. Generate, copy or reset the random PIN in the desktop control center.
 3. Add the HTTPS address in your chat client, complete OAuth, and allow the memory tools. Check the role, recall a past decision, and verify a review receipt. Persistent OAuth supports reconnecting after a service restart; this was tested in Gemini Web.
 4. The direct MCP responds to model tool calls during conversation. Automatic host hooks and idle review depend on native integrations. Local Shell MCP remains an optional advanced connection with OS-level command and file permissions; authorize it only when you actually need computer operation. Without custom MCP, use the bundled Markdown template and importer.
 

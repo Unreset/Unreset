@@ -116,7 +116,7 @@ def install(root, host, role, python, *, options=None):
             if npm_binary.is_file():
                 cli = str(npm_binary)
         document(local, {"cli":cli or "",
-                         "provider":"deepseek","model":"deepseek-flash"})
+                         "provider":"anthropic"})
     def batch_quote(value):
         return '"' + str(value).replace("%", "%%") + '"'
     cmd = [python, "-IB", here / "launch.py", host]
