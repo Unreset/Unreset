@@ -6,7 +6,8 @@ from pathlib import Path
 import sqlite3
 import sys
 
-from runtime import ROLE, STATE
+from runtime import ROLE, STATE, SETTINGS
+from memory_core.host_switch import check_codex
 from memory_core import hot, policy
 from memory_core.hindsight_client import auto_recall
 from memory_core.native import index, transcript, uuid_text
@@ -53,6 +54,11 @@ def dispatch(event):
     session_id = event.get("session_id")
     if not isinstance(session_id, str) or not session_id:
         return {}
+
+    try:
+        check_codex(SETTINGS, session_id)
+    except ValueError as error:
+        return additional(kind, str(error))
 
     if kind in ("SessionStart", "UserPromptSubmit"):
         from turn_signal import observe

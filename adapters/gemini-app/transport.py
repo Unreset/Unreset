@@ -120,7 +120,7 @@ def validate(value):
             and 0 < len(value["query"].strip()) <= 4000 and len(value["query"]) <= 4000):
         return op
     if op == "query" and matches(keys, {"op", "query"},
-                                {"archive", "include_supporting_facts", "include_ids", "include_chunks", "types"}):
+                                {"archive", "include_supporting_facts", "include_ids", "include_chunks", "types", "extra_queries", "include_hot"}):
         query = value["query"]
         archive = value.get("archive")
         if (isinstance(query, str) and query.strip() and len(query) <= 4000
@@ -128,6 +128,9 @@ def validate(value):
                 and type(value.get("include_supporting_facts", False)) is bool
                 and type(value.get("include_ids", False)) is bool
                 and type(value.get("include_chunks", False)) is bool
+                and type(value.get("include_hot", False)) is bool
+                and isinstance(value.get("extra_queries", []), list) and len(value.get("extra_queries", [])) <= 8
+                and all(isinstance(q,str) and q.strip() and len(q)<=4000 for q in value.get("extra_queries", []))
                 and ("types" not in value or valid_types(value["types"]))):
             if archive is not None and value.get("include_ids"):
                 raise Rejected("archive_ids_not_allowed")
@@ -346,6 +349,10 @@ class Binding:
                 profile = self.policy.resolve_role(self.role, "recall")
                 if archive is not None and (archive == profile["bank_id"] or archive not in profile["read_only_archives"]):
                     raise Rejected("archive_not_allowed")
+                if "extra_queries" in value or "include_hot" in value:
+                    from memory_core.mcp_common import dispatch_recall
+                    args = {k:v for k,v in value.items() if k != "op"}
+                    return {"ok": True, "text": json.dumps(dispatch_recall(self.role,args), ensure_ascii=False)}
                 text = explicit_recall(self.role, query, archive, value.get("include_supporting_facts", False),
                                        include_ids=value.get("include_ids", False),
                                        include_chunks=value.get("include_chunks", False), types=value.get("types"))
@@ -460,6 +467,8 @@ def client_request(args):
         return {"op": op, "query": args.query, "archive": args.archive,
                 "include_supporting_facts": args.include_supporting_facts, "include_ids": args.include_ids,
                 "include_chunks": getattr(args, "include_chunks", False),
+                **({"extra_queries": args.extra_queries} if getattr(args, "extra_queries", None) else {}),
+                **({"include_hot": True} if getattr(args, "include_hot", False) else {}),
                 **({"types": args.types} if getattr(args, "types", None) else {})}
     if op in HISTORY_ARGS:
         return {"op": op, **{key: getattr(args, key) for key in HISTORY_ARGS[op]
@@ -510,6 +519,8 @@ def main():
     query.add_argument("--include-supporting-facts", action="store_true")
     query.add_argument("--include-ids", action="store_true")
     query.add_argument("--include-chunks", action="store_true")
+    query.add_argument("--extra-query", dest="extra_queries", action="append")
+    query.add_argument("--include-hot", action="store_true")
     query.add_argument("--types", action="append", choices=MEMORY_TYPES)
     query.add_argument("query")
     search = commands.add_parser("search-history", help="Ranked full-text and exact dialogue search")

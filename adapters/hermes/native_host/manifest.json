@@ -407,7 +407,7 @@
     "agent/_memory_control_gate.cp311-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "6e2a370e637b7a5f5021859a149019119e8f1d1223d3b84e882982b7dffa534b",
+      "distribution": "d58e7218117961479f8d0e2f9d7daacd15269d37bdf34e3d6194600efd4d7e56",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -426,7 +426,7 @@
     "agent/_memory_control_gate.cp312-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "0f8722ddc3b3ba1c2f28590f89b4c60078fe8f8a40c6a709c893b3b0486b11f6",
+      "distribution": "8338cb9f5104efcbbb31c69a327f7f4bc76abf16a83184bcc466410bb030b2b4",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -483,7 +483,7 @@
     "agent/_turn_tool_reply.cp311-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "8323166a814c38ef46cd1c041a5cef8f94bb650d509daffb1abe27f62deae3dc",
+      "distribution": "734aae8d7c5f727933666b60de0f547351a1d07f3ff0220bbadec44627674272",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -502,7 +502,7 @@
     "agent/_turn_tool_reply.cp312-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "e84216897e48c7e378c33a1e2f39fd0fa784d924af74a04c2d51d21b15d2d69f",
+      "distribution": "f7908ccd2d926848c5e7c9bae1bc7cfccaa35d1763563d0b8b968e241017948f",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -559,7 +559,7 @@
     "gateway/_mc_idle_reminder.cp311-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "3a91abf7a593e3a9ba13f3b0d58e89d395cd1e84a3ca617c7d9368e848840ad6",
+      "distribution": "2133172f11aada212a0d7c668793610238d3e20e7a6512ced63aea0cce43b309",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -578,7 +578,7 @@
     "gateway/_mc_idle_reminder.cp312-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "808f510c198b0c06aa91479e89cdc7d4f453ccd0136dbbffdb92c5885b5f8e62",
+      "distribution": "5626baf27e62f5c30db9388ff24761816d8b8d817ac019d2d4468ec07ed11e32",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -635,7 +635,7 @@
     "tools/_hot_memory_access.cp311-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "f7ef711366d35f9f7530953ac0acc3f48c4a615a9ca39feed219e028c2d37718",
+      "distribution": "c6ac12d7e13db2d0e96c3d2b6fda54aa78b5236e2c7a0b15935368e24912b67d",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -654,7 +654,7 @@
     "tools/_hot_memory_access.cp312-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "32bba00714b03d38bae1e723d4286b915de67fe67800ebc80e131ffa951b74d0",
+      "distribution": "13939062aab14a99f5655d4a725d1800dfa3f6c2eaa8205cd1aab93bac0cbe1d",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -711,7 +711,7 @@
     "tools/_hot_memory_io.cp311-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "31b051417dc89b5af5d984740d5a5a08c615e5362b35253c8d901d76b6cc477c",
+      "distribution": "71206478a5d6607d32b591c546e64d7151c6e5c921c5b73fb67b2ddcc67cc775",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -730,7 +730,7 @@
     "tools/_hot_memory_io.cp312-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "ff9132dacc04b3b9184f0d93295dd53f913dc1b9244575d341f023d11f6b4728",
+      "distribution": "0fb03d76ea7e135797f8f9a24ba09ae2b5821b16cc8d74739187fada37ab47cf",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -787,7 +787,7 @@
     "tools/_memory_core_profile.cp311-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "af688b52fe5f4ca8b28990bea6364ca21697f7b159e9b3fcebf124523bdd1e0a",
+      "distribution": "0db5fcdfd334a98a588d7ad2dbe54c45eefe8c13b00dbdb383bc17dc93ec89bb",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,
@@ -806,7 +806,7 @@
     "tools/_memory_core_profile.cp312-win_amd64.pyd": {
       "upstream": null,
       "production": null,
-      "distribution": "7de90b39bf3aaaf18ba30d4e6ebdd03874dec9f7e4afec2372c0b4cf6b473087",
+      "distribution": "d8896e4d9597597b09f5c788f063e92d177c737ec4d0d4cb1ba304021eae3a26",
       "source_previous_distribution": null,
       "deferred_receipt_previous_distribution": null,
       "b_late_tools_previous_distribution": null,

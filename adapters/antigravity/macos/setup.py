@@ -110,8 +110,12 @@ def install(root: Path, host: Path, role: str, python: Path, *, options=None):
     from memory_core.host_ag_private import apply_options
 
     adapter = root / "adapters/antigravity"
-    profile = sha256(os.path.normcase(str(host)).encode("utf-8")).hexdigest()
-    settings = root / "core/state/adapters/antigravity" / profile / "settings.json"
+    sys.path.insert(0, str(root / "core/src"))
+    from memory_core.host_switch import settings_path
+    settings = settings_path(root / "core", "antigravity", host, role)
+    options = dict(options or {})
+    switch_from = options.pop("_switch_from", None)
+    cutoff = options.pop("_role_switch_at", None)
     desktop = host.parent / "antigravity"
     profile_settings = object_file(settings)
     if not profile_settings:
@@ -119,6 +123,13 @@ def install(root: Path, host: Path, role: str, python: Path, *, options=None):
                             "desktop_target": str(desktop.resolve())}
     if profile_settings["role"] != role or Path(profile_settings["host"]) != host:
         raise ValueError("This Antigravity profile is already bound to a different role or host")
+    if switch_from is not None:
+        former = json.loads(settings_path(root / "core", "antigravity", host, switch_from).read_bytes())
+        if former.get("role") != switch_from:
+            raise ValueError("Previous role binding changed")
+        if former.get("guidance_sha256"):
+            profile_settings["guidance_sha256"] = former["guidance_sha256"]
+        profile_settings["role_switch_at"] = cutoff
     apply_options(profile_settings, options)
     argv = [str(python), "-X", "utf8", "-B", str(adapter / "launcher.py"), str(settings)]
     mcp = host / "mcp_config.json"

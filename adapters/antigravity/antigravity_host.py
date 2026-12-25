@@ -23,6 +23,7 @@ from memory_core.host_ag_private import cli_configured, early_adapter, registere
 from desktop_early import attach_desktop_call, bind_desktop_prepare, take_desktop_call
 from desktop_context import conversation_database, native_data_root, nested, number, select_fields, varint
 from runtime import ROLE, SETTINGS
+from memory_core.host_switch import check_journal, OLD_CHAT
 
 
 HOST = "antigravity"
@@ -456,6 +457,7 @@ class AntigravityHost:
         conversation = event["conversationId"]
         require(str(UUID(conversation)) == conversation, "invalid Antigravity conversation")
         full_path = original_journal(self.brain, conversation, self.cli_brain)
+        check_journal(SETTINGS, full_path)
         step = event["stepIdx"]
         require(type(step) is int and 0 <= step < 2**31, "invalid Antigravity step")
         last_input = user_text(event.get("lastUserInput", ""))
@@ -500,6 +502,8 @@ class AntigravityHost:
             offer = take_desktop_call(self.db, identity) if row and operation != "status" and operation not in SCOPED_READS else None
         require(row is not None, "native Antigravity call proof is invalid or expired")
         conversation, step, input_digest = row
+        if SETTINGS.get("role_switch_at") is not None:
+            check_journal(SETTINGS, original_journal(self.brain, conversation, self.cli_brain))
         if operation in SCOPED_READS:
             return mcp_common.dispatch(ROLE, operation, args, scope=f"{HOST}:{conversation}")
         terminal_turn = None
@@ -588,8 +592,8 @@ def main():
             host = AntigravityHost(db, options.brain, options.tool_names,
                                    review_verified=options.review_verified)
             reply = host.pre_tool(event)
-    except (AttributeError, KeyError, OSError, TypeError, ValueError, sqlite3.Error):
-        reply = {"decision": "deny", "reason": "Native Antigravity binding is unavailable."}
+    except (AttributeError, KeyError, OSError, TypeError, ValueError, sqlite3.Error) as exc:
+        reply = {"decision": "deny", "reason": OLD_CHAT if str(exc) == OLD_CHAT else "Native Antigravity binding is unavailable."}
     print(canonical(reply))
 
 

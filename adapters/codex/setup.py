@@ -3,6 +3,7 @@ import base64
 from hashlib import sha256
 import json
 import os
+import sys
 from pathlib import Path
 import re
 import time
@@ -32,6 +33,10 @@ def json_text(data):
 
 
 def windows_command(argv):
+    # Direct executable tokens avoid an extra PowerShell process on ordinary
+    # paths. Complex paths retain the proven encoded literal launcher.
+    if all(re.fullmatch(r"[\w.:/\\-]+", str(arg)) for arg in argv):
+        return " ".join(map(str, argv))
     # Codex versions have used both cmd.exe and PowerShell for command hooks.
     # Send the same literal arguments through both, including paths with spaces.
     parts = ["'" + str(arg).replace("'", "''") + "'" for arg in argv]
@@ -55,7 +60,8 @@ def previous_hook(command, action, current):
     legacy = "/codex-memory-control/" + ("hook.py" if action == "opening" else "entry.py")
     return (action != "settle" and legacy in command) or (
         "/adapters/codex/launcher.py" in command and command.rstrip().endswith(
-            f"'{action}'\nexit $lastexitcode"))
+            f"'{action}'\nexit $lastexitcode") or
+        "/adapters/codex/launcher.py" in command and command.rstrip().endswith(" "+action))
 
 
 def merge_hooks(source, argv, *, watermark=False):
@@ -121,8 +127,12 @@ def merge_guidance(source, instruction, policy, role, settings):
 def install(root: Path, host: Path, role: str, python: Path, *, options=None):
     root, host, python = root.resolve(), host.resolve(), python.absolute()
     adapter = root / "adapters/codex"
-    profile = sha256(os.path.normcase(str(host)).encode("utf-8")).hexdigest()
-    settings = root / "core/state/adapters/codex" / profile / "settings.json"
+    sys.path.insert(0, str(root / "core/src"))
+    from memory_core.host_switch import settings_path
+    settings = settings_path(root / "core", "codex", host, role)
+    options = dict(options or {})
+    switch_from = options.pop("_switch_from", None)
+    cutoff = options.pop("_role_switch_at", None)
     previous = read(settings)
     profile_settings = (json.loads(previous) if previous else
                         {"role": role, "codex": str(host), "installed": int(time.time()),
@@ -130,6 +140,13 @@ def install(root: Path, host: Path, role: str, python: Path, *, options=None):
     if profile_settings["role"] != role or Path(profile_settings["codex"]) != host:
         raise ValueError("This Codex profile is already bound to a different role or host")
 
+    if switch_from is not None:
+        former = json.loads(settings_path(root / "core", "codex", host, switch_from).read_bytes())
+        if former.get("role") != switch_from:
+            raise ValueError("Previous role binding changed")
+        if former.get("guidance_sha256"):
+            profile_settings["guidance_sha256"] = former["guidance_sha256"]
+        profile_settings["role_switch_at"] = cutoff
     profile_settings.update(options or {})
     config = host / "config.toml"
     document = tomlkit.parse(read(config))

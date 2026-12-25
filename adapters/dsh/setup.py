@@ -25,6 +25,10 @@ def configure(host, role, options=None):
     plugin = Path(__file__).with_name("plugin.mjs").resolve(strict=True)
     options = dict(options or {})
     old_root = Path(options.pop("_migrate_from", plugin.parents[2]))
+    switch_from = options.pop("_switch_from", role)
+    cutoff = options.pop("_role_switch_at", None)
+    if cutoff is not None:
+        options["role_switch_at"] = cutoff
     entry = {"id": "memory-core-dsh", "name": plugin.as_uri(),
              "config": {"python": sys.executable, "role": role, **(options or {})}}
     row = json.dumps(entry, ensure_ascii=False)
@@ -52,7 +56,7 @@ def configure(host, role, options=None):
                 or not fields["name"].value.endswith("/adapters/dsh/plugin.mjs")):
             raise ValueError("An unrelated DSH entry already uses memory-core-dsh")
         previous = json.loads(old[node.start_mark.index:node.end_mark.index])
-        if (previous["config"].get("role") != role or
+        if (previous["config"].get("role") != switch_from or
                 Path.from_uri(previous["name"]).resolve() != old_root / "adapters/dsh/plugin.mjs"):
             raise ValueError("DSH binding changed or migration was not approved")
         entry["config"] = {**previous["config"], **entry["config"]}

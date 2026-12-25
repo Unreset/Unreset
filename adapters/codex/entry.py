@@ -6,7 +6,8 @@ from pathlib import Path
 import sqlite3
 import sys
 
-from runtime import ADAPTER, ROLE, STATE
+from runtime import ADAPTER, ROLE, STATE, SETTINGS
+from memory_core.host_switch import check_codex
 from memory_core import mcp_common
 from memory_core.common import canonical
 from memory_core.host_review import bind_review
@@ -186,6 +187,7 @@ async def serve(folder):
         return definitions
 
     def dispatch(name, args, meta):
+        check_codex(SETTINGS, (meta or {}).get("threadId") or (meta or {}).get("sessionId"))
         if name in mcp_common.SPECS or name in mcp_common.MAINTENANCE_TOOLS:
             return hot_call(folder, name, args, meta)
         if name in mcp_common.RECALL_TOOLS:
@@ -259,6 +261,7 @@ def main(folder=None):
         event = json.loads(sys.stdin.buffer.read())
         result = {}
         if event.get("hook_event_name") in ("Stop", "PreCompact"):
+            check_codex(SETTINGS, event.get("session_id"))
             from memory_core.runtime_event import observe as record_event
             settings = read_settings(folder)
             enabled = event["hook_event_name"] == "Stop" and settings.get("desktop_review21") is True

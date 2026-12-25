@@ -53,10 +53,11 @@ function checkpoint(session, cycle) {
   }
 }
 
-export function attachRotation(ctx, settings, prompts, snapshot, call, withLease) {
+export function attachRotation(ctx, settings, prompts, snapshot, call, withLease, sessionAllowed = () => true) {
   const states = new WeakMap()
   async function tick({agent,turn,step,signal,messages:proposed}) {
     const session = agent.session, scope = "dsh:" + session.id
+    if (!sessionAllowed(session)) return
     const state = states.get(session) ?? {}
     states.set(session,state)
     const native = {scope,turn:"native-" + turn,call:"watermark:" + session.seq,through:session.seq-1}

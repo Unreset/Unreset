@@ -13,6 +13,7 @@ from antigravity_opening import opening_once
 from desktop_early import DESKTOP, desktop_conversation, idle_offer
 from desktop_context import native_data_root
 from runtime import SETTINGS, STATE
+from memory_core.host_switch import check_journal
 
 EVENT_LOG = STATE / "recall-events.log"
 
@@ -53,6 +54,10 @@ def before_model(event, recall=shared_recall, *, outcome=None):
     if conversation is None or type(initial) is not int or not 0 < initial < 2**31:
         return {}
     path = original_journal(native_data_root(DESKTOP) / "brain", conversation)
+    try:
+        check_journal(SETTINGS, path)
+    except ValueError as error:
+        return {"injectSteps": [{"ephemeralMessage": str(error)}]}
     steps = read_native_journal(path)
     active = max((row for i, row in steps.items() if i < initial and row.get("type") == "USER_INPUT"),
                  key=lambda row: row["step_index"], default=None)

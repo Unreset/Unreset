@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto'
 import {createRequire} from 'node:module'
 import {join} from 'node:path'
 
-export function watchIdle(ctx,seconds,role,snapshot,call,prompts,lease) {
+export function watchIdle(ctx,seconds,role,snapshot,call,prompts,lease,sessionAllowed=null) {
  if (!(seconds>0) || !process.env.DSH_HOME) return
  ctx.inject(["sessionController","sessionPersistence","sessions"], web=>web.effect(()=>{
   const {DatabaseSync}=createRequire(import.meta.url)('node:sqlite')
@@ -20,7 +20,7 @@ export function watchIdle(ctx,seconds,role,snapshot,call,prompts,lease) {
   let stopped=false, busy=false
   const abort=new AbortController()
   web.on("session/event",(s,e)=>{
-   if (e.type!=="turn/end"||stopped) return
+   if (e.type!=="turn/end"||stopped||(sessionAllowed&&!sessionAllowed(s))) return
    const agent=web.agents.get(s.id)
    if(!agent || (s.header?.delegationDepth??0)>0)return
    // A new user turn supersedes the timer even if the turn later fails.
@@ -46,6 +46,8 @@ export function watchIdle(ctx,seconds,role,snapshot,call,prompts,lease) {
     return r?.seq===seq && r.ts===ts && r.route===row.route && r.batch===row.batch
    }
    if (!same()) return
+   const known = sessionAllowed ? await web.sessionController.resolveAgent(id) : null
+   if (known && (stopped || known.error || !known.agent || !sessionAllowed(known.agent.session))) return
    if(row.batch) {
     const native={scope:"dsh:"+id,through:seq,turn:"idle-"+seq,call:"recheck:"+seq,idle:false}
     const prior=await call("rotation_status",{},native,abort.signal)
@@ -64,7 +66,7 @@ export function watchIdle(ctx,seconds,role,snapshot,call,prompts,lease) {
    if ((stored.header.delegationDepth??0)>0)return drop()
    const loaded=web.agents.get(id)
    if(loaded && !clean(loaded))return
-   const found=await web.sessionController.resolveAgent(id)
+   const found=known ?? await web.sessionController.resolveAgent(id)
    if (stopped||found.error||!clean(found.agent)) return
    const a=found.agent,s=a.session
    const advanced=()=>{for(let i=seq+1;i<s.seq;i++)if(["turn/start","turn/end","user/message","assistant/message"].includes(s.eventAt(i)?.type))return true;return false}

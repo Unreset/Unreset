@@ -1,4 +1,5 @@
 """Wake only completed, closed CLI sessions. Use a private copy of the native branch."""
+from contextlib import closing
 from hashlib import sha256
 from pathlib import Path
 import json
@@ -7,6 +8,8 @@ import subprocess
 import sys
 import tempfile
 import time
+import sqlite3
+from uuid import uuid4
 
 
 def table(db):
@@ -34,6 +37,60 @@ def closed(db, host, run, sid, path, cwd):
                (str(host), sid, run, last[1][2], last[0][0], str(path), cwd, binding(host)))
 
 
+def paused(host):
+    return (host/"idle-paused").is_file()
+
+
+def launch_wait(host):
+    env=dict(os.environ,MC_CLAUDE_RUN=uuid4().hex)
+    subprocess.Popen([sys.executable,"-IB",str(Path(__file__).resolve()),str(host),"wait"],
+                     stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
+                     cwd=host,env=env,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0),
+                     start_new_session=os.name!="nt")
+
+
+def manage(root,host,role,action):
+    host=Path(host).resolve()
+    binding_file=host/"memory-core-binding.json"
+    cfg=json.loads(binding_file.read_bytes())
+    if Path(cfg["root"]).resolve()!=root.resolve() or cfg["role"]!=role:
+        raise ValueError("Claude profile belongs to another installation or role")
+    marker=host/"idle-paused"
+    originally_paused=marker.is_file()
+    if action in ("pause","cancel"):
+        marker.touch(exist_ok=True)
+    elif action=="resume":
+        marker.unlink(missing_ok=True)
+    elif action!="status":
+        raise ValueError("Unknown idle-review action")
+    ledger=root/"core/state/claude-code"/role/"host.sqlite3"
+    pending=0
+    failure=""
+    if ledger.is_file():
+        with closing(sqlite3.connect(ledger,timeout=15)) as db, db:
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='idle_cli'").fetchone():
+                if action=="cancel":
+                    db.execute("DELETE FROM idle_cli WHERE host=?",(str(host),))
+                pending=db.execute("SELECT count(*) FROM idle_cli WHERE host=?",(str(host),)).fetchone()[0]
+                if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='events'").fetchone():
+                    row=db.execute("SELECT e.detail FROM events e JOIN idle_cli i ON i.sid=e.sid WHERE i.host=? AND e.event='IdleFailure' ORDER BY e.rowid DESC LIMIT 1",(str(host),)).fetchone()
+                    failure=row[0] if row else ""
+    if action=="cancel" and not originally_paused:
+        marker.unlink(missing_ok=True)
+    # The host-specific log survives a completed or cancelled waiting task.
+    if not failure and (host/"idle-review.log").is_file():
+        with (host/"idle-review.log").open("rb") as log:
+            log.seek(max(0,log.seek(0,2)-8192))
+            lines=log.read().decode("utf-8","replace").splitlines()
+        last=next((line for line in reversed(lines) if " IdleFailure " in line),"")
+        if last:
+            fields=last.split(" IdleFailure ",1)[1].split()
+            failure=fields[1] if len(fields)>1 else ""
+    if action=="resume" and pending and cfg.get("idle") is True:
+        launch_wait(host)
+    return {"pending":pending,"paused":paused(host),"enabled":cfg.get("idle") is True,"failure":failure}
+
+
 def exited(db, host, run, ok):
     table(db)
     if ok:
@@ -46,10 +103,8 @@ def exited(db, host, run, ok):
     else:
         db.execute("DELETE FROM idle_cli WHERE host=? AND run=?", (str(host), run))
     db.commit()
-    if db.execute("SELECT 1 FROM idle_cli WHERE host=? AND ready=1", (str(host),)).fetchone():
-        subprocess.Popen([sys.executable, "-IB", str(Path(__file__).resolve()), str(host), "wait"],
-                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                         cwd=host, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if not paused(host) and db.execute("SELECT 1 FROM idle_cli WHERE host=? AND ready=1", (str(host),)).fetchone():
+        launch_wait(host)
 
 
 def current(c, db, row, retry=False):
@@ -168,6 +223,11 @@ def resume(c, db, row, retry=False):
             def __str__(self):
                 return str(shadow)
 
+        if paused(c.HOST):
+            raise ReceiptPending()
+        if not db.execute("SELECT 1 FROM idle_cli WHERE host=? AND sid=? AND ended=? AND run=?",
+                          (str(c.HOST),row["sid"],row["ended"],row["run"])).fetchone():
+            return
         if not current(c, db, row, retry):
             return
         tools = ",".join(c.PREFIX + name for name in ("prepare", "submit", "status", "source"))
@@ -201,7 +261,7 @@ def wait(c, *, retry=False):
                 return 1
             return
         failed = set()
-        while binding(c.HOST) == initial and c.BIND.get("idle") is True:
+        while not paused(c.HOST) and binding(c.HOST) == initial and c.BIND.get("idle") is True:
             with c.ledger() as db:
                 table(db)
                 row = next((r for r in db.execute("SELECT * FROM idle_cli WHERE host=? AND ready=1 ORDER BY stop",
@@ -213,6 +273,8 @@ def wait(c, *, retry=False):
                     return
                 delay = row["stop"] + seconds - time.time()
                 if delay <= 0:
+                    if paused(c.HOST):
+                        return
                     try:
                         resume(c, db, row, retry=retry)
                     except Exception as exc:
@@ -232,11 +294,17 @@ def wait(c, *, retry=False):
                     continue
             if retry:
                 return int(bool(failed))
-            time.sleep(min(60, delay))
+            time.sleep(min(1, delay))
 
 
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import entry
-    sys.exit(wait(entry, retry=sys.argv[2] == "retry"))
+    if sys.argv[2] in ("status","pause","resume","cancel"):
+        host=Path(sys.argv[1]).resolve()
+        cfg=json.loads((host/"memory-core-binding.json").read_bytes())
+        root=Path(__file__).resolve().parents[2]
+        print(json.dumps(manage(root,host,cfg["role"],sys.argv[2])))
+    else:
+        import entry
+        sys.exit(wait(entry, retry=sys.argv[2] == "retry"))
 

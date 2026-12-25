@@ -3,6 +3,7 @@ import base64
 from hashlib import sha256
 import json
 import os
+import sys
 from pathlib import Path
 import re
 import time
@@ -92,14 +93,14 @@ def merge_hooks(source, argv, *, watermark=False):
 
 
 def merge_guidance(source, instruction, policy, role, settings):
-    begin = "<!-- BEGIN UNRESET DESKTOP -->"
-    end = "<!-- END UNRESET DESKTOP -->"
+    begin = "<!-- BEGIN MEMORY CORE DESKTOP -->"
+    end = "<!-- END MEMORY CORE DESKTOP -->"
     # policy remains part of the signature used to recognize generated guidance on upgrades.
     block = PROMPTS["host_guidance"].format(begin, role, instruction.name, instruction.as_posix(), policy.as_posix(), end)
     if begin in source or end in source:
         pattern = re.compile(re.escape(begin) + ".*?" + re.escape(end), re.S)
         if source.count(begin) != 1 or source.count(end) != 1 or not pattern.search(source):
-            raise ValueError("Incomplete Unreset guidance block in AGENTS.md")
+            raise ValueError("Incomplete Memory Core guidance block in AGENTS.md")
         original = pattern.search(source).group()
         canonical = original
         for old, new in ((begin, "{0}"), (end, "{5}"), (f"`{role}`", "`{1}`"),
@@ -117,8 +118,12 @@ def merge_guidance(source, instruction, policy, role, settings):
 def install(root: Path, host: Path, role: str, python: Path, *, options=None):
     root, host, python = root.resolve(), host.resolve(), python.absolute()
     adapter = root / "adapters/codex"
-    profile = sha256(os.path.normcase(str(host)).encode("utf-8")).hexdigest()
-    settings = root / "core/state/adapters/codex" / profile / "settings.json"
+    sys.path.insert(0, str(root / "core/src"))
+    from memory_core.host_switch import settings_path
+    settings = settings_path(root / "core", "codex", host, role)
+    options = dict(options or {})
+    switch_from = options.pop("_switch_from", None)
+    cutoff = options.pop("_role_switch_at", None)
     previous = read(settings)
     profile_settings = (json.loads(previous) if previous else
                         {"role": role, "codex": str(host), "installed": int(time.time()),
@@ -126,6 +131,13 @@ def install(root: Path, host: Path, role: str, python: Path, *, options=None):
     if profile_settings["role"] != role or Path(profile_settings["codex"]) != host:
         raise ValueError("This Codex profile is already bound to a different role or host")
 
+    if switch_from is not None:
+        former = json.loads(settings_path(root / "core", "codex", host, switch_from).read_bytes())
+        if former.get("role") != switch_from:
+            raise ValueError("Previous role binding changed")
+        if former.get("guidance_sha256"):
+            profile_settings["guidance_sha256"] = former["guidance_sha256"]
+        profile_settings["role_switch_at"] = cutoff
     profile_settings.update(options or {})
     config = host / "config.toml"
     document = tomlkit.parse(read(config))

@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "core" / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from memory_core import hot, mcp_common, policy, receipts
+from memory_core import hot, mcp_common, policy
 from memory_core.review21 import PAGE_FIELDS
 import control
 from memory_core import host_dsh as review
@@ -22,18 +22,7 @@ def obj(props=None, required=()):
 
 STRING = {"type": "string", "minLength": 1}
 NUMBER = {"type": "integer", "minimum": 0}
-FACT = obj({"text": STRING, "event": NUMBER, "quote": STRING}, ("text", "event", "quote"))
-OBS = obj({"text": STRING, "facts": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 1}}, ("text", "facts"))
-REVIEW = {
-    "review_prepare": ("Start an user-requested memory review. Returns its native batch, rules and format.", obj()),
-    "archive_sources": ("Read the verified current native branch through an event index.", obj({"through": NUMBER}, ("through",))),
-    "review_sources": ("Read this session's original user/model text and native event indices. Continue with next.", obj({"start": NUMBER, "offset": NUMBER})),
-    "review_submit": ("Save the authorized review. Each fact needs an exact quote from one native event. Observation references are one-based fact numbers. Only confirmed is complete.",
-                      obj({"batch": STRING, "title": STRING, "facts": {"type": "array", "items": FACT, "minItems": 1},
-                           "observations": {"type": "array", "items": OBS, "minItems": 1}}, ("batch", "title", "facts", "observations"))),
-    "review_receipt": ("Read the filing receipt for a batch from this DSH session.", obj({"batch": STRING}, ("batch",))),
-    "review_retry": ("After the user asks to resume a pending submission from this session, reconcile the role inbox and check its receipt.", obj({"batch": STRING}, ("batch",))),
-}
+ARCHIVE = {"archive_sources": ("Read the verified current native branch through an event index.", obj({"through": NUMBER}, ("through",)))}
 MC = {
     "prepare": ("Prepare or resume the original MC 2.1 batch on a user request, contextual goodnight or native pressure notice. Supply a focused question in query to look up old memory.", obj({"query": STRING, "batch": STRING, "finish_turn": {"type":"boolean"}, "submission_intent": INTENT_SCHEMA})),
     "source": ("Read frozen originals by ID, index or sequential page, or inspect old memory by ID. Choose one mode.",
@@ -53,7 +42,7 @@ def run(role, operation, request):
         specs = mcp_common.tool_definitions(role, include_fact_tools=True, include_observation_tools=True)
         if "hot_read" in caps and "ingest" in caps:
             specs.extend({"name": name, "description": desc, "inputSchema": schema}
-                         for name, (desc, schema) in REVIEW.items())
+                         for name, (desc, schema) in ARCHIVE.items())
         if "review" in caps:
             specs.extend({"name": name, "description": desc, "inputSchema": schema} for name, (desc,schema) in MC.items())
         return specs
@@ -86,14 +75,6 @@ def run(role, operation, request):
             if recalled:
                 sections.append(recalled)
         return "\n\n".join(filter(None, sections))
-    if operation == "review_prepare":
-        return {"batch": native["batch"], "materials": hot.review_prep(role, review_id=native["batch"])}
-    if operation == "review_submit":
-        return review.submit(role, args, native)
-    if operation == "review_receipt":
-        return receipts.receipt_for_filename(role, review.filename_for(native["scope"], args["batch"]))
-    if operation == "review_retry":
-        return review.reconcile(role, review.filename_for(native["scope"], args["batch"]))
     return mcp_common.dispatch(role, operation, args, scope=native.get("scope"), call_id=native.get("call"))
 
 
