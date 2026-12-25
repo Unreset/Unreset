@@ -115,7 +115,9 @@ Standard Linux x64 deployments require Docker Engine, the Compose plugin and Pyt
 
 **Seven adapters included.** Codex, Claude Code, Hermes, Antigravity, DeepSeek Harness, Gemini App and Gemini Web CLI. [Check support for each client](https://unreset.app/en/#clients)
 
-**Operit 2 on Android.** The cloud client connectors include an optional plugin. Follow `operit/README.md`. Use remote MCP alone for manual lookups. Add the plugin for automatic recall, idle review or context checks. Your phone does not need Python.
+**Linux server updates.** Linux server releases now include the matching cloud client toolkit (all seven adapters) and Operit 2 plugin. Once your server is updated, sign into your own HTTPS role page (/mcp?ui=1) and download either package directly. No separate order or manual delivery is needed; install the plugin yourself on your phone. If you already installed the first Linux 1.1.7 build before the bundle was added, the original updater cannot detect a replacement with the same version number. Reinstall the current signed 1.1.7 package using the existing in-place upgrade procedure; preserve the original project and data.
+
+**Operit 2 on Android.** The updated server’s authenticated role page provides the plugin directly; the standalone connectors ZIP also includes it. Follow `operit/README.md`. Use remote MCP alone for manual lookups. Add the plugin for automatic recall, idle review or context checks. Your phone does not need Python.
 
 **Already using Unreset?** On Windows, open the new installer and confirm the original folder to keep your roles and connections. DeepSeek Harness (DSH) can move a connection for the same role without a new profile. Setup tries to replace missing PostgreSQL runtime files and retry. Keep the database intact. On Mac, open `Unreset MCP.command` in the installation folder to manage chat connections.
 

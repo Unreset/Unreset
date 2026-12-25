@@ -20,6 +20,7 @@
 
 ## Clients, licenses and platforms (1.1.7)
 - Windows x64 and Apple silicon Mac (macOS 15+): native desktop installation, no Docker. Local-only setup requires no public port or Tailscale.
+- Linux server releases now include the matching cloud client toolkit (all seven adapters) and Operit 2 plugin. Once your server is updated, sign into your own HTTPS role page (/mcp?ui=1) and download either package directly. No separate order or manual delivery is needed; install the plugin yourself on your phone. If you already installed the first Linux 1.1.7 build before the bundle was added, the original updater cannot detect a replacement with the same version number. Reinstall the current signed 1.1.7 package using the existing in-place upgrade procedure; preserve the original project and data.
 - Self-hosted Linux x64: Docker Engine and Compose on your own server, HTTPS and role keys. Cloud client connectors (Python 3.11+ on computer) and Android Operit 2 plugin 0.3.6 share the same role memory across devices; no root or accessibility permission required on Android. Browser role page lets you manage memories directly from phone or desktop.
 - Dedicated memory-only Unreset MCP: the default desktop chat connection in 1.1.7, authorized role memory tools only, no shell or arbitrary OS files. Persistent OAuth, random PIN copy/reset, single-role /mcp or multi-role /roles/<role>/mcp. Separate Linux /mcp uses Bearer role key, not OAuth. Optional Local Shell MCP remains for advanced computer operation.
 - Seven adapters: Codex, Claude Code, DeepSeek Harness, Antigravity, Hermes, Gemini App and Gemini Web CLI. ChatGPT, Claude and Gemini web clients require support for custom remote MCP and OAuth; ordinary unsupported chats can use Markdown import. Native integrations provide their supported automatic context and review hooks; direct MCP is on demand.
@@ -37,6 +38,8 @@
 ## 中文速查
 Unreset 让参与对话的 AI 整理、检索、核实原文和修正记忆。每个角色有独立的常驻资料与长期库，用户掌握数据。50 天对话的 24 题内部盲评中，默认单阶段方案得 92/96，原生 Hindsight 开启首轮同步召回后得 79/96。相同 API 单价下，估算成本分别为 3.45 与 8.95 美元。结果仅代表这组测试。
 1.1.7 支持 Windows x64、Apple 芯片 Mac（macOS 15+）本地免 Docker、Linux x64 Docker Compose 自托管及安卓 Operit 2 插件 0.3.6。Linux 服务器供手机电脑共用一个角色记忆库，可直接在浏览器管理角色。新桌面日常聊天连接默认专用原生记忆 MCP（仅记忆工具、无 Shell/任意文件访问、持久 OAuth、多角色路径分流）；通用 Local Shell MCP 按需选用。七端适配、固定 14 天全面维护提醒、Win/Mac 问 AI 排障。标准版 ¥39.9 / $9.90，创始人版 ¥99 / $24.90，软件功能相同，一次购买 V1 授权；许可失效仍可读、搜、导出、备份、恢复已有数据。
+
+Linux 服务端正式更新包同步内置对应版本的云端接入工具（七种适配器）和 Operit 2 插件。升级服务器后，用角色密钥登录自己的 HTTPS 角色页（/mcp?ui=1），直接下载两种文件，无需重新领取或人工发货；手机插件由用户自行安装。 如果已安装尚未内置接入包的首版 Linux 1.1.7，旧更新器不会发现同版本替换，请按现有原地升级流程重新安装当前已签名的 1.1.7 包，保留原项目及数据。
 
 ## Retrieval setup and hardware
 

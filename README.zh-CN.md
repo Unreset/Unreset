@@ -113,7 +113,9 @@ Linux x64 标准部署需要 Docker Engine、Compose 插件和 Python 3.11 或�
 
 **内置七种适配器**　Codex、Claude Code、Hermes、Antigravity、DeepSeek Harness、Gemini App 和 Gemini Web CLI。[查看各端支持范围](https://unreset.app/zh-CN/#clients)
 
-**安卓手机用 Operit 2。** 云端接入工具另附可选插件。解压后按 `operit/README.md` 接入。只查记忆可直接用远程 MCP，需要自动召回、闲置或水位整理时再装插件。手机无需 Python。
+**Linux 服务端更新。** Linux 服务端正式更新包同步内置对应版本的云端接入工具（七种适配器）和 Operit 2 插件。升级服务器后，用角色密钥登录自己的 HTTPS 角色页（/mcp?ui=1），直接下载两种文件，无需重新领取或人工发货；手机插件由用户自行安装。 如果已安装尚未内置接入包的首版 Linux 1.1.7，旧更新器不会发现同版本替换，请按现有原地升级流程重新安装当前已签名的 1.1.7 包，保留原项目及数据。
+
+**安卓手机用 Operit 2。** 更新后的服务器角色页可直接下载插件；独立接入工具 ZIP 也保留。解压后按 `operit/README.md` 接入。只查记忆可直接用远程 MCP，需要自动召回、闲置或水位整理时再装插件。手机无需 Python。
 
 **已装过 Unreset？** Windows 打开新版安装器并确认原目录，即可保留角色和连接。DeepSeek Harness（DSH）可以沿用原配置，把同一角色的连接迁到新安装。若 PostgreSQL 缺少运行文件，安装器会尝试补齐并重试，请保留原数据库。Mac 可在安装目录打开 `Unreset MCP.command` 管理聊天连接。
 
