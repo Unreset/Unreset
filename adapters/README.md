@@ -1,6 +1,8 @@
+All three platform packages include the seven adapters and Operit 2 plugin. On Linux, download the matching connectors and plugin after signing into your own role page. On Windows or Mac, open Apps & Roles → Operit phone connection for the reachable HTTPS address, token, plugin and guide. Follow the bundled README.md for computer adapters (Python 3.11+); no Python is needed on the phone.
+
 # Unreset client adapters
 
-Windows x64 and Apple silicon Mac · Unreset 1.1.7
+Windows x64, Apple silicon macOS and self-hosted Linux x64 · Unreset 1.2.1
 
 [Review options by client](../FEATURES.md) · [简体中文](README.zh-CN.md) · [Developer guide](../developer/README.md) · [Interface](../developer/ADAPTER_SPEC.md) · [Contribute](../CONTRIBUTING.md)
 

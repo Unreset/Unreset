@@ -1,3 +1,6 @@
+Current package structure (1.2.1): All three platform packages include the seven adapters and Operit 2 plugin. On Linux, download the matching connectors and plugin after signing into your own role page. On Windows or Mac, open Apps & Roles → Operit phone connection for the reachable HTTPS address, token, plugin and guide. Follow the bundled README.md for computer adapters (Python 3.11+); no Python is needed on the phone.
+三平台正式包：三平台正式包均包含七款适配器和 Operit 2 插件。Linux 用户登录自己的角色网页即可下载对应接入工具和插件；Windows 或 macOS 用户在「应用与角色 → Operit 手机接入」获取可达 HTTPS 地址、令牌、插件和指引。电脑适配器按随包 README.md 操作（Python 3.11 或更新版本），手机无需 Python。
+
 # Unreset
 
 > Self-hosted long-term AI memory across conversations, clients and accounts. The user controls the data. The AI that participated in the conversation decides what to record, checks the source and can revise earlier judgments.
@@ -18,27 +21,27 @@
 - [Methods and evidence](https://unreset.app/research/evidence)
 - [Source data, checksums and replay](https://github.com/Unreset/Unreset/tree/main/research)
 
-## Clients, licenses and platforms (1.2.0)
+## Clients, licenses and platforms (1.2.1)
 - Windows x64 and Apple silicon Mac (macOS 15+): native desktop installation, no Docker. Local-only setup requires no public port or Tailscale.
 - Linux server releases now include the matching cloud client toolkit (all seven adapters) and Operit 2 plugin. Once your server is updated, sign into your own HTTPS role page (/mcp?ui=1) and download either package directly. No separate order or manual delivery is needed; install the plugin yourself on your phone. Upgrade in place using the bundled guide, preserving the original project and data.
-- Self-hosted Linux x64: Docker Engine and Compose on your own server, HTTPS and role keys. Cloud client connectors (Python 3.11+ on computer) and Android Operit 2 plugin 0.3.7 share the same role memory across devices; no root or accessibility permission required on Android. Browser role page lets you manage memories directly from phone or desktop.
-- Dedicated memory-only Unreset MCP: the default desktop chat connection in 1.2.0, authorized role memory tools only, no shell or arbitrary OS files. Persistent OAuth, random PIN copy/reset, permanent role-specific /roles/<role>/mcp (original /mcp remains valid). Separate Linux /mcp uses a Bearer single-role key or a same-server multi-role token, not OAuth. Optional Local Shell MCP remains for advanced computer operation.
+- Self-hosted Linux x64: Docker Engine and Compose on your own server, HTTPS and role keys. Cloud client connectors (Python 3.11+ on computer) and Android Operit 2 plugin 0.3.8 share the same role memory across devices; no root or accessibility permission required on Android. Browser role page lets you manage memories directly from phone or desktop.
+- Dedicated memory-only Unreset MCP: the default desktop chat connection in 1.2.1, authorized role memory tools only, no shell or arbitrary OS files. Persistent OAuth, random PIN copy/reset, permanent role-specific /roles/<role>/mcp (original /mcp remains valid). Separate Linux /mcp uses a Bearer single-role key or a same-server multi-role token, not OAuth. Optional Local Shell MCP remains for advanced computer operation.
 - Seven adapters: Codex, Claude Code, DeepSeek Harness, Antigravity, Hermes, Gemini App and Gemini Web CLI. ChatGPT, Claude and Gemini web clients require support for custom remote MCP and OAuth; ordinary unsupported chats can use Markdown import. Native integrations provide their supported automatic context and review hooks; direct MCP is on demand.
-- Operit 2 0.3.7 model-led role binding and optional rebind before formal batches, compact preparation and paged transcript, key rotation preserves existing chat, deleted chats retain batch receipts.
+- Operit 2 0.3.8 model-led role binding and optional rebind before formal batches, compact preparation and paged transcript, key rotation preserves existing chat, deleted chats retain batch receipts.
 - Fixed 14-day full hot-memory maintenance reminder independent of daily edits; model decides what to maintain. Desktop Ask AI provides installation and document paths for troubleshooting.
 - [Adapter source](https://github.com/Unreset/Unreset/tree/main/adapters): original adapter code and developer tools Apache-2.0; third-party licenses retained. Commercial core separate.
-- [Feature guide](https://unreset.app/research/features) · [中文功能指南](https://unreset.app/research/features-zh) · [Installation](https://unreset.app/en/#docs) · [1.2.0 release notes](https://unreset.app/updates/#release-120)
+- [Feature guide](https://unreset.app/research/features) · [中文功能指南](https://unreset.app/research/features-zh) · [Installation](https://unreset.app/en/#docs) · [1.2.1 release notes](https://unreset.app/updates/#release-120)
 
-- Operit 2 plugin 0.3.7 supports multiple authorized roles on one Linux server through a single MCP connection using a multi-role token (existing single-role keys remain supported). The model chooses an authorized role for a new chat; you can rebind before the first formal batch and existing batches remain tied to their original role.
+- Operit 2 plugin 0.3.8 supports multiple authorized roles on one Linux server through a single MCP connection using a multi-role token (existing single-role keys remain supported). The model chooses an authorized role for a new chat; you can rebind before the first formal batch and existing batches remain tied to their original role.
 - Each desktop role now has its own permanent /roles/<role>/mcp endpoint; the original /mcp address and authorization remain valid. Copy the complete address and manage PIN or custom instructions in the control center.
 - Manage your Linux role from the browser: backgrounding the page preserves the login and drafts; password managers, persona editing and actual license status are supported.
 - Full backups (including the long-term database) and lightweight snapshots are retained separately. Update notices show bilingual changes before and after an upgrade; existing roles, configuration and memories are preserved.
 
-- Since 1.1.9, Unreset supports searchable, editable long-term memory, an on-demand entity graph, desktop hot-memory and persona editing with undo, improved role management, and unified memory-submission rules and validation. The Linux self-hosted browser supports switching authorized roles; the existing Operit 0.3.7 plugin stays bundled with server updates.
+- Since 1.1.9, Unreset supports searchable, editable long-term memory, an on-demand entity graph, desktop hot-memory and persona editing with undo, improved role management, and unified memory-submission rules and validation. The Linux self-hosted browser supports switching authorized roles; the existing Operit 0.3.8 plugin stays bundled with server updates.
 - Linux x64 (self-hosted Docker Compose) supports browser memory search, filtering, role switching, fact correction and observation withdrawal.
 
-- Unreset 1.2.0 unifies Windows, macOS and the self-hosted Linux browser console in one bilingual nine-page interface, with light/dark themes and mobile layouts. Desktop setup and removal remain native; the console uses system web engines. Linux role and administrator access is permission-scoped. Operit 2 (0.3.7) remains bundled with Linux server updates, and desktop chat apps retain the dedicated memory-only MCP.
-- Supported platform software: Windows x64, macOS Apple silicon, Linux x64 self-hosted server (Docker Compose). For Linux the auxiliary Cloud Clients connection kit includes Android Operit 2 0.3.7; one MCP connection supports authorized server roles. A role credential is not a server administrator credential.
+- Unreset 1.2.1 unifies Windows, macOS and the self-hosted Linux browser console in one bilingual nine-page interface, with light/dark themes and mobile layouts. Desktop setup and removal remain native; the console uses system web engines. Linux role and administrator access is permission-scoped. Operit 2 (0.3.8) remains bundled with Linux server updates, and desktop chat apps retain the dedicated memory-only MCP.
+- Supported platform software: Windows x64, macOS Apple silicon, Linux x64 self-hosted server (Docker Compose). All three platform packages include Android Operit 2 and the matching client adapters; one MCP connection supports authorized server roles. A role credential is not a server administrator credential.
 
 ## Purchase and data access
 - Standard $9.90 USD / ¥39.9; Founder $24.90 USD / ¥99 (same software features; first setup assistance and participation benefits). One-time purchase for a perpetual V1 personal, noncommercial license. Up to two active base devices. Includes both installers and public V1 updates. Taxes may apply. Third-party AI and hosting charges are separate.
@@ -48,15 +51,15 @@
 
 ## 中文速查
 Unreset 让参与对话的 AI 整理、检索、核实原文和修正记忆。每个角色有独立的常驻资料与长期库，用户掌握数据。50 天对话的 24 题内部盲评中，默认单阶段方案得 92/96，原生 Hindsight 开启首轮同步召回后得 79/96。相同 API 单价下，估算成本分别为 3.45 与 8.95 美元。结果仅代表这组测试。
-1.2.0 支持 Windows x64、Apple 芯片 Mac（macOS 15+）本地免 Docker、Linux x64 Docker Compose 自托管及安卓 Operit 2 插件 0.3.7。Linux 服务器供手机电脑共用一个角色记忆库，可直接在浏览器管理角色。新桌面日常聊天连接默认专用原生记忆 MCP（仅记忆工具、无 Shell/任意文件访问、持久 OAuth、多角色路径分流）；通用 Local Shell MCP 按需选用。七端适配、固定 14 天全面维护提醒、Win/Mac 问 AI 排障。标准版 ¥39.9 / $9.90，创始人版 ¥99 / $24.90，软件功能相同，一次购买 V1 授权；许可失效仍可读、搜、导出、备份、恢复已有数据。
+1.2.1 支持 Windows x64、Apple 芯片 Mac（macOS 15+）本地免 Docker、Linux x64 Docker Compose 自托管及安卓 Operit 2 插件 0.3.8。Linux 服务器供手机电脑共用一个角色记忆库，可直接在浏览器管理角色。新桌面日常聊天连接默认专用原生记忆 MCP（仅记忆工具、无 Shell/任意文件访问、持久 OAuth、多角色路径分流）；通用 Local Shell MCP 按需选用。七端适配、固定 14 天全面维护提醒、Win/Mac 问 AI 排障。标准版 ¥39.9 / $9.90，创始人版 ¥99 / $24.90，软件功能相同，一次购买 V1 授权；许可失效仍可读、搜、导出、备份、恢复已有数据。
 
 Linux 服务端正式更新包同步内置对应版本的云端接入工具（七种适配器）和 Operit 2 插件。升级服务器后，用角色密钥登录自己的 HTTPS 角色页（/mcp?ui=1），直接下载两种文件，无需重新领取或人工发货；手机插件由用户自行安装。 请按随包指南原地升级，保留原项目及数据。
 
-Operit 2 插件 0.3.7 支持使用多角色令牌，通过同一 Linux 服务端的一个 MCP 连接使用多个获授权的角色，原单角色密钥仍可用。新对话由模型自主绑定，正式建批前可改绑，已有批次保留原角色。 桌面每个角色拥有固定的 /roles/<role>/mcp 接入地址，原 /mcp 地址及授权继续有效。控制台可复制完整地址、管理 PIN 并打开自定义指令。 Linux 网页角色管理页切到后台可保留登录和草稿，支持密码管理器、在线编辑人格并查看实际许可状态。 完整备份（含长期数据库）与轻量快照分开保留；更新前后展示统一中英文变更记录，原角色、配置和记忆库保留。
+Operit 2 插件 0.3.8 支持使用多角色令牌，通过同一 Linux 服务端的一个 MCP 连接使用多个获授权的角色，原单角色密钥仍可用。新对话由模型自主绑定，正式建批前可改绑，已有批次保留原角色。 桌面每个角色拥有固定的 /roles/<role>/mcp 接入地址，原 /mcp 地址及授权继续有效。控制台可复制完整地址、管理 PIN 并打开自定义指令。 Linux 网页角色管理页切到后台可保留登录和草稿，支持密码管理器、在线编辑人格并查看实际许可状态。 完整备份（含长期数据库）与轻量快照分开保留；更新前后展示统一中英文变更记录，原角色、配置和记忆库保留。
 
-自 1.1.9 起，Unreset 支持长期记忆的搜索、筛选、更正与撤回，图谱按需展开，桌面热记忆及人格编辑与撤销，改进角色管理，并统一整理规则和实际校验。Linux 自托管网页支持授权角色切换，现有 Operit 0.3.7 插件继续随服务器更新同步分发。
+自 1.1.9 起，Unreset 支持长期记忆的搜索、筛选、更正与撤回，图谱按需展开，桌面热记忆及人格编辑与撤销，改进角色管理，并统一整理规则和实际校验。Linux 自托管网页支持授权角色切换，现有 Operit 0.3.8 插件继续随服务器更新同步分发。
 
-Unreset 1.2.0 将 Windows、macOS 与 Linux 自托管网页控制台统一为同一套双语九页界面，支持明暗主题及手机布局。桌面安装和卸载保留原生窗口，控制台使用系统浏览器内核。Linux 分设角色与管理员权限；Operit 2（0.3.7）仍随 Linux 服务端更新分发，桌面聊天应用继续使用专用原生记忆 MCP。
+Unreset 1.2.1 将 Windows、macOS 与 Linux 自托管网页控制台统一为同一套双语九页界面，支持明暗主题及手机布局。桌面安装和卸载保留原生窗口，控制台使用系统浏览器内核。Linux 分设角色与管理员权限；Operit 2（0.3.8）仍随 Linux 服务端更新分发，桌面聊天应用继续使用专用原生记忆 MCP。
 
 ## Retrieval setup and hardware
 

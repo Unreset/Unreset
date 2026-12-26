@@ -1,6 +1,6 @@
 # Unreset 的七个客户端适配器
 
-Windows x64 与 Apple 芯片 Mac · Unreset 1.1.7
+Windows x64、Apple 芯片 macOS 与 Linux x64 自托管 · Unreset 1.2.1
 
 [各端整理方式与使用条件](../FEATURES.zh-CN.md) · [English](README.md) · [开发指南](../developer/README.zh-CN.md) · [接口说明](../developer/ADAPTER_SPEC.md) · [贡献指南](../CONTRIBUTING.md)
 
