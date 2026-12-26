@@ -52,7 +52,8 @@ def previous_hook(command, action, current):
     legacy = "/codex-memory-control/" + ("hook.py" if action == "opening" else "entry.py")
     return (action != "settle" and legacy in command) or (
         "/adapters/codex/launcher.py" in command and command.rstrip().endswith(
-            f"'{action}'\nexit $lastexitcode"))
+            f"'{action}'\nexit $lastexitcode") or
+        "/adapters/codex/launcher.py" in command and command.rstrip().endswith(" " + action))
 
 
 def merge_hooks(source, argv, *, watermark=False):

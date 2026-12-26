@@ -27,7 +27,7 @@ adapters/codex/macos/hook.py,Apache-2.0,adapters/codex/hook.py,a71e6f3845a4f79e9
 adapters/codex/macos/launcher.py,Apache-2.0,adapters/codex/launcher.py,4fc497bb9494c697e58e69a0b3e0ef95f98808a1c579ab49dddb15bce96c8cee
 adapters/codex/rotation.py,Apache-2.0,adapters/codex/rotation.py,61be126e3135fd5abb8104651b955603bcede99f64b56620717e51bba4cb5fcf
 adapters/codex/runtime.py,Apache-2.0,adapters/codex/runtime.py,ab89a337cfe6fcb622f026e7e5f27dde348581ee8d3c868a7855912c563d218a
-adapters/codex/macos/setup.py,Apache-2.0,adapters/codex/setup.py,9d110826c4bb04705f04c8a3e2d78d18b6d338b91ea01494a198439f615b1b9b
+adapters/codex/macos/setup.py,Apache-2.0,adapters/codex/setup.py,e03e3651190cc1e7dd5421fb7293773443af1ffb4a9bc20c2214ef91700707c7
 adapters/codex/macos/turn_signal.py,Apache-2.0,adapters/codex/turn_signal.py,5dcf958833797fab4552119f73ce926f0f15c49a1cf554c299d18b4775b991a8
 adapters/dsh/adapter.json,Apache-2.0,adapters/dsh/adapter.json,1e9db44952cb7f37916d3a5fff91bec526160f4db3acabc42a936d3b325e9303
 adapters/dsh/macos/bridge.py,Apache-2.0,adapters/dsh/bridge.py,572f3fac47a48361f4c9f6d9f1d10f7e6ad15ececddafec6cd265c12cde46eba
